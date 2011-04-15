@@ -1,0 +1,7 @@
+The largest XIP address is nodes*row=127*28=3556 bytes, and an XIP packet has two XIP addresses for source and destination. With a MTU of 1500B, a packet can't even hold its header! Therefore, a compromise on the maximum size of an XIP address must be made.
+
+When a socket system call (e.g. bind(2)) passes an struct sockaddr to Linux's kernel, the kernel copies the content of the user's struct sockaddr in a kernel buffer whose size is sizeof(struct sockaddr_storage). Thus, every struct sockaddr must be smaller or equal to that size. The file net/socket.c contains the socket system calls, whereas include/linux/socket.h defines struct sockaddr_storage and has size 128 bytes.
+
+With 128 bytes, one can fit 128%28=4 nodes in an XIP address. Although four nodes should be enough to most cases, it's is rather small in general. Whereas 256 bytes can fit 256%28=9 nodes, an odd number, but a reasonable one. Moreover, a header with two maximum-size addresses would take 8+2*9*28=512 bytes. It still is a big header when compared to a 40-byte IP header, but it's okay given all the flexibility that is built in it, and the fact that it fits a MTU of 1500B.
+
+This discussion implies that include/linux/socket.h:_K_SS_MAXSIZE must be redefined to 256, and struct sockaddr_xia must limit the number of nodes to 9.
