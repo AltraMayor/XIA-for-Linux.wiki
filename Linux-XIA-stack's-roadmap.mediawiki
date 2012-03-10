@@ -1,0 +1,171 @@
+The implementation steps of Linux XIA stack are described below. The roadmap presented here is a working in progress, it evolves as new information become available.
+
+=To be Done=
+
+==XIP Foundation==
+Depends on: none
+
+Status: In progress
+
+Here is the list of implemented items necessary for the foundation of XIP:
+# XIP routing tables. It was implemented with a sophisticated lock mechanism that supports concurrent writes, lockless reads, and on-demand expansion.
+# Support for RTNetlink API. RTNetlink API allows one to write routing daemons in userland, and applications to manage the XIP stack. Notice that RTNetlink API is the same API daemons like Quagga (http://www.quagga.net/) use to manage IP's routing tables.
+# Applications to manage configuration (package xiaconf). Package xiaconf is a analogue of iproute2 for XIA, that is, xiaconf is a collection of utilities for controlling an XIA stack.
+# Principals as independent kernel modules. Not only does it make developing new principals easier, it also bounds the complexity of the whole code since all principals are independent.
+# Support for LXC (http://lxc.sourceforge.net/). LXC is relevant for two reasons, it simplifies sophisticate testing/debugging, and is a cutting-edge virtualization mechanism supported in Linux that makes it important to push XIA for cloud providers/users. Although LXC is not trivial to understand, it turned out that supporting LXC took little coding effort and helped to organize the code.
+
+Still missing items:
+# Designing/implementing forwarding API for principals with support for fast path.
+# Supporting DST subsystem. This Linux subsystem works as glue among routing, forwarding, routing cache, and neighbor subsystem.
+
+
+==AD principal==
+Depends on: Foundation
+
+Status: Missing packet forwarding
+
+AD principal integrates with XIP's routing table, application xip, and packet forwarding.
+
+
+==HID principal==
+Depends on: Foundation
+
+Status: Missing packet forwarding
+
+HID principal integrates with XIP's routing table, application <tt>xip</tt>, and packet forwarding. HID also implements a very simple version of Neighbor Watch Protocol (NWP) that fills in a role similar to ARP's one in IPv4.
+
+Since Linux's "neighbour" (British spelling) subsystem, which links network devices to network protocols, is built under the assumption of an ARP-like protocol being used, XIP does not support this subsystem. This requires that HID principal fills in a few gaps, notoriously L2-header cache, and support to DST's input and output methods.
+
+
+==UPD-like transport (SID principal)==
+Depends on: XIPNIC
+
+Status: Not started
+
+The simplest possible transport protocol, and still useful to be able to easily patch UDP applications later on. Having this transport protocol running should make the implementation of a more complex transport protocol easier.
+
+
+==TCP-like transport (SID principal)==
+Depends on: UDP-like transport
+
+Status: Not started
+
+The idea here is to have connection state, reliable delivery, flow control, and optional ordered delivery. It will not have congestion control, congestion control is milestone in itself.
+
+
+==Congestion control==
+Depends on: TCP-like transport
+
+Status: Not started
+
+At this stage one can have a testbed to experiment congestion control algorithms. If the congestion control solution could be implemented as a header just above XIP and below all others, it would automatically make everything congestion control aware!
+
+
+==Fast path's dependency bookkeeping (Fast-path)==
+Depends on: Foundation and principals AD, HID, and SID
+
+Status: Not started
+
+Since routing tables are mutable, and potentially in high frequency for some principals, one can't just flush the fast-path table (cache) when an modification in the routing table is made; otherwise the performance could be even worse than slow path, and would produce traffic hiccups in busy routers. Also, the bookkeeping must take into account that principals can be loaded/unloaded any time.
+
+
+==Local HIDs be bound to network interfaces==
+Depends on: HID principal and Fast path's dependency bookkeeping
+
+Status: Not started
+
+Currently, an HID is bound to a machine and thus available on all network interfaces, however, this makes testing forwarding harder, and limits network administrators' control on the topology of their networks. The solution is to bound HIDs to one or more network interfaces in a similiar way to IPv6, in which an IPv6 is bound to a machine, but scoped to network interfaces.
+
+
+==Fleshing intrinsic security out for SID principal==
+Depends on: Congestion control, TCP-like transport, and Fast-path
+
+Status: Not started
+
+Linux kernel doesn't include an RSA implementation because its maintainers have found that all current demands can be properly handled in userland. There's an on-going work being done by Dmitry Kasatkin <dmitry.kasatkin@intel.com> that focuses on a mobile devices demand, and will, as a side-effect, bring an efficient RSA implementation into the kernel when it passes the mainterners' requirements. Once this is clear, all algorithms to implement intrinsic security will be available in the kernel.
+
+Having intrinsic security for SIDs will serve as a template for all other principals.
+
+==Fleshing NWP out==
+Depends on: Local HIDs be bound to network interfaces, and intrinsic security for SID principal
+
+Status: Not started
+
+A very simple version of NWP is implemented inside of HID's kernel module, but this protocol has a lot of potential to grow, for example:
+
+# Identifying and removing unavailable hosts efficiently;
+# Low convergence time of the neighbor tables;
+# Levering instrinsic security to avoid cache poisoning;
+# Taking advantage of Ethernet multicast to reduce broadcast frames;
+# Supporting zero configuration in local networks.
+
+The last item would eliminate the need for DHCP, and can be seem is just an extension of what NDP does in IPv6.
+
+Moreover, given the great complexity a full implementation of NWP would show, it should be fleshed out in userland. Thus, the current NWP in the kernel should be removed, and all communication with the kernel to maintain the neighbor table must go through Netlink.
+
+
+==Designing an ICMP-loke protocol==
+Depend on: Fleshing intrinsic security out for SID principal
+
+Status: Not started
+
+This new protocol must support dynamic extensions in order to allow unforseen principals to use it for unforseen messages.
+
+
+==Making into Linus' source tree==
+Depend on: All items above this one
+
+Status: Not started
+
+==Implementing CID principal==
+Depends on: Fast-path
+
+Status: Not started
+
+Implementing CID principal for Linux XIA.
+
+
+==Retrofitting OSPF for XIA==
+Depends on: Local HIDs be bound to network interfaces
+
+Status: Not started
+
+Providing intra-domain routing is fundamental to allow users to build testbeds comprised of more than a few machines. Quagga (http://www.quagga.net/) offers a good starting point to avoid developing from scratch.
+
+
+==Patching open source applications (OSSAPP)==
+Depends on: TCP-like transport
+
+Status: Not started
+
+Bringing Bind, Apache, and Firefox to XIA allows one to test a lot of things.
+
+
+==Scion routing==
+Depends on: TCP-like transport
+
+Status: Not started
+
+Setting up a huge testbed without Scion requires too many routing tables to define.
+
+
+==Raw sockets==
+Depends on: Foundation
+
+Status: In progress/very low priority
+
+Although raw sockets are hardly going to be useful at beginning, they are easier to implement, and having them working first gives the whole code a good structure to build on.
+
+Raw sockets have to be redesigned to be a way of first testing ideas for principals in userland.
+
+
+=DONE=
+
+This section is still useless, but since a running prototype is now in sight, one is allowed to get overexcited. :)
+
+
+=OUT OF ROADMAP=
+
+XIP addresses are not going to be associated to network devices like IP addresses are. XIP addresses do not have the same semantic of an IP address. Even XIDs are not assigned to interfaces, for example, an HID is associated to a machine, not an interface.
+
+Supporting implementing principals in userland is not on the roadmap anymore because it turned out that each principal makes use of different kernel APIs to work, and restricting userland principals to a set of kernel APIs would limit userland principals' scope. Moreover, Linux prototype has successfully been able to componentize principals as kernel modules.
