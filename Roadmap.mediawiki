@@ -104,7 +104,7 @@ The last item would eliminate the need for DHCP, and can be seem is just an exte
 Moreover, given the great complexity a full implementation of NWP would show, it should be fleshed out in userland. Thus, the current NWP in the kernel should be removed, and all communication with the kernel to maintain the neighbor table must go through Netlink.
 
 
-==Designing an ICMP-loke protocol==
+==Designing an ICMP-like protocol==
 Depend on: Fleshing intrinsic security out for SID principal
 
 Status: Not started
