@@ -60,6 +60,8 @@ Status: Not started
 
 At this stage one can have a testbed to experiment congestion control algorithms. If the congestion control solution could be implemented as a header just above XIP and below all others, it would automatically make everything congestion control aware!
 
+The code must also discover the Path MTU.
+
 
 ==Fast path's dependency bookkeeping (Fast-path)==
 Depends on: Foundation and principals AD, HID, and SID
