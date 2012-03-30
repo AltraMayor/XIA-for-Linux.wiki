@@ -43,7 +43,7 @@ Notice that "#" means the shell is running with root privileges. The content of 
 
 Notice that the content will different every time it's generated. The format of the file is as follows:
 
-# XIA address following format described at [https://xia.basecamphq.com/W3777862].
+# XIA address following format described at [[Human readable XIP address format]].
 # Empty line.
 # Private key in PEM format.
 
