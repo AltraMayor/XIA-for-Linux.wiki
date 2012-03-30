@@ -51,6 +51,10 @@ Status: Not started
 
 Since Linux's "neighbour" (British spelling) subsystem, which links network devices to network protocols, is built under the assumption of an ARP-like protocol being used, HID does not support this subsystem. This requires that HID principal fills in a notoriously gap: link-layer header cache.
 
+In order to cache L2 headers, HID principal must support MAC-address changes like the one shown in this example:
+
+ ip link set eth0 lladrr 01:02:03:04:05:06
+
 
 ==Local HIDs be bound to network interfaces==
 Depends on: HID principal and Fast path's dependency bookkeeping
