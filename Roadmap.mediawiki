@@ -36,12 +36,12 @@ At this stage one can have a testbed to experiment congestion control algorithms
 The code must also discover the Path MTU.
 
 
-==Fast path's dependency bookkeeping (Fast-path)==
+==Negative dependency bookkeeping for XIP DST tables==
 Depends on: Foundation and principals AD, HID, and SID
 
 Status: Not started
 
-Since routing tables are mutable, and potentially in high frequency for some principals, one can't just flush the fast-path table (cache) when an modification in the routing table is made; otherwise the performance could be even worse than slow path, and would produce traffic hiccups in busy routers. Also, the bookkeeping must take into account that principals can be loaded/unloaded any time.
+XIP DST entries must be invalidated when they rely on the non-existence of either a principal (i.e. the principal isn't loaded into the kernel), or an XID of a known principal; a principal becomes known when it's loaded in the kernel. Negative dependency is essential in XIP because routing cache will end up making wrong decisions without it.
 
 
 ==Local HIDs be bound to network interfaces==
@@ -147,7 +147,7 @@ Here is the list of implemented items necessary for the foundation of XIP:
 # Applications to manage configuration (package xiaconf). Package xiaconf is a analogue of iproute2 for XIA, that is, xiaconf is a collection of utilities for controlling an XIA stack.
 # Principals as independent kernel modules. Not only does it make developing new principals easier, it also bounds the complexity of the whole code since all principals are independent.
 # Support for LXC (http://lxc.sourceforge.net/). LXC is relevant for two reasons, it simplifies sophisticate testing/debugging, and is a cutting-edge virtualization mechanism supported in Linux that makes it important to push XIA for cloud providers/users. Although LXC is not trivial to understand, it turned out that supporting LXC took little coding effort and helped to organize the code.
-# Forwarding API for principals with support for fast path (Linux DST subsystem) and positive dependency.
+# Forwarding API for principals with support for fast path (Linux DST subsystem) and positive dependency. Positive dependency is important to avoid flushing routing cache whenever an modification in the routing table is made; otherwise the performance could be even worse than slow path, and would produce traffic hiccups in busy routers.
 
 
 ==HID principal==
