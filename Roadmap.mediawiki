@@ -44,6 +44,14 @@ Status: Not started
 XIP DST entries must be invalidated when they rely on the non-existence of either a principal (i.e. the principal isn't loaded into the kernel), or an XID of a known principal; a principal becomes known when it's loaded in the kernel. Negative dependency is essential in XIP because routing cache will end up making wrong decisions without it.
 
 
+==Link-layer header cache in HIDs==
+Depends on: HID
+
+Status: Not started
+
+Since Linux's "neighbour" (British spelling) subsystem, which links network devices to network protocols, is built under the assumption of an ARP-like protocol being used, HID does not support this subsystem. This requires that HID principal fills in a notoriously gap: link-layer header cache.
+
+
 ==Local HIDs be bound to network interfaces==
 Depends on: HID principal and Fast path's dependency bookkeeping
 
@@ -156,8 +164,6 @@ Depends on: Foundation
 Status: DONE
 
 HID principal integrates with XIP's routing table, application <tt>xip</tt>, and packet forwarding. HID also implements a very simple version of Neighbor Watch Protocol (NWP) that fills in a role similar to ARP's one in IPv4.
-
-Since Linux's "neighbour" (British spelling) subsystem, which links network devices to network protocols, is built under the assumption of an ARP-like protocol being used, HID does not support this subsystem. This requires that HID principal fills in a few gaps, notoriously L2-header cache.
 
 
 =OUT OF ROADMAP=
