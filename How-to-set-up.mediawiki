@@ -1,0 +1,163 @@
+Not all operations below require administrative rights, but for simplicity, the text assumes that you are logged in as root.
+
+==HID Principal==
+
+===Obtaining HIDs===
+
+One needs to generate HIDs in order to set addresses to a machine. The command <code>xip</code> shown below generate an HID and save it to "/etc/xia/hid/prv/xia1":
+
+ # xip hid new xia1
+
+Notice that "#" means the shell is running with root privileges. The content of the generated file is shown below:
+
+ # cat /etc/xia/hid/prv/xia1 
+ hid-e6c604830b595ed20e706088301b516de8c8cf15-0
+ 
+ -----BEGIN RSA PRIVATE KEY-----
+ MIIEowIBAAKCAQEAt50XdeQveCXm9YmmIcts0eRrwGAYDhzMjBys9U5TqX+vH4sH
+ JhSM7AO/n9RIWwXMvxHbGJkwao4Zshzm2wGbtThS+8QipXeweV03cBM3+udNx8gY
+ pGYT7F/OlMWGDyrB5F19fUZ8LSyn7N0hlV0GpFh3R6qbDXcsJ4NDpEHgGWaXIt+e
+ KxQTdJnP9B4vpEe72U+Oy/1ZNHvG4EW2TK+u5O3hQJtH2jeuzdcVzNl6024NJn5z
+ LXl+I0IWJoLLR6F7Sx49gT0PQ6+OZq/QrcnAkzKKupfFrTKhDMluaxOYIzd5ahqf
+ 2uhADqABLL8YBEBS0gN6rXLkCP7GukpFUp2cAwIDAQABAoIBAQCdCiqqlgNTi3dB
+ wfzpIodr7SWLX6SzTUZU/6GeHOPJMH+jRtFSbHkq0vntxS4tS4SWVrtBCqQyPl8T
+ y0xXO8Tk9ctjsZjAVOIGqwdjP8y9N19641TQJs4beMXC0D2cc0FqA9v0bXh/WpY1
+ K9wxV2L65P7/uJbsqWSGVupfbkgw7+4ahCM6IhrlOLrGFYmLHmL/GXH9wDrSox9t
+ uTs5o4pknjw4GqM8c+pPnZ/achA1FQOzOdPhbFCXuVMVBk67pg8MoEG1OcTfM4ij
+ mR5l6CAxXm16oWY9n0F3V19UKKaVOMOID7GV/xjDxxKabNa/XYLrDTpe3AoxtfU+
+ I9tN1/8hAoGBAOVFIE+xyqsnbdLOBE/ObWMwTxsdsO2P/UhGVlVR57KnirI9W5wP
+ N4wgTfjcJNPgid6R7cTh9fDcMcAKOx0QFUiodmJhLDPXR+3Z9krePz1VJMmqLXv8
+ x+/SzMAkx/nZBIj4iP+MBOioYtTcs44yQ56b9N5GjiKfZfS/2t59Ca4vAoGBAM0F
+ SfVZM2ON/bbRzsFEzKKWRjca+BuKDOPXxZNaCkOiIwBvWaJMIMA2IZ99CZb3sMB5
+ NbmNTHsLkm8AAwvDJ2Dl2fAuruilRggZ17+UuPE2pJYSqth7bjjqOMqAf+1wlaj9
+ o47/+3GMDlbj6jX3PGWLGPHO1O4SU5Fz3M6Abi5tAoGAOCbVAg/GVmLix/WDItSo
+ /9kOFtMPyS8x1mi7rkvQFnZoRr02WaN0dFJZJnEsZ+QfgC53cHfzF1mmqaUX00dk
+ HxZ7YB7yh4PbbwqqAq4qCOh4iRev6iUABuG3GfwoKi4XqUBNtWDituS+x+mB5Hq1
+ CvyhXWskVqB5hRcUENfI7isCgYBSWZF/bzjpABus11FI6C2aEOpbMAYAac8LpZvC
+ uCPvTqzoe9FxE0sEabnPqhW0AgGJDia6RTs3IUrMMyEGFHk4vppvkxDGebxLfLXg
+ SgiPOveZIB5nngyD5/CvxjWcVeCHZHnR8pg435zS4fEthAVKdDisx/tXNR1EC1nh
+ yEx5cQKBgGaxMOuLiP1AySqnnfQsTfnf50sMuugECesGjdJy8/zJ73RsLOAw+9sf
+ JcvjyALY0SEQB8vA7W75v79Ok+IsCHo1ULbv9gf4KMjyrJBBqYaRcEpo5AqqjHcf
+ A0t9saPql6VKrPT+IWZXJ7zhBUmMv8hllXDg/FCK/2JOVCZW6JRi
+ -----END RSA PRIVATE KEY-----
+
+Notice that the content will different every time it's generated. The format of the file is as follows:
+
+# XIA address following format described at [https://xia.basecamphq.com/W3777862].
+# Empty line.
+# Private key in PEM format.
+
+The address part can be freely modified to contain the network prefix, however, the HID has to be the only sink, and one must include a netmask edge [https://xia.basecamphq.com/W3802415] if necessary. Adding the network prefix to the HID file is a temporary solution. Later, it's desirable to have Router Solicitations (RS) and Router Advertisements (RA) as in IPv6 to ease management. Having a simple way to managing network prefixes is important to build a large testbed in GENI.
+
+
+===Obtaining the public file of an address===
+
+In some occasions, one may want to pass an address to another machine. This can be done as follows:
+
+ # xip hid getpub xia1
+ hid-e6c604830b595ed20e706088301b516de8c8cf15-0
+ 
+ -----BEGIN PUBLIC KEY-----
+ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt50XdeQveCXm9YmmIcts
+ 0eRrwGAYDhzMjBys9U5TqX+vH4sHJhSM7AO/n9RIWwXMvxHbGJkwao4Zshzm2wGb
+ tThS+8QipXeweV03cBM3+udNx8gYpGYT7F/OlMWGDyrB5F19fUZ8LSyn7N0hlV0G
+ pFh3R6qbDXcsJ4NDpEHgGWaXIt+eKxQTdJnP9B4vpEe72U+Oy/1ZNHvG4EW2TK+u
+ 5O3hQJtH2jeuzdcVzNl6024NJn5zLXl+I0IWJoLLR6F7Sx49gT0PQ6+OZq/QrcnA
+ kzKKupfFrTKhDMluaxOYIzd5ahqf2uhADqABLL8YBEBS0gN6rXLkCP7GukpFUp2c
+ AwIDAQAB
+ -----END PUBLIC KEY-----
+
+To save it as a file, just redirect the output with '>'. Notice that the output has the public key, not the private key, so the content can be openly published, but cannot be used to assign an address to a machine.
+
+===Managing a machine's HID===
+
+An address can be assigned to a machine as follows:
+
+ # xip hid addaddr xia1
+
+The following command shows all assigned HIDs:
+
+ # xip hid showaddrs
+ to hid-7ac27f90663ef36da12cfcc37c9a6bb6b85dec96
+ flags []
+
+The following sequence of commands shows how to remove an HID:
+
+ # xip hid new xia2
+ # xip hid addaddr xia2
+ # xip hid showaddrs
+ to hid-772a66684976473f1a781086fb51521f2eaa4044
+ flags []
+ 
+ to hid-7ac27f90663ef36da12cfcc37c9a6bb6b85dec96
+ flags []
+ 
+ # xip hid deladdr xia2
+ # xip hid showaddrs
+ to hid-7ac27f90663ef36da12cfcc37c9a6bb6b85dec96
+ flags []
+
+===Managing a machine's HID neighbors===
+
+Neighborhood Watch Protocol (NWP) automatically manages a machine's HID neighbors, so there is no real need for using the commands in this section. These commands are mainly intended for troubleshooting.
+
+A neighbor can be added to a machine as follows:
+
+ # xip hid addneigh 7ac27f90663ef36da12cfcc37c9a6bb6b85dec96 \
+ lladdr 00:90:f5:ba:71:5f dev eth0
+
+The following command shows all added neighbors:
+
+ # xip hid showneighs
+ to hid-7ac27f90663ef36da12cfcc37c9a6bb6b85dec96
+ lladdr: 00:90:f5:ba:71:5f	dev: eth0
+ flags []
+
+The following sequence of commands shows how to remove a neighbor:
+
+ # xip hid addneigh 12347f90663ef36da12cfcc37c9a6bb6b85dec96 \
+ lladdr DE:AD:f5:ba:BE:EF dev eth0
+ # xip hid showneighs
+ to hid-12347f90663ef36da12cfcc37c9a6bb6b85dec96
+ lladdr: de:ad:f5:ba:be:ef	dev: eth0
+ flags []
+ 
+ to hid-7ac27f90663ef36da12cfcc37c9a6bb6b85dec96
+ lladdr: 00:90:f5:ba:71:5f	dev: eth0
+ flags []
+ 
+ # xip hid delneigh 12347f90663ef36da12cfcc37c9a6bb6b85dec96 \
+ lladdr DE:AD:f5:ba:BE:EF dev eth0
+ # xip hid showneighs
+ to hid-7ac27f90663ef36da12cfcc37c9a6bb6b85dec96
+ lladdr: 00:90:f5:ba:71:5f	dev: eth0
+ flags []
+
+
+==AD Principal==
+
+===Adding a route into AD routing table===
+
+ # xip ad addroute e6c604830b595ed20e706088301b516de8c8cf15 tbl main \
+ gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701
+
+The command above adds destination AD e6c604830b595ed20e706088301b516de8c8cf15 to main table such that packets destined to this AD will be forwarded to hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701 through interface eth0.
+
+===Removing a route from AD routing table===
+
+ # xip ad delroute e6c604830b595ed20e706088301b516de8c8cf15 tbl main
+
+The command above undo the previous <tt>xip ad addroute</tt>.
+
+===Listing an AD routing table===
+
+The command to list all table main is as follows:
+
+ # xip ad dump tbl main
+ to ad-aaaa04830b595ed20e706088301b516de8c8cf15
+ gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701 flags []
+ 
+ to ad-bbbb04830b595ed20e706088301b516de8c8cf15
+ gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701 flags []
+
+There only two tables: local and main. Table local holds all XIDs that are hosted on the machine, whereas table main holds all other XIDs.
