@@ -2,39 +2,12 @@ The implementation steps of Linux XIA stack are described below. The roadmap pre
 
 =To be Done=
 
-==XIP Foundation==
-Depends on: none
-
-Status: In progress
-
-Here is the list of implemented items necessary for the foundation of XIP:
-# XIP routing tables. It was implemented with a sophisticated lock mechanism that supports concurrent writes, lockless reads, and on-demand expansion.
-# Support for RTNetlink API. RTNetlink API allows one to write routing daemons in userland, and applications to manage the XIP stack. Notice that RTNetlink API is the same API daemons like Quagga (http://www.quagga.net/) use to manage IP's routing tables.
-# Applications to manage configuration (package xiaconf). Package xiaconf is a analogue of iproute2 for XIA, that is, xiaconf is a collection of utilities for controlling an XIA stack.
-# Principals as independent kernel modules. Not only does it make developing new principals easier, it also bounds the complexity of the whole code since all principals are independent.
-# Support for LXC (http://lxc.sourceforge.net/). LXC is relevant for two reasons, it simplifies sophisticate testing/debugging, and is a cutting-edge virtualization mechanism supported in Linux that makes it important to push XIA for cloud providers/users. Although LXC is not trivial to understand, it turned out that supporting LXC took little coding effort and helped to organize the code.
-
-Still missing items:
-# Designing/implementing forwarding API for principals with support for fast path.
-# Supporting DST subsystem. This Linux subsystem works as glue among routing, forwarding, routing cache, and neighbor subsystem.
-
-
 ==AD principal==
 Depends on: Foundation
 
 Status: Missing packet forwarding
 
 AD principal integrates with XIP's routing table, application xip, and packet forwarding.
-
-
-==HID principal==
-Depends on: Foundation
-
-Status: Missing packet forwarding
-
-HID principal integrates with XIP's routing table, application <tt>xip</tt>, and packet forwarding. HID also implements a very simple version of Neighbor Watch Protocol (NWP) that fills in a role similar to ARP's one in IPv4.
-
-Since Linux's "neighbour" (British spelling) subsystem, which links network devices to network protocols, is built under the assumption of an ARP-like protocol being used, XIP does not support this subsystem. This requires that HID principal fills in a few gaps, notoriously L2-header cache, and support to DST's input and output methods.
 
 
 ==UPD-like transport (SID principal)==
@@ -163,7 +136,28 @@ Raw sockets have to be redesigned to be a way of first testing ideas for princip
 
 =DONE=
 
-This section is still useless, but since a running prototype is now in sight, one is allowed to get overexcited. :)
+==XIP Foundation==
+Depends on: none
+
+Status: DONE
+
+Here is the list of implemented items necessary for the foundation of XIP:
+# XIP routing tables. It was implemented with a sophisticated lock mechanism that supports concurrent writes, lockless reads, and on-demand expansion.
+# Support for RTNetlink API. RTNetlink API allows one to write routing daemons in userland, and applications to manage the XIP stack. Notice that RTNetlink API is the same API daemons like Quagga (http://www.quagga.net/) use to manage IP's routing tables.
+# Applications to manage configuration (package xiaconf). Package xiaconf is a analogue of iproute2 for XIA, that is, xiaconf is a collection of utilities for controlling an XIA stack.
+# Principals as independent kernel modules. Not only does it make developing new principals easier, it also bounds the complexity of the whole code since all principals are independent.
+# Support for LXC (http://lxc.sourceforge.net/). LXC is relevant for two reasons, it simplifies sophisticate testing/debugging, and is a cutting-edge virtualization mechanism supported in Linux that makes it important to push XIA for cloud providers/users. Although LXC is not trivial to understand, it turned out that supporting LXC took little coding effort and helped to organize the code.
+# Forwarding API for principals with support for fast path (Linux DST subsystem) and positive dependency.
+
+
+==HID principal==
+Depends on: Foundation
+
+Status: DONE
+
+HID principal integrates with XIP's routing table, application <tt>xip</tt>, and packet forwarding. HID also implements a very simple version of Neighbor Watch Protocol (NWP) that fills in a role similar to ARP's one in IPv4.
+
+Since Linux's "neighbour" (British spelling) subsystem, which links network devices to network protocols, is built under the assumption of an ARP-like protocol being used, HID does not support this subsystem. This requires that HID principal fills in a few gaps, notoriously L2-header cache.
 
 
 =OUT OF ROADMAP=
