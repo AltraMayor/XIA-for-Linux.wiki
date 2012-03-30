@@ -47,7 +47,7 @@ Notice that the content will different every time it's generated. The format of 
 # Empty line.
 # Private key in PEM format.
 
-The address part can be freely modified to contain the network prefix, however, the HID has to be the only sink, and one must include a netmask edge [https://xia.basecamphq.com/W3802415] if necessary. Adding the network prefix to the HID file is a temporary solution. Later, it's desirable to have Router Solicitations (RS) and Router Advertisements (RA) as in IPv6 to ease management. Having a simple way to managing network prefixes is important to build a large testbed in GENI.
+The address part can be freely modified to contain the network prefix, however, the HID has to be the only sink, and one must include a [[Netmask edges]] if necessary. Adding the network prefix to the HID file is a temporary solution. Later, it's desirable to have Router Solicitations (RS) and Router Advertisements (RA) as in IPv6 to ease management. Having a simple way to managing network prefixes is important to build a large testbed in GENI.
 
 
 ===Obtaining the public file of an address===
