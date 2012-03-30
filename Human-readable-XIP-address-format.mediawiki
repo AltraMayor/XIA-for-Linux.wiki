@@ -1,49 +1,49 @@
-The following is the grammar that describes the human-readable XIA address format implemented in the Linux XIP prototype:
+The following is the grammar that describes the human-readable XIA address format implemented:
 
-XIA_ADDRESS ::=		DAG
-			| '!' DAG
-			| '!'
-
-DAG ::=			LAST_NODE
-			| NODE_LIST NODE_SEP LAST_NODE
-
-NODE_LIST ::=		NODE
-			| NODE_LIST NODE_SEP NODE
-
-NODE_SEP ::=		':'
-			| ':' '\n'
-
-NODE ::=		XID_TYPE '-' XID EDGES0
-
-LAST_NODE ::=		XID_TYPE '-' XID EDGES1
-
-XID_TYPE ::=		'0x' < 32-bit hexadecimal positive number >
-			| < XID type name; it can't start with '0x', neither contain '-' >
-
-XID ::=			< Zero-padded, 40-digit hexadecimal number >
-
-EDGES0 ::=		/* Empty */
-			| EDGES1
-
-EDGES1 ::=		'-' EDGE
-			| '-' EDGE EDGE
-			| '-' EDGE EDGE EDGE
-			| '-' EDGE EDGE EDGE EDGE
-
-EDGE ::=		CHOSEN_EDGE INDEX
-
-CHOSEN_EDGE ::=		/* Empty */
-			| '>'
-
-INDEX ::=		< One-digit 36-base number >
-			| '+'
-			| '*'
+ XIA_ADDRESS ::=	DAG
+ 			| '!' DAG
+ 			| '!'
+ 
+ DAG ::=		LAST_NODE
+ 			| NODE_LIST NODE_SEP LAST_NODE
+ 
+ NODE_LIST ::=		NODE
+ 			| NODE_LIST NODE_SEP NODE
+ 
+ NODE_SEP ::=		':'
+ 			| ':' '\n'
+ 
+ NODE ::=		XID_TYPE '-' XID EDGES0
+ 
+ LAST_NODE ::=		XID_TYPE '-' XID EDGES1
+ 
+ XID_TYPE ::=		'0x' < 32-bit hexadecimal positive number >
+ 			| < XID type name; it can't start with '0x', neither contain '-' >
+ 
+ XID ::=		< Zero-padded, 40-digit hexadecimal number >
+ 
+ EDGES0 ::=		/* Empty */
+ 			| EDGES1
+ 
+ EDGES1 ::=		'-' EDGE
+ 			| '-' EDGE EDGE
+ 			| '-' EDGE EDGE EDGE
+ 			| '-' EDGE EDGE EDGE EDGE
+ 
+ EDGE ::=		CHOSEN_EDGE INDEX
+ 
+ CHOSEN_EDGE ::=		/* Empty */
+ 			| '>'
+ 
+ INDEX ::=		< One-digit 36-base number >
+ 			| '+'
+ 			| '*'
 
 Notice that this grammar includes invalid addresses, for example addresses whose edges point to nonexistent nodes, or represent an unconnected DAG. It is not a bug, but a desirable feature! If a human-readable format does not include those invalid addresses, it could not be used to print out addresses of an XIP packet that could potentially be invalid.
 
 The prefix “!” indicates that the address is invalid; it is useful for debugging. The address “!” means that the DAG is empty. There is a ':' between each two consecutive nodes. The case in which a '\n' follows a ':' is supported just for convenience. A chosen edge is marked with '>' before its index; edges are chosen while packets are forwarded.
 
-The nonterminal DAG can be arbitrarily long, but the current implementation has a limit of nine nodes in the DAG data struct due to the sizeof(struct sockaddr_xia) compromise (https://xia.basecamphq.com/W3720493). The nonterminal LAST_NODE represents a sink (i.e. no edges) whose edges represent the edges of the entry node.
+The nonterminal DAG can be arbitrarily long, but the current implementation has a limit of nine nodes in the DAG data struct due to the [[sizeof(struct sockaddr_xia) compromise]]. The nonterminal LAST_NODE represents a sink (i.e. no edges) whose edges represent the edges of the entry node.
 
 The token XID_TYPE was made not-zero-padded to shorten the address where possible, whereas XID is zero-padded to avoid confusion since it is expected to be a cryptographic number. Base64 was avoided because differencing case and extra symbols can be confusing. XID_TYPE is greater than zero because zero is reserved to identify "not a type".
 
@@ -51,9 +51,9 @@ XID_TYPE can also be a readable identifier in the same spirit file /etc/services
 
 Nonterminal EDGES has a variable size to shorten the address where possible. Notice that the grammar recognizes multiple chosen edges although a valid address has none or only one chosen edge per node. Again, it is important to support printing out potentially invalid addresses.
 
-Token INDEX is a one-digit 36-base number to make it easier to know how many edges are present; it is enough to count the number of digits. Any index greater than 35 (i.e. 'z') is represented by '+', and an empty edge by '*'. Trailing empty edges are optional, but printing them out is useful for debugging. A non-empty edge after an empty edge is semantically invalid and such addresses should start with '!'. The sizeof(struct sockaddr_xia) compromise ensures that no index in a valid address should be greater than 'z'.
+Token INDEX is a one-digit 36-base number to make it easier to know how many edges are present; it is enough to count the number of digits. Any index greater than 35 (i.e. 'z') is represented by '+', and an empty edge by '*'. Trailing empty edges are optional, but printing them out is useful for debugging. A non-empty edge after an empty edge is semantically invalid and such addresses should start with '!'. The [[sizeof(struct sockaddr_xia) compromise]] ensures that no index in a valid address should be greater than 'z'.
 
 An example of an XIA address according to this grammar is the following:
 
-0x1-1234567890123456789012345678901234567890-1:
-0x2-123456789a123456789a123456789a123456789a-0
+ 0x1-1234567890123456789012345678901234567890-1:
+ 0x2-123456789a123456789a123456789a123456789a-0
