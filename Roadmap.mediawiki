@@ -2,14 +2,6 @@ The implementation steps of Linux XIA stack are described below. The roadmap pre
 
 =To be done=
 
-==AD principal==
-Depends on: Foundation
-
-Status: Missing packet forwarding
-
-AD principal integrates with XIP's routing table, application xip, and packet forwarding.
-
-
 ==UPD-like transport (SID principal)==
 Depends on: XIPNIC
 
@@ -168,6 +160,14 @@ Depends on: Foundation
 Status: DONE
 
 HID principal integrates with XIP's routing table, application <tt>xip</tt>, and packet forwarding. HID also implements a very simple version of Neighbor Watch Protocol (NWP) that fills in a role similar to ARP's one in IPv4.
+
+
+==AD principal==
+Depends on: Foundation
+
+Status: DONE
+
+AD principal integrates with XIP's routing table, application xip, and packet forwarding.
 
 
 =OUT OF ROADMAP=
