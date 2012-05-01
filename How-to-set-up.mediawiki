@@ -142,10 +142,12 @@ In order to add AD ffffff830b595ed20e706088301b516de8c8cf15 and AD eeeeee830b595
 
  # xip ad addlocal ffffff830b595ed20e706088301b516de8c8cf15
  # xip ad addlocal eeeeee830b595ed20e706088301b516de8c8cf15
+ # xip ad show locals
 
 To remove AD eeeeee830b595ed20e706088301b516de8c8cf15, use the following command:
 
  # xip ad dellocal eeeeee830b595ed20e706088301b516de8c8cf15
+ # xip ad show locals
 
 
 ===Adding a route into AD routing table===
