@@ -136,16 +136,28 @@ The following sequence of commands shows how to remove a neighbor:
 
 ==AD Principal==
 
+===Managing AD local routing table===
+
+In order to add AD ffffff830b595ed20e706088301b516de8c8cf15 and AD eeeeee830b595ed20e706088301b516de8c8cf15 as local ADs, issue the following commands:
+
+ # xip ad addlocal ffffff830b595ed20e706088301b516de8c8cf15
+ # xip ad addlocal eeeeee830b595ed20e706088301b516de8c8cf15
+
+To remove AD eeeeee830b595ed20e706088301b516de8c8cf15, use the following command:
+
+ # xip ad dellocal eeeeee830b595ed20e706088301b516de8c8cf15
+
+
 ===Adding a route into AD routing table===
 
- # xip ad addroute e6c604830b595ed20e706088301b516de8c8cf15 tbl main \
+ # xip ad addroute e6c604830b595ed20e706088301b516de8c8cf15 \
  gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701
 
-The command above adds destination AD e6c604830b595ed20e706088301b516de8c8cf15 to main table such that packets destined to this AD will be forwarded to hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701 through interface eth0.
+The command above adds destination AD e6c604830b595ed20e706088301b516de8c8cf15 to main table such that packets destined to this AD will be forwarded to hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701.
 
 ===Removing a route from AD routing table===
 
- # xip ad delroute e6c604830b595ed20e706088301b516de8c8cf15 tbl main
+ # xip ad delroute e6c604830b595ed20e706088301b516de8c8cf15
 
 The command above undo the previous <tt>xip ad addroute</tt>.
 
@@ -153,7 +165,7 @@ The command above undo the previous <tt>xip ad addroute</tt>.
 
 The command to list all table main is as follows:
 
- # xip ad dump tbl main
+ # xip ad show routes
  to ad-aaaa04830b595ed20e706088301b516de8c8cf15
  gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701 flags []
  
