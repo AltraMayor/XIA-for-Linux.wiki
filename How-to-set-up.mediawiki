@@ -1,5 +1,7 @@
 Not all operations below require administrative rights, but for simplicity, the text assumes that you are logged in as root.
 
+Notice that for each principal there two routing tables: local and main. Table local holds all XIDs that are hosted on the machine, whereas table main holds all other XIDs.
+
 ==HID Principal==
 
 ===Obtaining HIDs===
@@ -142,36 +144,34 @@ In order to add AD ffffff830b595ed20e706088301b516de8c8cf15 and AD eeeeee830b595
 
  # xip ad addlocal ffffff830b595ed20e706088301b516de8c8cf15
  # xip ad addlocal eeeeee830b595ed20e706088301b516de8c8cf15
+
+To show the just added local ADs:
+
  # xip ad show locals
+ to ad-eeeeee830b595ed20e706088301b516de8c8cf15
+  flags []
+ 
+ to ad-ffffff830b595ed20e706088301b516de8c8cf15
+  flags []
 
 To remove AD eeeeee830b595ed20e706088301b516de8c8cf15, use the following command:
 
  # xip ad dellocal eeeeee830b595ed20e706088301b516de8c8cf15
- # xip ad show locals
 
 
-===Adding a route into AD routing table===
+===Managing AD main routing table (routes)===
+
+The command below adds destination AD e6c604830b595ed20e706088301b516de8c8cf15 to main table such that packets destined to this AD will be forwarded to hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701.
 
  # xip ad addroute e6c604830b595ed20e706088301b516de8c8cf15 \
  gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701
 
-The command above adds destination AD e6c604830b595ed20e706088301b516de8c8cf15 to main table such that packets destined to this AD will be forwarded to hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701.
-
-===Removing a route from AD routing table===
-
- # xip ad delroute e6c604830b595ed20e706088301b516de8c8cf15
-
-The command above undo the previous <tt>xip ad addroute</tt>.
-
-===Listing an AD routing table===
-
 The command to list all table main is as follows:
 
  # xip ad show routes
- to ad-aaaa04830b595ed20e706088301b516de8c8cf15
+ to ad-e6c604830b595ed20e706088301b516de8c8cf15
  gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701 flags []
  
- to ad-bbbb04830b595ed20e706088301b516de8c8cf15
- gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701 flags []
+The command below undoes the previous <tt>xip ad addroute</tt>.
 
-There only two tables: local and main. Table local holds all XIDs that are hosted on the machine, whereas table main holds all other XIDs.
+ # xip ad delroute e6c604830b595ed20e706088301b516de8c8cf15
