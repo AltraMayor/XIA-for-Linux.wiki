@@ -1,3 +1,5 @@
+If you still don't have a kernel with XIA stack and package xiaconf installed, please go to page [[How to install]].
+
 Not all operations below require administrative rights, but for simplicity, the text assumes that you are logged in as root.
 
 Notice that for each principal there two routing tables: local and main. Table local holds all XIDs that are hosted on the machine, whereas table main holds all other XIDs.
