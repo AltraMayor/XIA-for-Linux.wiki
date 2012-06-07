@@ -124,3 +124,7 @@ One clones xiaconf's repository with the following command:
 ===Compiling & Installing===
 
 Follow "howto" at the root of the repository.
+
+==Got XIA?==
+
+Once you have a kernel with XIA stack and package xiaconf installed, you may want to read page [[How to set up]].
