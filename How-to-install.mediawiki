@@ -18,14 +18,16 @@ Cloning the repository is straightforward, on a shell enter the following comman
 
 The branch "master" of this repository is Linus' tree, so the reader will want to stay at branch "xia" all times. Use the following command to switch branch:
 
+ $ cd XIA-for-Linux
  $ git checkout xia
 
 
 ===Compiling and packaging===
 
-All commands in this section assumes the current path is the root of the local copy of the git repository. If it is not the case, change the current path now as follows:
+All commands in this section assumes the current path is the root of the local copy of the git repository, and that branch xia is checked out. If it is not the case, change the current path, and check out branch xia now as follows:
 
  $ cd XIA-for-Linux
+ $ git checkout xia
 
 Before compiling the kernel, one has to configure it. The following commands copy the configuration on the machine used, and fill the rest of the options with defaults. There will "always" be new options because it is the development kernel.
 
