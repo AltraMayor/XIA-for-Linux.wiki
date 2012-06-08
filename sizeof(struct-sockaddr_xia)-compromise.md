@@ -4,4 +4,4 @@ When a socket system call (e.g. bind(2)) passes an struct sockaddr to Linux's ke
 
 With 128 bytes, one can fit 128%28=4 nodes in an XIP address. Although four nodes should be enough to most cases, it's is rather small in general. Whereas 256 bytes can fit 256%28=9 nodes, an odd number, but a reasonable one. Moreover, a header with two maximum-size addresses of 9 nodes would take 8+2*9*28=512 bytes; it's a nice number 512=2^9! It still is a big header when compared to a 20-byte, without-options IP header, but it's "okay" given all the flexibility that is built in it, and the fact that it fits an MTU of 1500B.
 
-This discussion implies that include/linux/socket.h:_K_SS_MAXSIZE must be redefined to 256, and struct sockaddr_xia must limit the number of nodes to 9.
+This discussion implies that constant include/linux/socket.h:_K_SS_MAXSIZE must be redefined to 256, and struct sockaddr_xia must limit the number of nodes to 9.
