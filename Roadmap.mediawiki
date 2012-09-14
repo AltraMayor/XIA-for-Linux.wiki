@@ -2,14 +2,6 @@ The implementation steps of Linux XIA stack are described below. The roadmap pre
 
 =To be done=
 
-==UPD-like transport (SID principal)==
-Depends on: XIPNIC
-
-Status: Not started
-
-The simplest possible transport protocol, and still useful to be able to easily patch UDP applications later on. Having this transport protocol running should make the implementation of a more complex transport protocol easier.
-
-
 ==TCP-like transport (SID principal)==
 Depends on: UDP-like transport
 
@@ -168,6 +160,13 @@ Depends on: Foundation
 Status: DONE
 
 AD principal integrates with XIP's routing table, application xip, and packet forwarding.
+
+==eXpressive Datagram Principal (XDP)==
+Depends on: XIPNIC
+
+Status: Done
+
+XDP implements a UDP-like protocol, but it's header less. XDP doesn't add checksum, and since XIP doesn't support fragmentation, neither does XDP.
 
 
 =OUT OF ROADMAP=
