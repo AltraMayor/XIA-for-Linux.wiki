@@ -84,6 +84,7 @@ Once the machine booted, login as root, and load the XIA's stack:
  # modprobe xia
  # modprobe xia_ppal_ad
  # modprobe xia_ppal_hid
+ # modprobe xia_ppal_xdp
 
 Notice that at this point, the following principal modules are not available:
 
