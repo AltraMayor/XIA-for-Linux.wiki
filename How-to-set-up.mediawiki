@@ -177,3 +177,17 @@ The command to list all table main is as follows:
 The command below undoes the previous <tt>xip ad addroute</tt>.
 
  # xip ad delroute e6c604830b595ed20e706088301b516de8c8cf15
+
+==XDP Principal==
+
+===Showing XDP sockets===
+
+XDP's local table is kept through Socket API, so the command xip can only list the bounded XDP sockets as in this example:
+
+ # xip xdp shows
+ local xdp-007f4e38904e83634acc7e1340ef7665e3f1f57a
+ flags []
+ 
+If the socket above were connected, there would be a line to show its peer's full address.
+
+===Managing XDP main routing table (routes)===
