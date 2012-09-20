@@ -191,3 +191,18 @@ XDP's local table is kept through Socket API, so the command xip can only list t
 If the socket above were connected, there would be a line to show its peer's full address.
 
 ===Managing XDP main routing table (routes)===
+
+The command below adds destination XDP e6c604830b595ed20e706088301b516de8c8cf15 to main table such that packets destined to this XDP will be forwarded to hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701.
+
+ # xip xdp addroute e6c604830b595ed20e706088301b516de8c8cf15 \
+ gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701
+
+The command to list all table main is as follows:
+
+ # xip xdp showroutes
+ to ad-e6c604830b595ed20e706088301b516de8c8cf15
+ gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701 flags []
+ 
+The command below undoes the previous <tt>xip xdp addroute</tt>.
+
+ # xip xdp delroute e6c604830b595ed20e706088301b516de8c8cf15
