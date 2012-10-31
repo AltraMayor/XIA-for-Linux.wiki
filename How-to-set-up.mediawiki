@@ -4,6 +4,25 @@ Not all operations below require administrative rights, but for simplicity, the 
 
 Notice that for each principal there two routing tables: local and main. Table local holds all XIDs that are hosted on the machine, whereas table main holds all other XIDs.
 
+==XIP's DST Table==
+
+XIP's DST Table, or simply DST for short, is a routing cache table that maps all four edges of the last node of an address to methods that can route that address. DST is how Linux XIA implements fast-path routing since a DST entry has all information necessary to fully forward a packet.
+
+Although XIA stack automatically maintains its DST, developers may want to dump or flush DST for debugging/testing purposes. The following example shows how to inspect DST's content, and flush it:
+
+ # xip dst show
+ to
+ 0: ad-ffffff830b595ed20e706088301b516de8c8cf15
+ 1: nat-0000000000000000000000000000000000000000
+ 2: nat-0000000000000000000000000000000000000000
+ 3: nat-0000000000000000000000000000000000000000
+ output, key_hash=0xf30a0313, chosen_edge=none
+ passthrough/sink_action=XDA_METHOD/XDA_METHOD
+ flags []
+ 
+ # xip dst flush
+ # xip dst show
+
 ==HID Principal==
 
 ===Obtaining HIDs===
