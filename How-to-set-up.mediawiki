@@ -36,7 +36,8 @@ Although XIA stack automatically maintains its DST, developers may want to dump 
  3: nat-0000000000000000000000000000000000000000
  input, key_hash=0x1854f67e, chosen_edge=0
  passthrough/sink_action=XDA_DIG/XDA_ERROR
- flags [] 
+ flags []
+ 
  # xip dst flush
  # xip dst show
 
