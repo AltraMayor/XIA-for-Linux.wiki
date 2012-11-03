@@ -1,4 +1,6 @@
-==Why does Wireshark show most of destination DAGs with an '!' at the front, and '*' at the edges?==
+==Wireshark's XIA extension==
+
+===Why does Wireshark show most of destination DAGs with an '!' at the front, and '*' at the edges?===
 
 The string format to print out DAGs is documented at [[Human readable XIP address format]]. From that page, one reads the following: ''The prefix "!" indicates that the address is invalid. Any index greater than 35 (i.e. 'z') is represented by '+', and an empty edge by '*'.''
 
