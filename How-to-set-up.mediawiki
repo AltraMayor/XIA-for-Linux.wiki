@@ -52,8 +52,6 @@ One needs to generate HIDs in order to set addresses to a machine. The command <
 Notice that "#" means the shell is running with root privileges. The content of the generated file is shown below:
 
  # cat /etc/xia/hid/prv/xia1 
- hid-e6c604830b595ed20e706088301b516de8c8cf15-0
- 
  -----BEGIN RSA PRIVATE KEY-----
  MIIEowIBAAKCAQEAt50XdeQveCXm9YmmIcts0eRrwGAYDhzMjBys9U5TqX+vH4sH
  JhSM7AO/n9RIWwXMvxHbGJkwao4Zshzm2wGbtThS+8QipXeweV03cBM3+udNx8gY
@@ -82,21 +80,15 @@ Notice that "#" means the shell is running with root privileges. The content of 
  A0t9saPql6VKrPT+IWZXJ7zhBUmMv8hllXDg/FCK/2JOVCZW6JRi
  -----END RSA PRIVATE KEY-----
 
-Notice that the content will different every time it's generated. The format of the file is as follows:
-
-# XIA address following format described at [[Human readable XIP address format]].
-# Empty line.
-# Private key in PEM format.
-
-The address part can be freely modified to contain the network prefix, however, the HID has to be the only sink, and one must include a [[Netmask edges]] if necessary. Adding the network prefix to the HID file is a temporary solution. Later, it's desirable to have Router Solicitations (RS) and Router Advertisements (RA) as in IPv6 to ease management. Having a simple way to managing network prefixes is important to build a large testbed in GENI.
+Notice that the content will be different every time it is generated. The content of the file is just the HID's private key in PEM format.
 
 
-===Obtaining the public file of an address===
+===Obtaining the HID and its public key===
 
 In some occasions, one may want to pass an address to another machine. This can be done as follows:
 
  # xip hid getpub xia1
- hid-e6c604830b595ed20e706088301b516de8c8cf15-0
+ hid-e6c604830b595ed20e706088301b516de8c8cf15
  
  -----BEGIN PUBLIC KEY-----
  MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt50XdeQveCXm9YmmIcts
