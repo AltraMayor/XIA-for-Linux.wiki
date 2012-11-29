@@ -20,14 +20,6 @@ At this stage one can have a testbed to experiment congestion control algorithms
 The code must also discover the Path MTU.
 
 
-==Negative dependency bookkeeping for XIP DST tables==
-Depends on: Foundation and principals AD, HID, and SID
-
-Status: Not started
-
-XIP DST entries must be invalidated when they rely on the non-existence of either a principal (i.e. the principal isn't loaded into the kernel), or an XID of a known principal; a principal becomes known when it's loaded in the kernel. Negative dependency is essential in XIP because routing cache will end up making wrong decisions without it.
-
-
 ==Link-layer header cache in HIDs==
 Depends on: HID
 
@@ -167,6 +159,14 @@ Depends on: XIPNIC
 Status: Done
 
 XDP implements a UDP-like protocol, but it's header less. XDP doesn't add checksum, and since XIP doesn't support fragmentation, neither does XDP.
+
+
+==Negative dependency bookkeeping for XIP DST tables==
+Depends on: Foundation and principals AD, HID, and XDP
+
+Status: Done
+
+XIP DST entries must be invalidated when they rely on the non-existence of either a principal (i.e. the principal isn't loaded into the kernel), or an XID of a known principal; a principal becomes known when it's loaded in the kernel. Negative dependency is essential in XIP because routing cache will end up making wrong decisions without it.
 
 
 =OUT OF ROADMAP=
