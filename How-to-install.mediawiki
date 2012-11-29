@@ -92,7 +92,7 @@ It is worth mentioning that the command <tt>modprobe xia</tt> can often be omitt
 
 One can verify if XIA modules were loaded successfully using <tt>dmesg</tt> as shown below:
 
- # dmesg | tail -n4
+ # dmesg | tail -n5
  [   92.380226] NET: Registered protocol family 40
  [   92.380238] XIA loaded
  [  103.975861] XIA Principal AD loaded
