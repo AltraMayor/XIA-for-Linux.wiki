@@ -1,0 +1,49 @@
+A network is as fast as many packets its routers can forward per second. This section describes how to evaluate Linux XIA's forwarding performance against Linux IP.
+
+==Software==
+
+Project [https://github.com/AltraMayor/net-eval Net-eval] provides three tools for the evaluation: pw, rk, pc. 
+
+* pw (Packet Writer) creates packets to random destinations sampling the destinations with a [http://en.wikipedia.org/wiki/Zipf's_law Zipf's distribution], and sends them out as fast as possible.
+
+* rk (Router Keeper) populates a router's routing table, and, if needed, keeps randomly updating the routing table at a given rate.
+
+* pc (Packet Counter) counts the number of packets sent out by a router.
+
+Download Net-eval, and follow its file 'howto' to compile it.
+
+===Files===
+
+Net-eval provides two important files:
+
+* 'seeds' is a large collection of high-entropy, 32-bit numbers collected from /dev/random. pw and rk use this file to seed their distribution sampling.
+
+* 'prefix' is a list of IPv4 CIDR obtained from [http://archive.routeviews.org/ Route Views] on March 17th, 2013 at 2pm. pw and rk use this file to generate packets and populate/update the routing table.
+
+==On the router==
+
+IMPORTANT, before any evaluation can be carried out, reverse-path filtering of the kernel must be disabled. On an Ubuntu box, this is accomplished commenting the lines below in file '/etc/sysctl.d/10-network-security.conf':
+
+ # Turn on Source Address Verification in all interfaces to
+ # prevent some spoofing attacks.
+ #net.ipv4.conf.default.rp_filter=1
+ #net.ipv4.conf.all.rp_filter=1
+
+A short description of this feature is provided [http://www.tolaris.com/2009/07/13/disabling-reverse-path-filtering-in-complex-networks/ here].
+
+The following is an example of how to call rk.
+
+ ./rk --run=1 br0 192.168.0.2 br1 192.168.1.2 br2 192.168.2.2 br3 192.168.3.2
+
+The sequence of interfaces and gateways must match the ports.
+
+==On the ports==
+
+The following are examples of how to call pw on the ports.
+
+ ./pw --pkt-len=64 --ifname=eth0 --dmac=46:ab:eb:43:b5:a1 --zipf=1.0 --nnodes=5 --run=1 --node-id=1
+ ./pw --pkt-len=64 --ifname=eth0 --dmac=02:7c:b3:2d:ff:97 --zipf=1.0 --nnodes=5 --run=1 --node-id=2
+ ./pw --pkt-len=64 --ifname=eth0 --dmac=9e:50:3c:49:07:23 --zipf=1.0 --nnodes=5 --run=1 --node-id=3
+ ./pw --pkt-len=64 --ifname=eth0 --dmac=aa:81:ec:ae:4b:8c --zipf=1.0 --nnodes=5 --run=1 --node-id=4
+
+Notice that each command is meant to be called on a single port. The option --dmac must be the MAC address of the interface of the router that that port sees.
