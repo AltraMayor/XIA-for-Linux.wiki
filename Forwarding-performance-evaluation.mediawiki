@@ -43,9 +43,9 @@ The sequence of interfaces and gateways must match the ports.
 
 Make sure that XIA is loaded.
 
- # modprobe xia
- # modprobe xia_ppal_ad
- # modprobe xia_ppal_hid
+ modprobe xia
+ modprobe xia_ppal_ad
+ modprobe xia_ppal_hid
 
 Other principals are not necessary for this evaluation. RK is calles as follows:
 
