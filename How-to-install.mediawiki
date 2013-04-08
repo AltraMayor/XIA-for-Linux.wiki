@@ -73,7 +73,7 @@ Reboot the machine and choose the new kernel in the boot loader. If the machine 
  #       set gfxpayload=\$linux_gfx_mode
  #EOF
 
-Finally, to update grub, run the following command:
+After editing file /etc/grub.d/10_linux, run the following command to update grub:
 
  # update-grub
 
@@ -105,6 +105,15 @@ In order to have XIA modules always loaded as part of the boot process, include 
  install xia_ppal_ad
  install xia_ppal_hid
  install xia_ppal_xdp
+
+
+==Disabling console screen saver==
+
+Disabling console screen saver is optional, but useful for debugging. Install the following package:
+
+ # apt-get install console-tools
+
+Set variables <tt>BLANK_TIME</tt> and <tt>POWERDOWN_TIME</tt> to <tt>0</tt> in file <tt>/etc/console-tools/config</tt>.
 
 
 ==Installing xiaconf==
