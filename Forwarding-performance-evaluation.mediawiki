@@ -39,7 +39,7 @@ The sequence of interfaces and gateways must match the ports.
 
 The call is similar for XIA:
 
- ./rk --run=1 --stack=xia --prefix=prefix-min \
+ ./rk --run=1 --stack=xia \
  br0 1111111111111111111111111111111111111111 \
  br1 2222222222222222222222222222222222222222 \
  br2 3333333333333333333333333333333333333333 \
