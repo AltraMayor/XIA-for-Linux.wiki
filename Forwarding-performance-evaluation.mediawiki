@@ -31,11 +31,21 @@ IMPORTANT, before any evaluation can be carried out, reverse-path filtering of t
 
 A short description of this feature is provided [http://www.tolaris.com/2009/07/13/disabling-reverse-path-filtering-in-complex-networks/ here].
 
-The following is an example of how to call rk.
+The following is an example of how to call rk for IP.
 
  ./rk --run=1 br0 192.168.0.2 br1 192.168.1.2 br2 192.168.2.2 br3 192.168.3.2
 
 The sequence of interfaces and gateways must match the ports.
+
+The call is similar for XIA:
+
+ ./rk --run=1 --stack=xia --prefix=prefix-min \
+ br0 1111111111111111111111111111111111111111 \
+ br1 2222222222222222222222222222222222222222 \
+ br2 3333333333333333333333333333333333333333 \
+ br3 4444444444444444444444444444444444444444
+
+In XIA, the IDs after the interfaces represent HIDs. Interfaces are not, in fact, necessary for XIA since HIDs are not associated to interfaces, but hosts; When --stack=xia, the code only tests interfaces' existence. This behavior was maintained this way to simplify reusing RK for IP and XIA, but it may change in the future.
 
 ==On the ports==
 
