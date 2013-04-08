@@ -50,10 +50,10 @@ Make sure that XIA is loaded.
 Other principals are not necessary for this evaluation. RK is calles as follows:
 
  ./rk --run=1 --stack=xia \
- br0 1111111111111111111111111111111111111111 \
- br1 2222222222222222222222222222222222222222 \
- br2 3333333333333333333333333333333333333333 \
- br3 4444444444444444444444444444444444444444
+ br0 75ad3b8cc86c9356224b83f18bdb4465aac0f6d8 \
+ br1 3b479ba966e9553c11d453002f87076edbcfe3a8 \
+ br2 a37eb6f7e5baeb18f9dd7da32aac10fb2de19c5d \
+ br3 0df1eb7defcfac2b98a25b47d42686c6ea9628ff
 
 In XIA, the IDs after the interfaces represent HIDs. Interfaces are not, in fact, necessary for XIA since HIDs are not associated to interfaces, but hosts; When --stack=xia, the code only tests interfaces' existence. This behavior was maintained this way to simplify reusing RK for IP and XIA, but it may change in the future.
 
