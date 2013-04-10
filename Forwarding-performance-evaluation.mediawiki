@@ -66,4 +66,13 @@ The following are examples of how to call pw on the ports.
  ./pw --pkt-len=64 --ifname=eth0 --dmac=9e:50:3c:49:07:23 --zipf=1.0 --nnodes=5 --run=1 --node-id=3
  ./pw --pkt-len=64 --ifname=eth0 --dmac=aa:81:ec:ae:4b:8c --zipf=1.0 --nnodes=5 --run=1 --node-id=4
 
-Notice that each command is meant to be called on a single port. The option --dmac must be the MAC address of the interface of the router that that port sees.
+Notice that each command is meant to be called on a single port. The option --dmac must be the MAC address of the interface of the router that that port sees. Below the same commands for XIA:
+
+ ./pw --stack=xia --daddr-type=fb3 --pkt-len=256 --ifname=eth0 --dmac=46:ab:eb:43:b5:a1 \
+ --zipf=1.0 --nnodes=5 --run=1 --node-id=1
+ ./pw --stack=xia --daddr-type=fb3 --pkt-len=256 --ifname=eth0 --dmac=02:7c:b3:2d:ff:97 \
+ --zipf=1.0 --nnodes=5 --run=1 --node-id=2
+ ./pw --stack=xia --daddr-type=fb3 --pkt-len=256 --ifname=eth0 --dmac=9e:50:3c:49:07:23 \
+ --zipf=1.0 --nnodes=5 --run=1 --node-id=3
+ ./pw --stack=xia --daddr-type=fb3 --pkt-len=256 --ifname=eth0 --dmac=aa:81:ec:ae:4b:8c \
+ --zipf=1.0 --nnodes=5 --run=1 --node-id=4
