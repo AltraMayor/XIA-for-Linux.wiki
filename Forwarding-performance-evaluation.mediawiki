@@ -57,7 +57,6 @@ Other principals are not necessary for this evaluation. pc and rk are called as 
 
  ./pc --stack=xia --daemon --add-rules --parents --file=exp-num-port/ip/4/1 \
  veth.test1 veth.test2 veth.test3 veth.test4
- 
  ./rk --run=1 --stack=xia \
  br0 75ad3b8cc86c9356224b83f18bdb4465aac0f6d8 \
  br1 3b479ba966e9553c11d453002f87076edbcfe3a8 \
