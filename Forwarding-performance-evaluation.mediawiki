@@ -56,7 +56,7 @@ Make sure that XIA is loaded.
 
 Other principals are not necessary for this evaluation. pc and rk are called as follows:
 
- ./pc --stack=xia --daemon --add-rules --parents --file=exp-num-port/ip/4/run1 \
+ ./pc --stack=xia --daemon --add-rules --parents --file=exp-num-port/xia/4/run1 \
  veth.test1 veth.test2 veth.test3 veth.test4
  ./rk --run=1 --stack=xia \
  br0 75ad3b8cc86c9356224b83f18bdb4465aac0f6d8 \
