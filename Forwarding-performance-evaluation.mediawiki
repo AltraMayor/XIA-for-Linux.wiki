@@ -24,7 +24,7 @@ Net-eval provides two important files:
 
 ===For IP===
 
-IMPORTANT, before any evaluation can be carried out, reverse-path filtering of the kernel must be disabled. On an Ubuntu box, this is accomplished commenting the lines below in file '/etc/sysctl.d/10-network-security.conf':
+The setup described on this page assumes that there is a unique link between the router and each of its ports. If it's not true, for example, the router has only a network card that is connected to its "ports" through a hub/switch, one has to disable reverse-path filtering of the kernel on all machines. On an Ubuntu box, this is accomplished commenting the lines below in file '/etc/sysctl.d/10-network-security.conf':
 
  # Turn on Source Address Verification in all interfaces to
  # prevent some spoofing attacks.
