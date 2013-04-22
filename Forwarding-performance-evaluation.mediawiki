@@ -26,14 +26,17 @@ Net-eval provides two important files:
 
 The setup described on this page assumes that there is a unique link between the router and each of its ports. If this assumption is not true, for example, the router has only a network card that is connected to its "ports" through a hub/switch, one has to disable ICMP redirects in the kernel; see [http://www.itsyourip.com/Security/how-to-disable-icmp-redirects-in-linux-for-security-redhatdebianubuntususe-tested/ here] for an example.
 
-Given that source address of the packets pw generates is not in the routing table of the router, and, even if it were there, rk would randomly pick a forward link for it, one has to disable reverse-path filtering of the kernel on the router. On an Ubuntu box, this is accomplished commenting the lines below in file '/etc/sysctl.d/10-network-security.conf':
+Given that source address of the packets pw generates is not in the routing table of the router, and, even if it were there, rk would randomly pick a forward link for it, one has to disable reverse-path filtering of the kernel on the router. A short description of this feature is provided [http://www.tolaris.com/2009/07/13/disabling-reverse-path-filtering-in-complex-networks/ here]. On an Ubuntu box, this is accomplished commenting the lines below in file '/etc/sysctl.d/10-network-security.conf':
 
  # Turn on Source Address Verification in all interfaces to
  # prevent some spoofing attacks.
  #net.ipv4.conf.default.rp_filter=1
  #net.ipv4.conf.all.rp_filter=1
 
-A short description of this feature is provided [http://www.tolaris.com/2009/07/13/disabling-reverse-path-filtering-in-complex-networks/ here].
+Linux IP has packet forwarding disabled by default. More information about this is available [http://www.ducea.com/2006/08/01/how-to-enable-ip-forwarding-in-linux/ here]. In order to enable packet forwarding on an Ubuntu box, one has to uncomment the following line in file '/etc/sysctl.conf':
+
+ # Uncomment the next line to enable packet forwarding for IPv4
+ net.ipv4.ip_forward=1
 
 The first program that has to run on the router is pc. It is important to run pc first because not only does pc take the measurements, but it also drops the packets after the router forwards them. If those packets were not dropped, they would go back to the ports and influence the measurements given that the ports would have to process them. Moreover, those packets back to the ports may generate messages on dmesg(1) for a reason or another, and that would make harder diagnosing a problem.
 
