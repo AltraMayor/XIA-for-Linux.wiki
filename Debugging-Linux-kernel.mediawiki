@@ -1,0 +1,38 @@
+'''This page is under construction!'''
+
+The tips on this page focus on helping debugging Linux XIA kernel, but most content is general enough to help other projects.
+
+==Running Linux kernel in VirtualBox==
+
+While developing, testing, and debugging a Linux kernel, one should run it in a VM. This will protect your host machine against kernel crashes and will enable easier and faster debugging. We recommend VirtualBox to deal with virtualization given that it has a friendly user interface, but one is free to pick another tool. The tips below were tested on Ubuntu using VirtualBox, but one should be able to adapt them for other platforms.
+
+===Redirecting the console of your VM to the host===
+
+'''REVIEW THIS TEXT''' terminal/console via serial
+For the latter, you can enable serial console support in your VM and redirect it to your host machine. This will allow you to easily capture crash dump messages. Below are instructions for configuring the serial console in VirtualBox.
+
+(Instructions for Fedora 18, but probably works on other distributions with minor modifications.)
+
+* Add the following to your ``/etc/default/grub``:
+
+ GRUB_CMDLINE_LINUX='console=tty0 console=ttyS0,115200n8'
+ GRUB_TERMINAL=serial
+ GRUB_SERIAL_COMMAND="serial --speed=115200 --unit=0 --word=8 --parity=no --stop=1"
+
+* Under VirtualBox's VM settings: Ports->Serial Ports->Port 1
+* Select "Enable Serial Port", Port Mode: Host Pipe, and make sure "Create Pipe" is ticked.
+* Under "Port/File Path": give a path on the VM host where you'd like to create the host pipe file (e.g., /tmp/myvmpipe).
+* Install 'socat' on your host machine.
+* Run ``socat /tmp/myvmpipe -`` to connect to the serial console of the VM.
+
+==kgdb==
+
+TODO
+
+==Wireshark==
+
+TODO
+
+==No screen saver==
+
+TODO
