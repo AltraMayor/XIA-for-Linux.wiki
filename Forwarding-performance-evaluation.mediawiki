@@ -1,4 +1,4 @@
-A network is as fast as many packets its routers can forward per second. This section describes how to evaluate Linux XIA's forwarding performance against Linux IP.
+A network is as fast as the number of packets its routers can forward per second. This section describes how to evaluate Linux XIA's forwarding performance against Linux IP.
 
 ==Software==
 
@@ -26,7 +26,7 @@ Net-eval provides two important files:
 
 The setup described on this page assumes that there is a unique link between the router and each of its ports. If this assumption is not true, for example, the router has only a network card that is connected to its "ports" through a hub/switch, one has to disable ICMP redirects in the kernel; see [http://www.itsyourip.com/Security/how-to-disable-icmp-redirects-in-linux-for-security-redhatdebianubuntususe-tested/ here] for an example.
 
-Given that source address of the packets pw generates is not in the routing table of the router, and, even if it were there, rk would randomly pick a forward link for it, one has to disable reverse-path filtering of the kernel on the router. A short description of this feature is provided [http://www.tolaris.com/2009/07/13/disabling-reverse-path-filtering-in-complex-networks/ here]. On an Ubuntu box, this is accomplished commenting the lines below in file '/etc/sysctl.d/10-network-security.conf':
+Given that source address of the packets pw generates is not in the routing table of the router, and, even if it were there, rk would randomly pick a forward link for it, one has to disable reverse-path filtering of the kernel on the router. A short description of this feature is provided [http://www.tolaris.com/2009/07/13/disabling-reverse-path-filtering-in-complex-networks/ here]. On an Ubuntu box, this is accomplished by commenting the lines below in file '/etc/sysctl.d/10-network-security.conf':
 
  # Turn on Source Address Verification in all interfaces to
  # prevent some spoofing attacks.
@@ -38,7 +38,7 @@ Linux IP has packet forwarding disabled by default. More information about this 
  # Uncomment the next line to enable packet forwarding for IPv4
  net.ipv4.ip_forward=1
 
-The first program that has to run on the router is pc. It is important to run pc first because not only does pc take the measurements, but it also drops the packets after the router forwards them. If those packets were not dropped, they would go back to the ports and influence the measurements given that the ports would have to process them. Moreover, those packets back to the ports may generate messages on dmesg(1) for a reason or another, and that would make harder diagnosing a problem.
+The first program that has to run on the router is pc. It is important to run pc first because not only does pc take the measurements, but it also drops the packets after the router forwards them. If those packets were not dropped, they would go back to the ports and influence the measurements given that the ports would have to process them. Moreover, those packets back to the ports may generate messages on dmesg(1) for a reason or another, and that would make it harder to diagnose a problem.
 
 The following command starts pc as a daemon that adds ebtables(8) rules to filter the packets destined to interfaces veth.test1, veth.test2, veth.test3, and veth.test4 as well as saves all measurements in file "exp-num-port/ip/4/1". The option --parents makes sure that if any folder listed in the file's name does not exist, pc will create it. The name of the sampling file should follow the format experiment/stack/column/run in order to allow the generation of graphics with the R scripts provided.
 
@@ -73,14 +73,20 @@ In XIA, the IDs after the interfaces represent HIDs. Interfaces are not, in fact
 
 ==On the ports==
 
-The following are examples of how to call pw on the ports.
+===For IP===
+
+The following are examples of how to call pw on IP ports:
 
  ./pw --pkt-len=64 --ifname=eth0 --dmac=46:ab:eb:43:b5:a1 --zipf=1.0 --nnodes=5 --run=1 --node-id=1
  ./pw --pkt-len=64 --ifname=eth0 --dmac=02:7c:b3:2d:ff:97 --zipf=1.0 --nnodes=5 --run=1 --node-id=2
  ./pw --pkt-len=64 --ifname=eth0 --dmac=9e:50:3c:49:07:23 --zipf=1.0 --nnodes=5 --run=1 --node-id=3
  ./pw --pkt-len=64 --ifname=eth0 --dmac=aa:81:ec:ae:4b:8c --zipf=1.0 --nnodes=5 --run=1 --node-id=4
 
-Notice that each command is meant to be called on a single port. The option --dmac must be the MAC address of the interface of the router that that port sees. Below the same commands for XIA:
+Notice that each command is meant to be called on a single port. The option --dmac must be the MAC address of the interface of the router that that port sees. 
+
+===For XIA===
+
+Below are the same commands for calling pw on ports running XIA:
 
  ./pw --stack=xia --daddr-type=fb3 --pkt-len=256 --ifname=eth0 --dmac=46:ab:eb:43:b5:a1 \
  --zipf=1.0 --nnodes=5 --run=1 --node-id=1
