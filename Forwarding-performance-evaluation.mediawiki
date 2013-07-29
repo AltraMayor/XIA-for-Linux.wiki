@@ -180,7 +180,7 @@ These will set up experiments that each have 10 trials, where each trial will ru
 
 Once the experiments have been set-up by net-eval-setup, a few temporary files will be created in the tmp directory which keep track of the progress of the experiments. Then, net-eval-run can be used to actually execute those experiments. When run with the "--help" option, one can see all of the options possible for net-eval-run:
 
-Usage: ./net-eval-run [--start=START] [--end=END]
+  Usage: ./net-eval-run [--start=START] [--end=END]
     -s, --start=START                Begin at test START
     -e, --end=END                    End at test END
 
