@@ -175,3 +175,55 @@ Or, equivalently:
   sudo ./net-eval-setup 10 60 --ip-forwarding=1 --rp-filtering=0 -xieapsuz
 
 These will set up experiments that each have 10 trials, where each trial will run for 60 seconds.
+
+===Running Experiments===
+
+Once the experiments have been set-up by net-eval-setup, a few temporary files will be created in the tmp directory which keep track of the progress of the experiments. Then, net-eval-run can be used to actually execute those experiments. When run with the "--help" option, one can see all of the options possible for net-eval-run:
+
+Usage: ./net-eval-run [--start=START] [--end=END]
+    -s, --start=START                Begin at test START
+    -e, --end=END                    End at test END
+
+The experiments that were set-up with net-eval-setup are placed into tmp/net-eval-tests. Each experiment is given an integer identifier; that identifier can be passed to net-eval-run to indicate which experiments should be run.
+
+When net-eval-run is invoked, it will create the containers necessary to run the experiments and then will perform the tests. If a boot script is used, upon reboot net-eval-run will be invoked by that script.
+
+====Sample====
+
+To first execute the experiment 6 in tmp/net-eval-tests and to end at experiment 13, use:
+
+  sudo ./net-eval-run --start=6 --end=13
+
+To run all tests in tmp/net-eval-tests, use:
+
+  sudo ./net-eval-run
+
+===Miscellaneous===
+
+====Manually Editing Experiments====
+
+To customize the experiments, users can add, delete, or edit the data in both tmp/net-eval-tests and tmp/net-eval-status.
+
+Each experiment in tmp/net-eval-tests is of the form:
+
+  <router's pc command>
+  <router's rk command>
+  <stack> <destination address type> <updates> <packet size> <zipf parameter> <number of ports> <trial>
+  <name of experiment>
+
+And the data in tmp/net-eval-status is of the form:
+
+  <next experiment to be executed>
+  <last experiment to be executed>
+  <identifier of last experiment in tmp/net-eval-tests>
+  <path to the experiment scripts>
+  <length of each experiment (in seconds)>
+
+====Linux Containers====
+
+To create the packet generators on the ports for these experiments, the net-eval-run scripts sets up Linux containers (lxc) using the xlxc-create Ruby script as a wrapper for the lxc-create script. To destroy these containers, net-eval-run uses the xlxc-destroy Ruby script as a wrapper for the lxc-destroy script.
+
+The experiments are run using the lxc-execute command to invoke pw in the containers.
+
+  
+  
