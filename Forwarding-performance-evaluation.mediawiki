@@ -224,6 +224,3 @@ And the data in tmp/net-eval-status is of the form:
 To create the packet generators on the ports for these experiments, the net-eval-run scripts sets up Linux containers (lxc) using the xlxc-create Ruby script as a wrapper for the lxc-create script. To destroy these containers, net-eval-run uses the xlxc-destroy Ruby script as a wrapper for the lxc-destroy script.
 
 The experiments are run using the lxc-execute command to invoke pw in the containers.
-
-  
-  
