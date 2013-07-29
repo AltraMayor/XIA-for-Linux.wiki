@@ -96,3 +96,82 @@ Below are the same commands for calling pw on ports running XIA:
  --zipf=1.0 --nnodes=5 --run=1 --node-id=3
  ./pw --stack=xia --daddr-type=fb3 --pkt-len=256 --ifname=eth0 --dmac=aa:81:ec:ae:4b:8c \
  --zipf=1.0 --nnodes=5 --run=1 --node-id=4
+
+==Experiment Scripts==
+
+Using the series of commands in the previous sections, one can manually evaluate the forwarding performances of the IP and XIA network stacks. However, to set-up and run experiments on a larger scale, one can also use a series of Ruby scripts available here: [https://github.com/cjdoucette/net-eval Net-eval].
+
+To obtain and run these scripts, execute the following commands:
+
+  git clone https://github.com/cjdoucette/net-eval.git
+  cd net-eval/exp
+
+===Setting-up Experiments===
+
+The first step in executing multiple experiments is to set up some temporary files that hold all of the information required to run the tests. To do this, net-eval-setup should be used. When run with the "--help" option, one can see all of the options possible for net-eval-setup:
+
+  Usage: ./net-eval-setup NUM_TRIALS EXP_TIME [OPTIONS]
+    -e, --enable                     Enable boot script testing
+    -d, --disable                    Disable boot script testing and exit
+    -f, --ip-forwarding=ARG          Set IP forwarding
+    -r, --rp-filtering=ARG           Set reverse-path filter
+    -a, --addr                       Test changing address type
+    -p, --ports                      Test changing number of ports
+    -s, --size                       Test changing packet size
+    -u, --updates                    Test changing routing table update rate
+    -z, --zipf                       Test changing the zipf distribution
+    -i, --ip                         Perform experiments on IP stack
+    -x, --xia                        Perform experiments on XIA stack
+
+Where "NUM_TRIALS" is the number of trials that the user wants to run for each experiment and where EXP_TIME is the length of each run of each experiment, measured in seconds. The available options are explained below.
+
+====Boot Script Testing====
+
+The first options in the list have to do with enabling the experiments to be run as a boot script. If "--enable" is specified when net-eval-setup is run, then a runlevel 2 boot script is installed which invokes the experiments upon reboot. Since each experiment ends with an automatic reboot, if the boot script is enabled the user can set-up a series of experiments and let the machine run through them without any user interaction.
+
+If "--disable" is specified, then the boot script is removed (if it is present) and the script immediately exits.
+
+====IP Parameters====
+
+In a [https://github.com/AltraMayor/XIA-for-Linux/wiki/_preview#wiki-For_IP section above], instructions are given for how to enable IP forwarding and how to disable reverse-path filtering. net-eval-setup has options for the user to specify how these parameters to be set:
+
+To enable IP forwarding and disable reverse-path filtering (to correctly set up the machine for IP tests) use the following options:
+
+  --ip-forwarding=1
+  --rp-filtering=0
+
+To disable IP forwarding and enable reverse-path filtering (to reset the machine to what is typically default) use the following options:
+
+  --ip-forwarding=0
+  --rp-filtering=1
+
+====Types of Experiments====
+
+One can run one or more types of experiments which test various parameters using the following options:
+
+    -a, --addr                       Test changing address type
+    -p, --ports                      Test changing number of ports
+    -s, --size                       Test changing packet size
+    -u, --updates                    Test changing routing table update rate
+    -z, --zipf                       Test changing the zipf distribution
+
+Inside net-eval-setup there are default ranges for these tests; for example, the "--ports" option will create a series of tests using any number of ports from 1 through 16. These ranges can be changed manually in net-eval-setup or in the manner described in the miscellaneous section.
+
+====Types of Stacks====
+
+To set-up an experiment, net-eval-setup needs to know which stack to run the experiments on. To run the experiments on an IP stack, use "--ip". To run the experiments on an XIA stack, use "--xia". To set-up the experiments to run on both stacks, specify both options.
+
+If the user wants some experiments to be run on different stacks, the experiments can be run separately or in the manner described in the miscellaneous section.
+
+====Sample====
+
+To run all experiments on both stacks, while enabling boot script testing and changing the IP parameters to the appropriate values, execute the following command:
+
+  sudo ./net-eval-setup 10 60 --xia --ip --enable --ip-forwarding=1 \
+  --rp-filtering=0 --addr --ports --size --updates --zipf
+
+Or, equivalently:
+
+  sudo ./net-eval-setup 10 60 --ip-forwarding=1 --rp-filtering=0 -xieapsuz
+
+These will set up experiments that each have 10 trials, where each trial will run for 60 seconds.
