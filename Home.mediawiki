@@ -6,4 +6,4 @@ The following pages describe [[How to install]] and [[How to set up]] Linux XIA.
 
 For more content, click on "Pages" close to the top of this page.
 
-Join us at Google Groups [https://groups.google.com/forum/#!forum/linux-xia Linux XIA].
+Join us at Google Groups [http://groups.google.com/group/linux-xia Linux XIA].
