@@ -140,7 +140,7 @@ To enable IP forwarding and disable reverse-path filtering (to correctly set up 
   --ip-forwarding=1
   --rp-filtering=0
 
-To disable IP forwarding and enable reverse-path filtering (to reset the machine to what is typically default) use the following options:
+Upon rebooting, these parameters will be reset to their default values. However, to explicitly disable IP forwarding and enable reverse-path filtering (to reset the machine to what is typically default) use the following options:
 
   --ip-forwarding=0
   --rp-filtering=1
@@ -156,6 +156,8 @@ One can run one or more types of experiments which test various parameters using
     -z, --zipf                       Test changing the zipf distribution
 
 Inside net-eval-setup there are default ranges for these tests; for example, the "--ports" option will create a series of tests using any number of ports from 1 through 16. These ranges can be changed manually in net-eval-setup or in the manner described in the miscellaneous section.
+
+When experimenting with the packet size, if a packet size greater than the MTUs of the virtual devices (typically 1500B) is chosen, the script will automatically change the MTUs to be the size of the packets in the test.
 
 ====Types of Stacks====
 
