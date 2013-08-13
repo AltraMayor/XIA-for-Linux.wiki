@@ -33,6 +33,12 @@ TODO
 
 TODO
 
-==No screen saver==
+==No console screen saver==
 
-TODO
+Disabling the console screen saver is useful for debugging because once the kernel crashes, there's no way of reading what's on the console if the screen saver was active before the crash. If the console is already being redirected as explained above and the console redirection is '''always''' in use, disabling the screen saver is redundant.
+
+Install the following package:
+
+ # apt-get install console-tools
+
+Set variables <tt>BLANK_TIME</tt> and <tt>POWERDOWN_TIME</tt> to <tt>0</tt> in file <tt>/etc/console-tools/config</tt>.
