@@ -27,6 +27,8 @@ For the latter, you can enable serial console support in your VM and redirect it
 
 ==kgdb==
 
+[https://www.kernel.org/doc/htmldocs/kgdb/index.html Reference].
+
 TODO
 
 ==Wireshark==
