@@ -111,9 +111,9 @@ In the VM:
 In the host:
  (gdb) add-symbol-file xia.o 0xffffffffa03e1000
 
-==Wireshark==
+==Wireshark with XIA support==
 
-TODO
+THIS SECTION IS A WORK IN PROGRESS. See this [http://xiacody.wordpress.com/xia-over-wireshark/ page] in the meanwhile.
 
 ==No console screen saver==
 
