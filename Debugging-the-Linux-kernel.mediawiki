@@ -6,6 +6,10 @@ The tips on this page focus on helping debugging Linux XIA kernel, but most cont
 
 While developing, testing, and debugging a Linux kernel, one should run it in a VM. This will protect your host machine against kernel crashes and will enable easier and faster debugging. We recommend VirtualBox to deal with virtualization given that it has a friendly user interface, but one is free to pick another tool. The tips below were tested on Ubuntu using VirtualBox, but one should be able to adapt them for other platforms.
 
+===SSH Keys===
+
+[https://help.ubuntu.com/community/SSH/OpenSSH/Keys TODO]
+
 ===Redirecting the console of your VM to the host===
 
 [https://help.ubuntu.com/community/SerialConsoleHowto Reference].
@@ -28,6 +32,16 @@ For the latter, you can enable serial console support in your VM and redirect it
 * Run ``socat /tmp/myvmpipe -`` to connect to the serial console of the VM.
 
 Once oops start to show up, you'd better be able to read them. The page [http://www.linuxforu.com/2011/01/understanding-a-kernel-oops/ Understanding a Kernel Oops!] is a friendly entry point for that.
+
+===No console screen saver===
+
+Disabling the console screen saver is useful for debugging because once the kernel crashes, there's no way of reading what's on the console if the screen saver was active before the crash. If the console is already being redirected as explained above and the console redirection is '''always''' in use, disabling the screen saver is redundant.
+
+Install the following package:
+
+ # apt-get install console-tools
+
+Set variables <tt>BLANK_TIME</tt> and <tt>POWERDOWN_TIME</tt> to <tt>0</tt> in file <tt>/etc/console-tools/config</tt>.
 
 ==kgdb==
 
@@ -114,16 +128,6 @@ In the host:
 ==Wireshark with XIA support==
 
 THIS SECTION IS A WORK IN PROGRESS. See this [http://xiacody.wordpress.com/xia-over-wireshark/ page] in the meanwhile.
-
-==No console screen saver==
-
-Disabling the console screen saver is useful for debugging because once the kernel crashes, there's no way of reading what's on the console if the screen saver was active before the crash. If the console is already being redirected as explained above and the console redirection is '''always''' in use, disabling the screen saver is redundant.
-
-Install the following package:
-
- # apt-get install console-tools
-
-Set variables <tt>BLANK_TIME</tt> and <tt>POWERDOWN_TIME</tt> to <tt>0</tt> in file <tt>/etc/console-tools/config</tt>.
 
 ==Where to find more information about kernel debugging?==
 
