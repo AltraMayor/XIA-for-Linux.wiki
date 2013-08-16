@@ -105,7 +105,7 @@ This connects gdb to the waiting kernel session in the VM.
 If you need to debug a kernel module, very likely, insert the module in the VM, obtain the .text address of the module with the command "cat /sys/module/MODULE_NAME/sections/.text", and use it as an argument for the gdb command add-symbol-file. The example below does it for module xia:
 
 In the VM:
- # cat cat /sys/module/MODULE_NAME/sections/.text
+ # cat cat /sys/module/xia/sections/.text
  0xffffffffa03e1000
 
 In the host:
