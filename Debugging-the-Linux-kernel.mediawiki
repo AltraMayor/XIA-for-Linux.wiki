@@ -100,9 +100,11 @@ The important information is "PTY is /dev/pts/6" that will be used next. In the 
  Reading symbols from /home/michel/git/xia/linux/vmlinux...done.
  (gdb) target remote /dev/pts/6
 
-This connects us to the waiting Linux kernel session in the VM. If we type continue at the GDB prompt, we will see booting resume in the VM’s guest OS. To be able to get back the GDB prompt on the host, you need to run the following command in the guest:
+This connects gdb to the waiting kernel session in the VM.
 
-TODO
+If you need to debug a kernel module, very likely, insert the module in the VM, obtain the .text address of the module with the command "cat sys/module/<module_name>/sections/.text", and use it as an argument for the gdb command add-symbol-file. The example below does it for module xia:
+
+ (gdb) add-symbol-file xia.o 0xffffffffa03e1000
 
 ==Wireshark==
 
