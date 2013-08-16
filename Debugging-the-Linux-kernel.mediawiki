@@ -1,10 +1,8 @@
-'''This page is under construction!'''
-
-The tips on this page focus on helping debugging Linux XIA kernel, but most content is general enough to help other projects.
+The tips on this page focus on helping debugging Linux XIA kernel, but most content is general enough to help other projects. We've only tested this tips on Ubuntu but one should be able to adapt them for other platforms as well.
 
 ==Running Linux kernel in VirtualBox==
 
-While developing, testing, and debugging a Linux kernel, one should run it in a VM. This will protect your host machine against kernel crashes and will enable easier and faster debugging. We recommend VirtualBox to deal with virtualization given that it has a friendly user interface, but one is free to pick another tool. The tips below were tested on Ubuntu using VirtualBox, but one should be able to adapt them for other platforms.
+While developing, testing, and debugging a Linux kernel, one should run it in a VM. This will protect your host machine against kernel crashes and will enable easier and faster debugging. We recommend VirtualBox to deal with virtualization given that it has a friendly user interface, but one is free to pick another tool.
 
 ===SSH Keys===
 
