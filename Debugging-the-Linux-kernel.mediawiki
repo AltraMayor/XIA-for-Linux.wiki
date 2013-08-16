@@ -39,6 +39,34 @@ Finally, Marc Haisenko's [http://darkdust.net/writings/gdb GDB cheat sheet] is h
 
 The steps below describe how to start a kgdb session in a host machine while the kernel being debugged is running in a virtual machine with VirtualBox. These steps are a refinement of the ones presented in the article [http://www.linuxforu.com/2011/03/kgdb-with-virtualbox-debug-live-kernel/ KGDB with VirtualBox: Debug a Live Kernel].
 
+===Preparing the host===
+
+One has to follow the steps below only once.
+
+# Enable a second serial port in your VM; the first serial port is being used to redirect the console as explained in the section before. Under VirtualBox's VM settings,
+## Select "Serial Ports"/"Port 2";
+## Check "Enable Serial Port" and "Create Pipe";
+## Field "Port Number" must be "COM2" and field "Port Mode" "Host Pipe";
+## Finally, enter in "Port/File Path" the name of the pipe file in the host (e.g., /tmp/myvmpipe).
+# If you haven't socat(1) already installed on your host machine, issue the following command: sudo apt-get install socat
+
+===Preparing the kernel for debugging===
+
+If you have followed page [[How to install]] to prepare your XIA kernel, you're good to go; otherwise you should read section "Kernel config options for kgdb" of this [https://www.kernel.org/doc/htmldocs/kgdb/CompilingAKernel.html#CompileKGDB page], and prepare your kernel accordingly.
+
+===Preparing the VM===
+
+Pass the kernel option "kgdboc=ttyS1,115200" to the kernel. In the VM, edit file <tt>/etc/default/grub</tt> as this example:
+
+ -GRUB_CMDLINE_LINUX=""
+ +GRUB_CMDLINE_LINUX="kgdboc=ttyS1,115200"
+
+Afterwards run "update-grub". Please notice that you must be root to edit the pointed file and run update-grub. One has to do these changes only once. Reboot the VM with the new kernel, and you're ready to start debugging.
+
+===Debugging===
+
+Once a VM has booted with your kernel.
+
 TODO
 
 More information about this topic can be found [https://www.kernel.org/doc/htmldocs/kgdb/index.html here].
