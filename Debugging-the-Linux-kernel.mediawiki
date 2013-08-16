@@ -37,7 +37,7 @@ kgdb doesn't have as much documentation as its sister gdb(1). This gap can be pa
 * [http://www.youtube.com/watch?v=k-zAgbDq5pk GDB Debugger].
 Finally, Marc Haisenko's [http://darkdust.net/writings/gdb GDB cheat sheet] is handy while one hasn't fully memorized the commands.
 
-The steps below describe how to start a kgdb session in a host machine while the kernel being debugged is running in a virtual machine with VirtualBox. These steps are a refinement of the ones presented in the article [http://www.linuxforu.com/2011/03/kgdb-with-virtualbox-debug-live-kernel/ KGDB with VirtualBox: Debug a Live Kernel].
+The steps below describe how to start a kgdb session in a host machine while the kernel being debugged is running in a virtual machine with VirtualBox. These steps are a refinement of the ones presented in the article [http://www.linuxforu.com/2011/03/kgdb-with-virtualbox-debug-live-kernel/ KGDB with VirtualBox: Debug a Live Kernel]. More information about running kgdb is found [https://www.kernel.org/doc/htmldocs/kgdb/index.html here].
 
 ===Preparing the host===
 
@@ -50,7 +50,7 @@ One has to follow the steps below only once.
 ## Finally, enter in "Port/File Path" the name of the pipe file in the host (e.g., /tmp/myvmpipe).
 # If you haven't socat(1) already installed on your host machine, issue the following command: sudo apt-get install socat
 
-===Preparing the kernel for debugging===
+===Preparing a kernel for debugging===
 
 If you have followed page [[How to install]] to prepare your XIA kernel, you're good to go; otherwise you should read section "Kernel config options for kgdb" of this [https://www.kernel.org/doc/htmldocs/kgdb/CompilingAKernel.html#CompileKGDB page], and prepare your kernel accordingly.
 
@@ -65,11 +65,44 @@ Afterwards run "update-grub". Please notice that you must be root to edit the po
 
 ===Debugging===
 
-Once a VM has booted with your kernel.
+Once a VM has booted with your kernel, whenever you want to start a debugging session, run the following command in the VM as root:
+
+ # echo g > /proc/sysrq-trigger
+
+At this point you'll see kdb's prompt in the VM's console. You can learn more about kdb [http://www.ibm.com/developerworks/library/l-kdbug/ here], but this section is really about kgdb. Thus, enter <tt>kgdb</tt> in the console.
+
+In the host, you need to call socat in the host to link the second serial port to a terminal.
+
+ socat -d -d /tmp/myvmpipe PTY: &
+
+This command will run in background and output something like this:
+
+ $ socat -d -d ../xia1_serial2 PTY:
+ 2013/08/16 11:10:16 socat[11151] N opening connection to AF=1 "../xia1_serial2"
+ 2013/08/16 11:10:16 socat[11151] N successfully connected from local address AF=1 "\xB7\x@8\x01"
+ 2013/08/16 11:10:16 socat[11151] N successfully connected via 
+ 2013/08/16 11:10:16 socat[11151] N PTY is /dev/pts/6
+ 2013/08/16 11:10:16 socat[11151] N starting data transfer loop with FDs [3,3] and [4,4]
+
+The important information is "PTY is /dev/pts/6" that will be used next. In the folder in which the kernel's source is kept, run gdb passing "./vmlinux" as parameter. Once gdb prompt is available, enter "target remote /dev/pts/6" (change the PTY accordingly). Here's an example:
+
+ $ cd linux
+ $ gdb ./vmlinux 
+ GNU gdb (GDB) 7.5-ubuntu
+ Copyright (C) 2012 Free Software Foundation, Inc.
+ License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+ This is free software: you are free to change and redistribute it.
+ There is NO WARRANTY, to the extent permitted by law.  Type "show copying"
+ and "show warranty" for details.
+ This GDB was configured as "x86_64-linux-gnu".
+ For bug reporting instructions, please see:
+ <http://www.gnu.org/software/gdb/bugs/>...
+ Reading symbols from /home/michel/git/xia/linux/vmlinux...done.
+ (gdb) target remote /dev/pts/6
+
+This connects us to the waiting Linux kernel session in the VM. If we type continue at the GDB prompt, we will see booting resume in the VM’s guest OS. To be able to get back the GDB prompt on the host, you need to run the following command in the guest:
 
 TODO
-
-More information about this topic can be found [https://www.kernel.org/doc/htmldocs/kgdb/index.html here].
 
 ==Wireshark==
 
