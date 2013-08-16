@@ -102,8 +102,13 @@ The important information is "PTY is /dev/pts/6" that will be used next. In the 
 
 This connects gdb to the waiting kernel session in the VM.
 
-If you need to debug a kernel module, very likely, insert the module in the VM, obtain the .text address of the module with the command "cat sys/module/<module_name>/sections/.text", and use it as an argument for the gdb command add-symbol-file. The example below does it for module xia:
+If you need to debug a kernel module, very likely, insert the module in the VM, obtain the .text address of the module with the command "cat /sys/module/MODULE_NAME/sections/.text", and use it as an argument for the gdb command add-symbol-file. The example below does it for module xia:
 
+In the VM:
+ # cat cat /sys/module/MODULE_NAME/sections/.text
+ 0xffffffffa03e1000
+
+In the host:
  (gdb) add-symbol-file xia.o 0xffffffffa03e1000
 
 ==Wireshark==
