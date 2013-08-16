@@ -73,11 +73,11 @@ At this point you'll see kdb's prompt in the VM's console. You can learn more ab
 
 In the host, you need to call socat in the host to link the second serial port to a terminal.
 
- socat -d -d /tmp/myvmpipe PTY: &
+ socat -d -d /tmp/myvmpipe pty: &
 
 This command will run in background and output something like this:
 
- $ socat -d -d ../xia1_serial2 PTY:
+ $ socat -d -d ../xia1_serial2 pty: &
  2013/08/16 11:10:16 socat[11151] N opening connection to AF=1 "../xia1_serial2"
  2013/08/16 11:10:16 socat[11151] N successfully connected from local address AF=1 "\xB7\x@8\x01"
  2013/08/16 11:10:16 socat[11151] N successfully connected via 
