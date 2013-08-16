@@ -31,7 +31,11 @@ Once oops start to show up, you'd better be able to read them. The page [http://
 
 ==kgdb==
 
-kgdb doesn't have as much documentation as its sister [http://www.gnu.org/software/gdb/documentation/ gdb(1)]. This gap can be partially avoided using gdb's documentation wherever it's possible. Nevertheless, for someone with little or no experience with gdb, its documentation is too dry to start; the book [http://www.amazon.com/The-Art-Debugging-GDB-Eclipse/dp/1593271743/ The Art of Debugging with GDB, DDD, and Eclipse] can help one to get going at beginning, and prepared to dive into gdb's documentation when something specific surfaces. If you're not interested in DDD and Eclipse, save you time and skip those sections in the book. Finally, Marc Haisenko's [http://darkdust.net/writings/gdb GDB cheat sheet] is handy while one hasn't fully memorized the commands.
+kgdb doesn't have as much documentation as its sister gdb(1). This gap can be partially avoided using [http://www.gnu.org/software/gdb/documentation/ gdb's documentation] wherever it's possible. Nevertheless, for someone with little or no experience with gdb, its documentation is too dry to start; the book [http://www.amazon.com/The-Art-Debugging-GDB-Eclipse/dp/1593271743/ The Art of Debugging with GDB, DDD, and Eclipse] can help one to get going at beginning, and prepared to dive into gdb's documentation when something specific surfaces. If you're not interested in DDD and Eclipse, save you time and skip those sections in the book. Quick introductions to gdb are also available on YouTube such as the followings:
+* [http://www.youtube.com/watch?v=sCtY--xRUyI Introduction to GDB a tutorial - Harvard CS50];
+* [http://www.youtube.com/watch?v=Z6zMxp6r4mc C Programming: Use gdb to debug C programs];
+* [http://www.youtube.com/watch?v=k-zAgbDq5pk GDB Debugger].
+Finally, Marc Haisenko's [http://darkdust.net/writings/gdb GDB cheat sheet] is handy while one hasn't fully memorized the commands.
 
 The steps below describe how to start a kgdb session in a host machine while the kernel being debugged is running in a virtual machine with VirtualBox. These steps are a refinement of the ones presented in the article [http://www.linuxforu.com/2011/03/kgdb-with-virtualbox-debug-live-kernel/ KGDB with VirtualBox: Debug a Live Kernel].
 
