@@ -136,10 +136,10 @@ If you need to debug a kernel module, very likely, insert the module in the VM, 
 
 In the VM:
  # cat cat /sys/module/xia/sections/.text
- 0xffffffffa03e1000
+ 0xffffffffa0133000
 
 In the host:
- (gdb) add-symbol-file xia.o 0xffffffffa03e1000
+ (gdb) add-symbol-file net/xia/xia.o 0xffffffffa0133000
 
 ==Wireshark with XIA support==
 
