@@ -24,24 +24,25 @@ Notice that the "USERNAME@" part is optional if you use the same username on the
 
 ===Redirecting the console of your VM to the host===
 
-[https://help.ubuntu.com/community/SerialConsoleHowto Reference].
+When Linux kernel crashes, it often writes valuable information to the console before it completely freezes; this information is known as crash dump, or oops message. Crash dumps are often bigger than what the console can show at once, and one can't scroll the screen to read because the kernel is dead. This section shows how to redirect the console to the first serial port so one can captured the dumps in the host.
 
-'''REVIEW THIS TEXT''' terminal/console via serial
-For the latter, you can enable serial console support in your VM and redirect it to your host machine. This will allow you to easily capture crash dump messages. Below are instructions for configuring the serial console in VirtualBox.
+The first step is to add a serial port to your VM, Under VirtualBox's VM settings,
+# Select "Serial Ports"/"Port 1";
+# Check "Enable Serial Port" and "Create Pipe";
+# Field "Port Number" must be "COM1" and field "Port Mode" "Host Pipe";
+# Finally, enter in "Port/File Path" the name of the pipe file in the host (e.g., /tmp/myvmpipe).
+# If you haven't socat(1) already installed on your host machine, issue the following command: sudo apt-get install socat
 
-(Instructions for Fedora 18, but probably works on other distributions with minor modifications.)
+In the VM, add the parameters "console=tty0 console=ttyS0,115200" to variable <tt>GRUB_CMDLINE_LINUX</tt> in file <tt>/etc/default/grub</tt> as shown below:
 
-* Add the following to your ``/etc/default/grub``:
+ -GRUB_CMDLINE_LINUX=""
+ +GRUB_CMDLINE_LINUX="console=tty0 console=ttyS0,115200"
 
- GRUB_CMDLINE_LINUX='console=tty0 console=ttyS0,115200n8'
- GRUB_TERMINAL=serial
- GRUB_SERIAL_COMMAND="serial --speed=115200 --unit=0 --word=8 --parity=no --stop=1"
+Then run the command below, and reboot the VM to apply the change.
 
-* Under VirtualBox's VM settings: Ports->Serial Ports->Port 1
-* Select "Enable Serial Port", Port Mode: Host Pipe, and make sure "Create Pipe" is ticked.
-* Under "Port/File Path": give a path on the VM host where you'd like to create the host pipe file (e.g., /tmp/myvmpipe).
-* Install 'socat' on your host machine.
-* Run ``socat /tmp/myvmpipe -`` to connect to the serial console of the VM.
+ # update-grub
+
+Done. Now, wherever you want to capture the console in the host, run "socat /tmp/myvmpipe -" and let it running in a terminal. Please notice that you must start capturing the console before a crash.
 
 Once oops start to show up, you'd better be able to read them. The page [http://www.linuxforu.com/2011/01/understanding-a-kernel-oops/ Understanding a Kernel Oops!] is a friendly entry point for that.
 
