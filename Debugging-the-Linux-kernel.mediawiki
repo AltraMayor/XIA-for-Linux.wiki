@@ -6,7 +6,21 @@ While developing, testing, and debugging a Linux kernel, one should run it in a 
 
 ===SSH Keys===
 
-[https://help.ubuntu.com/community/SSH/OpenSSH/Keys TODO]
+Using public and private keys in SSH for authentication is often recommended for security, but here we recommend it simply to save you time logging in your debugging VM.
+
+In case you don't already have a set of keys, run the following commands in your home folder on the host:
+
+ $ mkdir ~/.ssh
+ $ chmod 700 ~/.ssh
+ $ ssh-keygen -t rsa
+
+The first two commands may not be necessary in case folder <tt>.ssh</tt> already exists. Once you're prompted to enter a passphase, leave it blank; otherwise you'll deceive the whole purpose of this section.
+
+Once the key set is available, just transfer the public key to the VM running the command below:
+
+ $ ssh-copy-id USERNAME@VM-ADDRESS
+
+Notice that the "USERNAME@" part is optional if you use the same username on the host and VM. This should be the last time you enter anything for password while logging in your debugging VM. If you want to know more about this form of authentication, check out the page [https://help.ubuntu.com/community/SSH/OpenSSH/Keys SSH/OpenSSH/Keys].
 
 ===Redirecting the console of your VM to the host===
 
