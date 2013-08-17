@@ -76,7 +76,9 @@ After editing file <tt>/etc/default/grup</tt>, run the following command to upda
 
  # update-grub
 
-In order to do the previous steps, you can use ssh, booting with an older kernel, or select the new kernel, digit "e" to edit the boot parameters, and remove the line "set gfxpayload=\$linux_gfx_mode". If you have a better solution for this problem, please let's know.
+In order to do the previous steps, you can use ssh, booting with an older kernel, or select the new kernel, digit "e" to edit the boot parameters, and remove the line "set gfxpayload=\$linux_gfx_mode".
+
+We don't know why Ubuntu's kernels don't have this problem. If you know why and/or how to get the same behavior, please let's know, so we can improve this page.
 
 Once the machine booted, login as root, and load the XIA's stack:
 
