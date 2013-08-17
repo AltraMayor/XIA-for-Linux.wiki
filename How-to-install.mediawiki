@@ -67,24 +67,16 @@ Once the packages are generated, just move a path up from the root of the reposi
 
 The second package is necessary for development, but it is not necessary for deployment.
 
-Reboot the machine and choose the new kernel in the boot loader. If the machine shows a black screen, but it is working (you can test to connect with ssh or ping the machine), you have run into a known bug of a grub script. In order to fix it, enter as root, edit file /etc/grub.d/10_linux, and comment the following lines as shown:
+Reboot the machine and choose the new kernel in the boot loader. If the machine shows a black screen, but it is working (you can test to connect with ssh or ping the machine), enter as root, edit file <tt>/etc/default/grup</tt> to enable variable <tt>GRUB_TERMINAL</tt> as follows:
 
- #cat << 'EOF'
- #function gfxmode {
- #        set gfxpayload="${1}"
- #        if [ "${1}" = "keep" ]; then
- #                set vt_handoff=vt.handoff=7
- #        else
- #                set vt_handoff=
- #        fi
- #}
- #EOF
+ -#GRUB_TERMINAL=console
+ +GRUB_TERMINAL=console
 
-After editing file /etc/grub.d/10_linux, run the following command to update grub:
+After editing file <tt>/etc/default/grup</tt>, run the following command to update grub, and reboot:
 
  # update-grub
 
-In order to do the previous steps, you can use ssh, booting with an older kernel, or select the new kernel, digit "e" to edit the boot parameters, and remove the line "set gfxpayload=\$linux_gfx_mode".
+In order to do the previous steps, you can use ssh, booting with an older kernel, or select the new kernel, digit "e" to edit the boot parameters, and remove the line "set gfxpayload=\$linux_gfx_mode". If you have a better solution for this problem, please let's know.
 
 Once the machine booted, login as root, and load the XIA's stack:
 
