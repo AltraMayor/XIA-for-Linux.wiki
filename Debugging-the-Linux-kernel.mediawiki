@@ -47,6 +47,8 @@ Once oops start to show up, you'd better be able to read them. The page [http://
 
 ===No console screen saver===
 
+DON'T APPLY THIS TIP! FOR SOME REASON IT MESSES THE CONSOLE OF THE VM. IF YOU KNOW THE SOLUTION, PLEASE LET US KNOW.
+
 Disabling the console screen saver is useful for debugging because once the kernel crashes, there's no way of reading what's on the console if the screen saver was active during the crash. If the console is already being redirected as explained above and the console redirection is '''always''' in use, disabling the screen saver is redundant.
 
 Install the following package in the VM:
