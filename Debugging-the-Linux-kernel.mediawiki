@@ -47,20 +47,16 @@ Once oops start to show up, you'd better be able to read them. The page [http://
 
 ===No console screen saver===
 
-DON'T APPLY THIS TIP! FOR SOME REASON IT MESSES THE CONSOLE OF THE VM. IF YOU KNOW THE SOLUTION, PLEASE LET US KNOW.
+Disabling the console screen saver is useful for debugging because once the kernel crashes, there's no way of reading what's on the console if the screen saver was active during the crash. Need less to say that a console screen saver in a VM is pointless. If the console is already being redirected as explained above and the console redirection is '''always''' in use, disabling the screen saver is redundant.
 
-Disabling the console screen saver is useful for debugging because once the kernel crashes, there's no way of reading what's on the console if the screen saver was active during the crash. If the console is already being redirected as explained above and the console redirection is '''always''' in use, disabling the screen saver is redundant.
+To disable the console screen saver, add the parameter "consoleblank=0" to variable <tt>GRUB_CMDLINE_LINUX_DEFAULT</tt> in file <tt>/etc/default/grub</tt> in the VM as shown below:
 
-Install the following package in the VM:
+ -GRUB_CMDLINE_LINUX_DEFAULT=""
+ +GRUB_CMDLINE_LINUX_DEFAULT="consoleblank=0"
 
- # apt-get install console-tools
+Then run the command below, and reboot the VM to apply the change.
 
-Set variables <tt>BLANK_TIME</tt> and <tt>POWERDOWN_TIME</tt> to <tt>0</tt> in file <tt>/etc/console-tools/config</tt> as shown below:
-
- POWERDOWN_TIME=0
- BLANK_TIME=0
-
-Reboot the VM to apply the change. More information about this topic is available [http://nodsw.com/blog/leeland/2011/10/13-disable-blank-console-screens-ubuntu here].
+ # update-grub
 
 ==kgdb==
 
