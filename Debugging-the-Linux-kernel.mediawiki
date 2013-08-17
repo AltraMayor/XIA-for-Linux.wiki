@@ -88,8 +88,8 @@ If you have followed page [[How to install]] to prepare your XIA kernel, you're 
 
 Pass the kernel option "kgdboc=ttyS1,115200" to the kernel. In the VM, edit file <tt>/etc/default/grub</tt> as this example:
 
- -GRUB_CMDLINE_LINUX=""
- +GRUB_CMDLINE_LINUX="kgdboc=ttyS1,115200"
+ -GRUB_CMDLINE_LINUX="console=tty0 console=ttyS0,115200"
+ +GRUB_CMDLINE_LINUX="console=tty0 console=ttyS0,115200 kgdboc=ttyS1,115200"
 
 Afterwards run "update-grub". Please notice that you must be root to edit the pointed file and run update-grub. One has to do these changes only once. Reboot the VM with the new kernel, and you're ready to start debugging.
 
