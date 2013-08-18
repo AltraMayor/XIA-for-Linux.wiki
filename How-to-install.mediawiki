@@ -122,7 +122,9 @@ One clones xiaconf's repository with the following command:
 
 ===Compiling & Installing===
 
-Follow "howto" at the root of the repository.
+Follow "howto" at the root of the repository. It may be necessary to install the OpenSSL development package to do this:
+
+ sudo apt-get install libssl-dev
 
 ==Got XIA?==
 
