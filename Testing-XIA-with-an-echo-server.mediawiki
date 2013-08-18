@@ -1,1 +1,72 @@
-Move [http://xiacody.wordpress.com/24-2/ page] to here.
+Linux XIA can be tested using an echo application written for the XIA stack. The application, net-echo, can run over TCP/IP's UDP and TCP, as well as XIA's XDP and Serval.
+
+==Obtaining net-echo==
+
+The net-echo application can be obtained by executing:
+
+ git clone git://github.com/AltraMayor/net-echo.git
+
+To install, follow the instructions in the README file.
+
+==Using net-echo==
+
+The main files that will be used are:
+* eserv.c - an echo server
+* ecli.c - an echo client
+* eclicork.c - an echo client that supports socket corking
+
+===Running the server===
+
+The server is equipped to echo plain text and files back to the client, and it returns every packet immediately upon receipt. To run the server, issue:
+
+ ./eserv port
+
+Where "port" is the desired port number on which eserv will accept echo requests.
+
+===Running the client===
+
+To run a client, issue the command:
+
+$ ./ecli ip port
+
+Where "ip" is the IP address of the server, and "port" is the port number of the echo application running on the server. Once the client is running, it accepts both plain text and files to be echoed. The client accepts requests in the form:
+
+ [-f] string
+
+Where "-f" is optionally specified to denote "string" as the name of the file to be sent to the echo server. Otherwise, "string" is interpreted as the plain text to be echoed.
+
+The client will then either print the echoed plain text message, or create an echoed file of the name "<string>_echo" which can found in the working directory.
+
+For example, a sample interaction might be:
+
+ $ ./ecli 128.197.12.4 9950
+ This is a test packet.
+ This is a test packet.
+ -f file.txt
+
+Note that there is no output written to the standard output device after the last command. The output of echoing a file is a copy of the file in the working directory.
+
+===Running the corked client===
+
+net-echo also provides an option for the user to run a "corked" client. Using this client, the output socket is "corked" so that even after bytes are written to the socket, a packet will not be sent. The packet will only be sent when the socket is "uncorked," which happens when the socket contains CORK_SIZE bytes. CORK_SIZE is defined in eclicork.c.
+
+To run the corked client, issue the command:
+
+ ./eclicork ip port
+
+As above, "ip" is the IP address of the server, and "port" is the port number of the echo application running on the server. While running the client, the user can also specify:
+
+ [-f] string
+
+When enough bytes have been collected in the buffer (specified by CORK_SIZE), the packet is uncorked and the data is echoed. This means that when a new plain text message is written to a socket, part of the message could be sent and part of the message might remain in a new corked buffer until it is released.
+
+Note that if there is already plain text in the buffering packet and the user attempts to echo a file, the socket will be uncorked and the "partial" plain text packet will be released before the file data is processed. Also, when the file has been processed completely, the packet is uncorked as well, so that there is no residual data from the file left in an incomplete packet.
+
+For example, a sample interaction might be:
+
+ $ ./eclicork 128.197.12.4 9950
+ This is a test packet.
+ -f file.txt
+ This is a test packet.
+
+Note the difference between this interaction and the one in the above section. Here,  “This is a test packet.” is not more than CORK_SIZE bytes, so it is held in the packet buffer and not immediately echoed. However, once the file is specified to be echoed, the partial packet is sent before the file is processed.
