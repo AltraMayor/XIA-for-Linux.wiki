@@ -183,6 +183,14 @@ Note that some of the .deb files are not strictly necessary for installation; th
 
 If you are using the development version of Wireshark and want to add in the custom dissectors yourself, consult the [https://github.com/cjdoucette/wireshark-xia wireshark-xia] repository. The README file there will walk you through the steps.
 
+===Using Wireshark-XIA===
+
+There is plenty of [http://www.wireshark.org/docs/ documentation] about how to use Wireshark available on the official website. The only difference between the official version of Wireshark and the XIA version is that the XIA version has added "packet dissectors" for the XIP and NWP protocols. Therefore, when a user opens a network capture that contains XIP and NWP packets, those packets will be displayed by the XIA version of Wireshark.
+
+The XIP packet dissector will display all of the information in an XIP header. Some information about XIP address formats can be found here: [https://github.com/AltraMayor/XIA-for-Linux/wiki/Human-readable-XIP-address-format Human readable XIP address format].
+
+You may notice that some of the addresses displayed by Wireshark are marked as invalid by address syntax (with an '!' at the front). More information about this can be found in the [https://github.com/AltraMayor/XIA-for-Linux/wiki/FAQ FAQ].
+
 ===Miscellaneous===
 
 ====Updating to Wireshark-XIA====
