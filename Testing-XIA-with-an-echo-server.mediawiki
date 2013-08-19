@@ -69,4 +69,4 @@ For example, a sample interaction might be:
  -f file.txt
  This is a test packet.
 
-Note the difference between this interaction and the one in the above section. Here,  “This is a test packet.” is not more than CORK_SIZE bytes, so it is held in the packet buffer and not immediately echoed. However, once the file is specified to be echoed, the partial packet is sent before the file is processed.
+Note the difference between this interaction and the one in the above section. Here,  “This is a test packet.” is not more than CORK_SIZE bytes (if CORK_SIZE is, say, 64 bytes), so it is held in the packet buffer and not immediately echoed. However, once the file is specified to be echoed, the partial packet is sent before the file is processed.
