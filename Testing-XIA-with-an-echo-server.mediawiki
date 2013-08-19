@@ -27,7 +27,7 @@ Where "port" is the desired port number on which eserv will accept echo requests
 
 To run a client, issue the command:
 
-$ ./ecli ip port
+ ./ecli ip port
 
 Where "ip" is the IP address of the server, and "port" is the port number of the echo application running on the server. Once the client is running, it accepts both plain text and files to be echoed. The client accepts requests in the form:
 
