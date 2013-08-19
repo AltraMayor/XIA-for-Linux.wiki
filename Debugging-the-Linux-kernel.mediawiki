@@ -143,7 +143,71 @@ In the host:
 
 ==Wireshark with XIA support==
 
-THIS SECTION IS A WORK IN PROGRESS. See this [http://xiacody.wordpress.com/xia-over-wireshark/ page] in the meanwhile.
+[http://www.wireshark.org Wireshark] is a network protocol analyzer that lets users inspect packet data. It provides a GUI through which users can view conveniently-formatted packet information broken down by protocol.
+
+It can be tedious to try to debug Linux XIA based on raw packet bytes. Instead, users can view XIP packets using the Wireshark application.
+
+===Obtaining Wireshark with XIA support===
+
+Currently, the upstream Wireshark application does not have XIA support. However, there is a personal package archive (PPA) that is available for download that does support XIA. The PPA currently supports the following Debian distributions and architectures:
+
+* Ubuntu 12.10 Quantal Quetzal (amd64, i386)
+
+There are several options for obtaining Wireshark with XIA support:
+
+====Option 1: Add an APT repository (recommended)====
+
+You can download and install Wireshark with XIA using the Debian Advanced Packaging Tool (APT). To do this, you will have to add an entry into the source list of repositories; then, when you use a command such as apt-get to install Wireshark, you would then be downloading and installing the Wireshark-XIA version.
+
+To do this, you will add an APT repository for the Wireshark-XIA PPA:
+
+ # add-apt-repository ppa:doucette-4/wireshark-xia
+
+Once the repository and key have been added, you can run an update of APT to retrieve an updated list of all available software:
+
+ # apt-get update
+
+Then, if you do not already have a copy of Wireshark, simply install Wireshark as you might normally:
+
+ # apt-get install wireshark
+
+If you already have a copy of Wireshark, then see the section below about updating.
+
+====Option 2: Download .deb files and dpkg====
+
+You can download and install a Wireshark application complete with the XIA packet dissectors in the [https://github.com/cjdoucette/wireshark-xia-pkg wireshark-xia-pkg] repository. The README file there will walk you through the steps.
+
+Note that some of the .deb files are not strictly necessary for installation; the README provides more information on that as well.
+
+====Option 3: Download and install developer’s version====
+
+If you are using the development version of Wireshark and want to add in the custom dissectors yourself, consult the [https://github.com/cjdoucette/wireshark-xia wireshark-xia] repository. The README file there will walk you through the steps.
+
+===Miscellaneous===
+
+====Updating to Wireshark-XIA====
+
+If you already have Wireshark and wish to obtain Wireshark-XIA, execute the following commands:
+
+ # apt-get remove wireshark
+ # apt-get remove wireshark-common
+ # add-apt-repository ppa:doucette-4/wireshark-xia
+ # apt-get update
+ # apt-get install wireshark
+
+====Reverting to official Wireshark====
+
+If you want to revert your Wireshark-XIA application back to the official Wireshark branch, you need to remove the references to the Wireshark-XIA PPA from your sources list. You can then remove Wireshark and install again:
+
+ # add-apt-repository --remove ppa:doucette-4/wireshark-xia
+ # apt-get remove wireshark
+ # apt-get remove wireshark-common
+ # apt-get update
+ # apt-get install wireshark
+
+====Sample Packet Captures====
+
+You can also find a couple of sample XIP and NWP packet captures [https://github.com/cjdoucette/wireshark-xia/tree/master/examples here]. 
 
 ==Where to find more information about kernel debugging?==
 
