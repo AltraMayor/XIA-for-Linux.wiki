@@ -171,7 +171,7 @@ Then, if you do not already have a copy of Wireshark, simply install Wireshark a
 
  # apt-get install wireshark
 
-If you already have a copy of Wireshark, then see the section below about updating.
+If you already have a copy of Wireshark, then see the [https://github.com/AltraMayor/XIA-for-Linux/wiki/Debugging-the-Linux-kernel#wiki-Updating_to_WiresharkXIA section below] about updating.
 
 ====Option 2: Download .deb files and dpkg====
 
