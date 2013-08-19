@@ -147,7 +147,7 @@ In the host:
 
 It can be tedious to try to debug Linux XIA based on raw packet bytes. Instead, users can view XIP packets using the Wireshark application.
 
-===Obtaining Wireshark with XIA support===
+===Obtaining Wireshark-XIA===
 
 Currently, the upstream Wireshark application does not have XIA support. However, there is a personal package archive (PPA) that is available for download that does support XIA. The PPA currently supports the following Debian distributions and architectures:
 
