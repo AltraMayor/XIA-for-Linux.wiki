@@ -163,6 +163,10 @@ To help debugging XIA, you may want to use the following bash script in the VM:
  # Stop to synchronize with gdb.
  echo g > /proc/sysrq-trigger
 
+To use this script, pass the names of the principals to be loaded as parameters. For example, assuming the name of the script is <tt>debug</tt>, the following command will load principals AD, HID, Serval and XDP:
+
+ ./debug ad hid serval xdp
+
 ==Wireshark with XIA support==
 
 [http://www.wireshark.org Wireshark] is a network protocol analyzer that lets users inspect packet data. It provides a GUI through which users can view conveniently-formatted packet information broken down by protocol.
