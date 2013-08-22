@@ -138,6 +138,7 @@ In the host:
 
 To help debugging XIA, you may want to use the following bash script in the VM:
 
+ 
  #!/bin/bash
  
  # Enabling kgdb over the second serial port.
@@ -159,6 +160,7 @@ To help debugging XIA, you may want to use the following bash script in the VM:
  `cat /sys/module/xia_ppal_$ppal/sections/.text`
  done
  
+ # Stop to synchronize with gdb.
  echo g > /proc/sysrq-trigger
 
 ==Wireshark with XIA support==
