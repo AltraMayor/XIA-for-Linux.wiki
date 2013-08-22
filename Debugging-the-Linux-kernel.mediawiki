@@ -84,18 +84,13 @@ One has to follow the steps below only once.
 
 If you have followed page [[How to install]] to prepare your XIA kernel, you're good to go; otherwise you should read section "Kernel config options for kgdb" of this [https://www.kernel.org/doc/htmldocs/kgdb/CompilingAKernel.html#CompileKGDB page], and prepare your kernel accordingly.
 
-===Preparing the VM===
-
-Pass the kernel option "kgdboc=ttyS1,115200" to the kernel. In the VM, edit file <tt>/etc/default/grub</tt> as this example:
-
- -GRUB_CMDLINE_LINUX="console=tty0 console=ttyS0,115200"
- +GRUB_CMDLINE_LINUX="console=tty0 console=ttyS0,115200 kgdboc=ttyS1,115200"
-
-Afterwards run "update-grub". Please notice that you must be root to edit the pointed file and run update-grub. One has to do these changes only once. Reboot the VM with the new kernel, and you're ready to start debugging.
-
 ===Debugging===
 
-Once a VM has booted with your kernel, whenever you want to start a debugging session, run the following command in the VM as root:
+Once a VM has booted with your kernel, but before you start a debugging session, run the following command  in the VM as root:
+
+ # echo ttyS1,115200 > /sys/module/kgdboc/parameters/kgdboc
+
+This will tell the kernel to use the second serial port for gdb. Whenever you want to start a debugging session, run the following command in the VM:
 
  # echo g > /proc/sysrq-trigger
 
@@ -140,6 +135,31 @@ In the VM:
 
 In the host:
  (gdb) add-symbol-file net/xia/xia.o 0xffffffffa0133000
+
+To help debugging XIA, you may want to use the following bash script in the VM:
+
+ #!/bin/bash
+ 
+ # Enabling kgdb over the second serial port.
+ echo ttyS1,115200 > /sys/module/kgdboc/parameters/kgdboc
+ echo Debugger enabled at ttyS1.
+ 
+ # Load modules.
+ echo -e '\nmodprobe xia'
+ modprobe xia
+ for ppal in $@; do
+   echo modprobe xia_ppal_$ppal
+   modprobe xia_ppal_$ppal
+ done
+ 
+ # List commands to run from gdb.
+ echo -e '\nadd-symbol-file net/xia/xia.o' `cat /sys/module/xia/sections/.text`
+ for ppal in $@; do
+   echo add-symbol-file net/xia/ppal_$ppal/xia_ppal_$ppal.o \
+ `cat /sys/module/xia_ppal_$ppal/sections/.text`
+ done
+ 
+ echo g > /proc/sysrq-trigger
 
 ==Wireshark with XIA support==
 
