@@ -167,6 +167,12 @@ To use this script, pass the names of the principals to be loaded as parameters.
 
  ./debug ad hid serval xdp
 
+===Heads-up===
+
+Linux's kernel cannot be compiled without compiling optimizations, and these optimizations do mess the debugging information. gdb handles this problem reasonably well, but one has to be fully aware of what's going on because gdb will show a behavior and values that will seem wrong. This section tries to accumulate information about this problem to help developers, but keep in mind that it's not exhaustive and your collaboration is very appreciated.
+
+* When a function is static and only called once in a file, gcc will make this function inline. Thus, one cannot walk through this function because it's just a line for kgdb. Solution, drop the static qualifier for the functions that show this problem and you want to analyse while debugging.
+
 ==Wireshark with XIA support==
 
 [http://www.wireshark.org Wireshark] is a network protocol analyzer that lets users inspect packet data. It provides a GUI through which users can view conveniently-formatted packet information broken down by protocol.
