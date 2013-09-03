@@ -10,6 +10,7 @@ XIP's DST Table, or simply DST for short, is a routing cache table that maps all
 
 Although XIA stack automatically maintains its DST, developers may want to dump or flush DST for debugging/testing purposes. The following example shows how to inspect DST's content, and flush it:
 
+ 
  # xip dst show
  to
  0: ad-ffffff830b595ed20e706088301b516de8c8cf15
@@ -116,6 +117,7 @@ The following command shows all assigned HIDs:
 
 The following sequence of commands shows how to remove an HID:
 
+ 
  # xip hid new xia2
  # xip hid addaddr xia2
  # xip hid showaddrs
@@ -148,6 +150,7 @@ The following command shows all added neighbors:
 
 The following sequence of commands shows how to remove a neighbor:
 
+ 
  # xip hid addneigh 12347f90663ef36da12cfcc37c9a6bb6b85dec96 \
  lladdr DE:AD:f5:ba:BE:EF dev eth0
  # xip hid showneighs
@@ -178,6 +181,7 @@ In order to add AD ffffff830b595ed20e706088301b516de8c8cf15 and AD eeeeee830b595
 
 To show the just added local ADs:
 
+ 
  # xip ad show locals
  to ad-eeeeee830b595ed20e706088301b516de8c8cf15
   flags []
@@ -202,7 +206,7 @@ The command to list all table main is as follows:
  # xip ad show routes
  to ad-e6c604830b595ed20e706088301b516de8c8cf15
  gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701 flags []
- 
+
 The command below undoes the previous <tt>xip ad addroute</tt>.
 
  # xip ad delroute e6c604830b595ed20e706088301b516de8c8cf15
@@ -216,7 +220,7 @@ XDP's local table is kept through Socket API, so the command xip can only list t
  # xip xdp shows
  local xdp-007f4e38904e83634acc7e1340ef7665e3f1f57a
  flags []
- 
+
 If the socket above were connected, there would be a line to show its peer's full address.
 
 ===Managing XDP main routing table (routes)===
@@ -231,7 +235,7 @@ The command to list all table main is as follows:
  # xip xdp showroutes
  to ad-e6c604830b595ed20e706088301b516de8c8cf15
  gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701 flags []
- 
+
 The command below undoes the previous <tt>xip xdp addroute</tt>.
 
  # xip xdp delroute e6c604830b595ed20e706088301b516de8c8cf15
