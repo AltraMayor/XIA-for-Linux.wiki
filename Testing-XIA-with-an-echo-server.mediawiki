@@ -17,19 +17,36 @@ The main files that will be used are:
 
 ===Running the server===
 
-The server is equipped to echo plain text and files back to the client, and it returns every packet immediately upon receipt. To run the server, issue:
+The server is equipped to echo plain text and files back to the client, and it returns every packet immediately upon receipt. To run the server, issue one of the following forms:
 
- ./eserv port
+ ./eserv datagram ip PORT # UDP
+ ./eserv stream ip PORT # TCP
+ ./eserv datagram xip SERVER_ADDRESS_FILE # XDP
+ ./eserv stream xip SERVER_ADDRESS_FILE # Serval
 
-Where "port" is the desired port number on which eserv will accept echo requests.
+For the IP stack, replace "PORT" to the desired port number on which <tt>eserv</tt> will accept echo requests. For the XIP stack, replace "SERVER_ADDRESS_FILE" to the name of a file that holds the XIP address that <tt>eserv</tt> will use to bind its listening socket.
+
+Information about XIP addresses format can be found on the page [[Human readable XIP address format]]. The following one-line example file can be used to test <tt>eserv</tt> with Serval:
+
+ serval-007f4e38904e83634acc7e1340ef7665e3f1f57a-0
+
 
 ===Running the client===
 
 To run a client, issue the command:
 
- ./ecli ip port
+ ./ecli datagram ip IP_ADDRESS PORT # UDP
+ ./ecli stream ip IP_ADDRESS PORT # TCP
+ ./ecli datagram xip CLIENT_ADDRESS_FILE SERVER_ADDRESS_FILE # XDP
+ ./ecli stream xip CLIENT_ADDRESS_FILE SERVER_ADDRESS_FILE # Serval
 
-Where "ip" is the IP address of the server, and "port" is the port number of the echo application running on the server. Once the client is running, it accepts both plain text and files to be echoed. The client accepts requests in the form:
+For the IP stack, replace "IP_ADDRESS" to the IP address of the host where <tt>eserv</tt> is running, and "PORT" to the port number on which <tt>eserv</tt> will accept echo requests. For the XIP stack, replace "CLIENT_ADDRESS_FILE" to the name of a file that holds the XIP address that <tt>ecli</tt> will use to bind its connecting socket, and replace "SERVER_ADDRESS_FILE" to the name of a file that holds the XIP address to reach the server; it can be the same file passed to <tt>eserv</tt>.
+
+The following one-line example file can be used to test <tt>ecli</tt> with Serval:
+
+ serval-007f4e38904e83634acc7e1340ef7665e3f1f57b-0
+
+Once the client is running, it accepts both plain text and files to be echoed. The client accepts requests in the form:
 
  [-f] string
 
@@ -39,7 +56,7 @@ The client will then either print the echoed plain text message, or create an ec
 
 For example, a sample interaction might be:
 
- $ ./ecli 128.197.12.4 9950
+ $ ./ecli datagram ip 128.197.12.4 9950
  This is a test packet.
  This is a test packet.
  -f file.txt
@@ -50,23 +67,26 @@ Note that there is no output written to the standard output device after the las
 
 net-echo also provides an option for the user to run a "corked" client. Using this client, the output socket is "corked" so that even after bytes are written to the socket, a packet will not be sent. The packet will only be sent when the socket is "uncorked," which happens when the socket contains CORK_SIZE bytes. CORK_SIZE is defined in eclicork.c.
 
-To run the corked client, issue the command:
+To run the corked client, issue one of the following commands:
 
- ./eclicork ip port
+ ./eclicork datagram ip IP_ADDRESS PORT # UDP
+ ./eclicork datagram xip CLIENT_ADDRESS_FILE SERVER_ADDRESS_FILE # XDP
 
-As above, "ip" is the IP address of the server, and "port" is the port number of the echo application running on the server. While running the client, the user can also specify:
+The parameters have the same meaning as for <tt>ecli</tt>. At the time of this writing, <tt>eclicork</tt> has not been extended to support TCP and Serval.
+
+While running the client, the user can also specify:
 
  [-f] string
 
-When enough bytes have been collected in the buffer (specified by CORK_SIZE), the packet is uncorked and the data is echoed. This means that when a new plain text message is written to a socket, part of the message could be sent and part of the message might remain in a new corked buffer until it is released.
+When enough bytes have been collected in the buffer (specified by CORK_SIZE in the code), the packet is uncorked and the data is echoed. This means that when a new plain text message is written to a socket, part of the message could be sent and part of the message might remain in a new corked buffer until it is released.
 
 Note that if there is already plain text in the buffering packet and the user attempts to echo a file, the socket will be uncorked and the "partial" plain text packet will be released before the file data is processed. Also, when the file has been processed completely, the packet is uncorked as well, so that there is no residual data from the file left in an incomplete packet.
 
 For example, a sample interaction might be:
 
- $ ./eclicork 128.197.12.4 9950
+ $ ./eclicork datagram ip 128.197.12.4 9950
  This is a test packet.
  -f file.txt
  This is a test packet.
 
-Note the difference between this interaction and the one in the above section. Here,  “This is a test packet.” is not more than CORK_SIZE bytes (if CORK_SIZE is, say, 64 bytes), so it is held in the packet buffer and not immediately echoed. However, once the file is specified to be echoed, the partial packet is sent before the file is processed.
+Note the difference between this interaction and the one in the above section. Here, “This is a test packet.” is not more than CORK_SIZE bytes (if CORK_SIZE is, say, 64 bytes), so it is held in the packet buffer and not immediately echoed. However, once the file is specified to be echoed, the partial packet is sent before the file is processed.
