@@ -231,12 +231,55 @@ The command below adds destination XDP e6c604830b595ed20e706088301b516de8c8cf15 
  # xip xdp addroute e6c604830b595ed20e706088301b516de8c8cf15 \
  gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701
 
-The command to list all table main is as follows:
+The command to list all main table is as follows:
 
  # xip xdp showroutes
- to ad-e6c604830b595ed20e706088301b516de8c8cf15
+ to xdp-e6c604830b595ed20e706088301b516de8c8cf15
  gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701 flags []
 
 The command below undoes the previous <tt>xip xdp addroute</tt>.
 
  # xip xdp delroute e6c604830b595ed20e706088301b516de8c8cf15
+
+==Serval Principal==
+
+===Showing Serval sockets===
+
+Serval has two local tables, one for ServalIDs and another for FlowIDs, and both are kept through Socket API, so the command xip can only list the bounded sockets as in these examples:
+
+ 
+ # xip serval showsockets service
+ local serval-007f4e38904e83634acc7e1340ef7665e3f1f57b
+ socket state = CONNECTED flags []
+ 
+ local serval-007f4e38904e83634acc7e1340ef7665e3f1f57a
+ socket state = LISTEN flags []
+ 
+ # xip serval showsockets flow
+ local flowid-1a67a6bf1a2fe2e24cca494f014107495587f981
+ peer !serval-007f4e38904e83634acc7e1340ef7665e3f1f57b->0***
+ socket state = CONNECTED flags []
+ 
+ local flowid-1967a6bf1a2fe2e2505ee1a87860c4499f519a7a
+ peer !serval-007f4e38904e83634acc7e1340ef7665e3f1f57a->0***
+ socket state = CONNECTED flags []
+ 
+
+===Managing Serval main routing table (routes)===
+
+The command below adds destination Serval e6c604830b595ed20e706088301b516de8c8cf15 to main table such that packets destined to this ServalID will be forwarded to hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701.
+
+ # xip serval addroute service e6c604830b595ed20e706088301b516de8c8cf15 \
+ gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701
+
+The command to list all ServalID main table is as follows:
+
+ # xip serval showroutes service
+ to serval-e6c604830b595ed20e706088301b516de8c8cf15
+ gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701 flags []
+
+The command below undoes the previous <tt>xip serval addroute service</tt>.
+
+ # xip serval delroute service e6c604830b595ed20e706088301b516de8c8cf15
+
+The management of FlowID main table is done replacing "service" to "flow" in the previous commands.
