@@ -88,6 +88,7 @@ Notice that the content will be different every time it is generated. The conten
 
 In some occasions, one may want to pass an address to another machine. This can be done as follows:
 
+ 
  # xip hid getpub xia1
  hid-e6c604830b595ed20e706088301b516de8c8cf15
  
