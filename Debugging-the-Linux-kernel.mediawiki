@@ -184,6 +184,7 @@ It can be tedious to try to debug Linux XIA based on raw packet bytes. Instead, 
 Currently, the upstream Wireshark application does not have XIA support. However, there is a personal package archive (PPA) that is available for download that does support XIA. The PPA currently supports the following Debian distributions and architectures:
 
 * Ubuntu 12.10 Quantal Quetzal (amd64, i386)
+* Ubuntu 13.04 Raring Ringtail (amd64, i386)
 
 There are several options for obtaining Wireshark with XIA support:
 
