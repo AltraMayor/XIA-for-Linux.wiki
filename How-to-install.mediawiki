@@ -124,7 +124,7 @@ We don't know why Ubuntu's kernels don't have this problem. If you know why and/
 
 ====New kernel is not selected on restart====
 
-The <tt>dpkg -i linux-image*</tt> command should install the kernel image to the boot partition and update GRUB by calling <tt>update-grub</tt>. On Ubuntu 13, this may not be enough to update GRUB's view of the new kernel.
+The <tt>dpkg -i linux-image*</tt> command should install the kernel image to the boot partition and update GRUB by calling <tt>update-grub</tt>. On Ubuntu 13, this may not be enough to update GRUB's view of the new kernel. Below we detail a possible solution; if this doesn't work, try reading through [http://help.ubuntu.com/community/Grub2 Ubuntu's extensive documentation] of GRUB.
 
 If this happens to you, try backing up your old <tt>grub.cfg</tt> file by copying it to the root partition (or anywhere you like):
 
