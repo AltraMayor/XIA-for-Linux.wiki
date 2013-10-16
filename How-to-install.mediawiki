@@ -70,18 +70,7 @@ If your system's architecture is not 64-bit and/or your kernel version is not 3.
 
 The second package is necessary for development, but it is not necessary for deployment.
 
-Reboot the machine and choose the new kernel in the boot loader. If the machine shows a black screen, but it is working (you can test to connect with ssh or ping the machine), enter as root, edit the <tt>/etc/default/grub</tt> file to enable variable <tt>GRUB_TERMINAL</tt> as follows:
-
- -#GRUB_TERMINAL=console
- +GRUB_TERMINAL=console
-
-After editing the <tt>/etc/default/grub</tt> file, run the following command to update grub, and reboot:
-
- # update-grub
-
-In order to do the previous steps, you can use ssh, booting with an older kernel, or select the new kernel and press "e" to edit the boot parameters, and remove the line <tt>set gfxpayload=\$linux_gfx_mode</tt>.
-
-We don't know why Ubuntu's kernels don't have this problem. If you know why and/or how to get the same behavior, please let us know, so that we may improve this page.
+Reboot the machine and choose the new kernel in the boot loader. If the machine reboots to a blank screen, or if the new kernel is not selected by GRUB at the next boot, see the Troubleshooting section below.
 
 Once the machine booted, log in as root, and load the XIA stack:
 
@@ -115,6 +104,37 @@ In order to have XIA modules always loaded as part of the boot process, include 
  install xia_ppal_hid
  install xia_ppal_xdp
  install xia_ppal_serval
+
+
+===Troubleshooting===
+
+====Black screen on boot====
+If the machine shows a black screen, but it is working (you can test to connect with ssh or ping the machine), enter as root, edit the <tt>/etc/default/grub</tt> file to enable variable <tt>GRUB_TERMINAL</tt> as follows:
+
+ -#GRUB_TERMINAL=console
+ +GRUB_TERMINAL=console
+
+After editing the <tt>/etc/default/grub</tt> file, run the following command to update grub, and reboot:
+
+ # update-grub
+
+In order to do the previous steps, you can use ssh, booting with an older kernel, or select the new kernel and press "e" to edit the boot parameters, and remove the line <tt>set gfxpayload=\$linux_gfx_mode</tt>.
+
+We don't know why Ubuntu's kernels don't have this problem. If you know why and/or how to get the same behavior, please let us know, so that we may improve this page.
+
+====New kernel is not selected on restart====
+
+The <tt>dpkg -i linux-image*</tt> command should install the kernel image to the boot partition and update GRUB by calling <tt>update-grub</tt>. On Ubuntu 13, this may not be enough to update GRUB's view of the new kernel.
+
+If this happens to you, try backing up your old <tt>grub.cfg</tt> file by copying it to the root partition (or anywhere you like):
+
+  # cp /boot/grub/grub.cfg /grub.cfg-old
+
+Then try running <tt>grub-mkconfig</tt> to generate a new config file. By default this program sends the generated config file to the standard out; pipe this output to a new file to save it.
+
+  # grub-mkconfig > /boot/grub/grub.cfg
+
+Now reboot the machine. If the kernel is still not being selected, try selecting it manually from GRUB's menu by holding Shift as the machine starts up.
 
 
 ==Installing xiaconf==
