@@ -82,3 +82,20 @@ When an instance of a principal is destroyed, the following steps are taken in a
 
 * xip_del_ppal_ctx is called to delete the AD context from the given struct net.
 * free_ad_ctx is called to free the resources that this AD context is using and to free the memory.
+
+===Defining Routing Table Utility Functions===
+
+When a routing table entry is created, the following steps are taken in local_newroute:
+
+When the routing table data is dumped, the following steps are taken in local_dump_ad:
+
+When a routing table entry is deleted, the following steps are taken in fib_default_local_delroute:
+
+When a routing table entry is freed, the following steps are taken in local_free_ad:
+
+===Defining a Delivery Function===
+
+When the last node pointer in the DAG refers to an AD principal, the following steps are taken in ad_deliver:
+
+* xia_find_xid_rcu is called to find the table entry for the given AD XID.
+* Depending on whether the given AD XID is a local AD or main AD, the DST's passthrough and sink actions are defined appropriately.
