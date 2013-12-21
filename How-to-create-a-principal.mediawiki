@@ -23,7 +23,7 @@ This section describes how a principal can be implemented in the Linux kernel by
 
 Each step is assumed to be executed from within the top-level XIA-for-Linux directory. Each principal is given its own directory, so all of the code related to the AD principal is in the net/xia/ppal_ad directory.
 
-===Adding Makefile Targets and Kernel Configuration Files==
+===Adding Makefile Targets and Kernel Configuration Files===
 
 To compile the principal and build its module, Makefile targets are added for both the core XIA module and the AD principal. These additions are:
 
