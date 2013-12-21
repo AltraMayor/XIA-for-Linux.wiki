@@ -1,0 +1,59 @@
+Note: This page is a work in progress.
+
+This document explains how to create a principal in Linux XIA. Although it briefly touches on the theory of what a principal is, it is mostly meant to explain how to take an idea for a principal and translate it into an implementation in the Linux kernel.
+
+==Designing a Principal==
+
+There is no widely-accepted definition for what a principal is, and there are not necessarily any restrictions on what a principal should or should not be. However, here are some descriptions of what a principal *could* be:
+
+// descriptions from Michel's thesis proposal presentation
+
+Before trying to implement a principal, it is a good idea to have some plan for:
+
+* How the principal should behave upon instantiation.
+* How the principal may interact with other principals.
+* How the principal should behave when it is processed in a DAG.
+* How the principal should build and use its routing table.
+
+Once the principal has been designed, it can be implemented.
+
+==Implementing a Principal==
+
+This section describes how to implement a DUMMYID principal in the Linux kernel (note: in some places it is necessary to use the lowercase "dummyid"), which can be used as a template for a real principal.
+
+Each step is assumed to be executed from within the top-level XIA-for-Linux directory
+
+Each principal is given its own directory, so there needs to a directory for the DUMMYID principal in the net/xia directory:
+
+ $ mkdir net/xia/ppal_dummyid
+
+===Adding Makefile Targets and Kernel Configuration Files===
+
+To compile the principal and build its module, Makefile targets need to be added for both the core XIA module and the DUMMYID module:
+
+* Add an entry to net/xia/Kconfig of the following form:
+
+ source "net/xia/ppal_dummyid/Kconfig"
+
+* Add an entry to net/xia/Makefile of the following form:
+
+ obj-$(CONFIG_XIA_PPAL_DUMMYID) += ppal_dummyid
+
+* Add a Kconfig file for DUMMYID in net/xia/ppal_dummyid/Kconfig:
+
+ config XIA_PPAL_DUMMYID
+        tristate "DUMMYID Principal (EXPERIMENTAL)"
+        default m
+        help
+          DUMMYID principal does X. You should only add this
+          principal if you want X.
+          If you are unsure how to answer this question, answer M.
+
+* Add a Makefile for DUMMYID in net/xia/ppal_dummyid/Makefile:
+
+ #
+ # Makefile for DUMMYID principal
+ #
+ obj-$(CONFIG_XIA_PPAL_DUMMYID) += xia_ppal_dummyid.o
+ xia_ppal_dummyid-objs :=   main.o
+
