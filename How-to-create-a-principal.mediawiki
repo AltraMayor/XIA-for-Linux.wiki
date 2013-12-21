@@ -57,15 +57,28 @@ To compile the principal and build its module, Makefile targets are added for bo
 
 ===Defining Module Loading/Unloading Functions===
 
-When the principal's module is loaded, the following steps are taken:
+When the principal's module is loaded, the following steps are taken in xia_ad_init:
 
 * vxt_register_xidty is called to register XIDTYPE_AD as a virtual XID type.
 * xia_register_pernet_subsys, which is a wrapper for register_pernet_subsys, is called in order to guarantee that XIA principals are initialized after XIA core. This function registers a network namespace subsystem for this principal which has init and exit functions that are called when network namespaces are created and destroyed.
 * xip_add_router is called to add the given principal's routing process to the overall XIA routing process. In other words, it puts a pointer to this principal's deliver function in the array of deliver functions to be selected at routing-time by the XIA routing mechanism.
 * ppal_add_map is called to map a principal name to a principal type identifier.
 
-When the principal's module is unloaded, the following steps are taken:
+When the principal's module is unloaded, the following steps are taken in xia_ad_exit:
 
 * ppal_del_map is called to remove the mapping between a principal name and a principal type identfier.
 * xip_del_router is called to delete this principal's routing process from the overall XIA routing process.
 * xia_unregister_pernet_subsys is called to unregister the network namespace for this principal.
+
+===Defining Principal Instance Init/Exit Functions===
+
+When an instance of a principal is created, the following steps are taken in ad_net_init:
+
+* create_ad_ctx is called to create a new AD context and initialize it.
+* init_xid_table is called to create a new table in the FIB for AD routing.
+* xip_add_ppal_ctx is called to add the AD context to the given struct net. It does this by attaching to struct netns_xia, which has an entry in struct net.
+
+When an instance of a principal is destroyed, the following steps are taken in ad_net_exit:
+
+* xip_del_ppal_ctx is called to delete the AD context from the given struct net.
+* free_ad_ctx is called to free the resources that this AD context is using and to free the memory.
