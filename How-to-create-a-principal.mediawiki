@@ -19,41 +19,53 @@ Once the principal has been designed, it can be implemented.
 
 ==Implementing a Principal==
 
-This section describes how to implement a DUMMYID principal in the Linux kernel (note: in some places it is necessary to use the lowercase "dummyid"), which can be used as a template for a real principal.
+This section describes how a principal can be implemented in the Linux kernel by using the AD principal as an example.
 
-Each step is assumed to be executed from within the top-level XIA-for-Linux directory
+Each step is assumed to be executed from within the top-level XIA-for-Linux directory. Each principal is given its own directory, so all of the code related to the AD principal is in the net/xia/ppal_ad directory.
 
-Each principal is given its own directory, so there needs to a directory for the DUMMYID principal in the net/xia directory:
+===Adding Makefile Targets and Kernel Configuration Files==
 
- $ mkdir net/xia/ppal_dummyid
+To compile the principal and build its module, Makefile targets are added for both the core XIA module and the AD principal. These additions are:
 
-===Adding Makefile Targets and Kernel Configuration Files===
+* An entry in net/xia/Kconfig of the following form:
 
-To compile the principal and build its module, Makefile targets need to be added for both the core XIA module and the DUMMYID module:
+ source "net/xia/ppal_ad/Kconfig"
 
-* Add an entry to net/xia/Kconfig of the following form:
+* An entry in net/xia/Makefile of the following form:
 
- source "net/xia/ppal_dummyid/Kconfig"
+ obj-$(CONFIG_XIA_PPAL_AD) += ppal_ad
 
-* Add an entry to net/xia/Makefile of the following form:
+* A Kconfig file for AD in net/xia/ppal_ad/Kconfig:
 
- obj-$(CONFIG_XIA_PPAL_DUMMYID) += ppal_dummyid
-
-* Add a Kconfig file for DUMMYID in net/xia/ppal_dummyid/Kconfig:
-
- config XIA_PPAL_DUMMYID
-        tristate "DUMMYID Principal (EXPERIMENTAL)"
+ config XIA_PPAL_AD
+        tristate "Autonomous Domain Principal (EXPERIMENTAL)"
         default m
         help
-          DUMMYID principal does X. You should only add this
-          principal if you want X.
+          Autonomous Domain (AD) Principal is essential to route in XIA.
+          If you have added XIA, you likely want to add this principal
+          as well.
           If you are unsure how to answer this question, answer M.
 
-* Add a Makefile for DUMMYID in net/xia/ppal_dummyid/Makefile:
+
+* A Makefile for AD in net/xia/ppal_ad/Makefile:
 
  #
- # Makefile for DUMMYID principal
+ # Makefile for AD principal
  #
- obj-$(CONFIG_XIA_PPAL_DUMMYID) += xia_ppal_dummyid.o
- xia_ppal_dummyid-objs :=   main.o
+ obj-$(CONFIG_XIA_PPAL_AD) += xia_ppal_ad.o
+ xia_ppal_ad-objs :=     main.o
 
+===Defining Module Loading/Unloading Functions===
+
+When the principal's module is loaded, the following steps are taken:
+
+* vxt_register_xidty is called to register XIDTYPE_AD as a virtual XID type.
+* xia_register_pernet_subsys, which is a wrapper for register_pernet_subsys, is called in order to guarantee that XIA principals are initialized after XIA core. This function registers a network namespace subsystem for this principal which has init and exit functions that are called when network namespaces are created and destroyed.
+* xip_add_router is called to add the given principal's routing process to the overall XIA routing process. In other words, it puts a pointer to this principal's deliver function in the array of deliver functions to be selected at routing-time by the XIA routing mechanism.
+* ppal_add_map is called to map a principal name to a principal type identifier.
+
+When the principal's module is unloaded, the following steps are taken:
+
+* ppal_del_map is called to remove the mapping between a principal name and a principal type identfier.
+* xip_del_router is called to delete this principal's routing process from the overall XIA routing process.
+* xia_unregister_pernet_subsys is called to unregister the network namespace for this principal.
