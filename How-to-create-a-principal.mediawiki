@@ -55,51 +55,70 @@ To compile the principal and build its module, Makefile targets are added for bo
  obj-$(CONFIG_XIA_PPAL_AD) += xia_ppal_ad.o
  xia_ppal_ad-objs :=     main.o
 
-===Defining Module Loading/Unloading Functions===
+===Defining Module Initialization/Exit Functions===
 
-When a principal's module is loaded, the following steps are typically executed:
+''Note: The steps taken in this subsection should likely at a minimum be adapted for most principals.''
+
+For loading and unloading a module, each principal should have an initialization and exit function. For example, the AD module has <tt>xia_ad_init</tt> and <tt>xia_ad_exit</tt> for those respective tasks.
+
+The following steps are taken in <tt>xia_ad_init</tt>:
 
 * <tt>vxt_register_xidty</tt> is called to create a virtual XID type, which serves as an index into an array of principals for the main XIA routing mechanism.
 * <tt>xia_register_pernet_subsys</tt>, which is a wrapper for <tt>register_pernet_subsys</tt>, is called in order to guarantee that XIA principals are initialized after XIA core. This function registers a network namespace subsystem for this principal which has initialization and exit functions that are called when network namespaces are created and destroyed.
 * <tt>xip_add_router</tt> is called to add the given principal's routing process to the overall XIA routing process. In other words, it puts a pointer to this principal's routing function in the array of routing functions to be selected at routing-time by the XIA routing mechanism.
 * <tt>ppal_add_map</tt> is called to map a principal name to a principal type identifier.
 
-For example, the above steps are taken in <tt>xia_ad_init</tt>.
-
-When the principal's module is unloaded, the following steps are typically executed: 
+The following steps are taken in <tt>xia_ad_exit</tt>:
 
 * <tt>ppal_del_map</tt> is called to remove the mapping between a principal name and a principal type identifier.
 * <tt>xip_del_router</tt> is called to delete this principal's routing process from the overall XIA routing process.
 * <tt>xia_unregister_pernet_subsys</tt> is called to unregister the network namespace for this principal.
 
-For example, the above steps are taken in <tt>xia_ad_exit</tt>.
-
 ===Defining Principal Instance Initialization/Exit Functions===
 
-When an instance of a principal is created, the following steps are typically taken:
+''Note: The steps taken in this subsection should likely at a minimum be adapted for most principals.''
 
-* <tt>create_ad_ctx</tt> is called to create a new AD context and initialize it. A principal's context contains information relevant to each principal instance, such as the principal type, routing table, dependency anchors, etc.
+For creating and destroying an instance of a principal, there are also initialization and exit functions. For example, the AD module has <tt>ad_net_init</tt> and <tt>ad_net_exit</tt> for those respective tasks.
+
+The following steps are taken in <tt>ad_net_init</tt>:
+
+* <tt>create_ad_ctx</tt> is called to create a new AD context and initialize it. A principal's context contains information relevant to each principal instance, such as the principal type, routing table, dependency anchors, etc. Some contexts can have additional information; for example, the XDP principal's context has fields for XIA socket information.
 * <tt>init_xid_table</tt> is called to create a new table in the FIB for AD routing.
 * <tt>xip_add_ppal_ctx</tt> is called to add the AD context to the current <tt>struct net</tt>. It does this by attaching to <tt>struct netns_xia</tt>, which has an entry in <tt>struct net</tt>. This prevents the need for an arbitrary number of new entries in <tt>struct net</tt>, which would depend on the number of principals loaded.
 
-For example, the above steps are taken in <tt>ad_net_init</tt>.
-
-When an instance of a principal is destroyed, the following steps are typically taken:
+The following steps are taken in <tt>ad_net_exit</tt>:
 
 * <tt>xip_del_ppal_ctx</tt> is called to delete the AD context from the given <tt>struct net</tt>.
 * <tt>free_ad_ctx</tt> is called to free the resources that this AD context is using and to free the memory.
 
-For example, the above steps are taken in <tt>ad_net_exit</tt>.
-
 ===Defining Routing Table Utility Functions===
 
-When a routing table entry is created, the following steps are taken in local_newroute:
+''Note: The steps taken in this subsection can vary for different principals.''
 
-When the routing table data is dumped, the following steps are taken in local_dump_ad:
+For each principal, there are two different types of routing table entries: local and main. Local entries represent instances of the principal that are hosted on the local host. Main entries represent instances of the principal that are hosted elsewhere in the network. For example, a local AD would be one that represents the local autonomous domain. A main AD would be one that represents an autonomous domain somewhere else in the network.
 
-When a routing table entry is deleted, the following steps are taken in fib_default_local_delroute:
+The way local and main XIDs are handled varies from principal to principal. Some principals choose not to handle certain entries at all, and instead redirect the routing to the next principal in the DAG. For example, the AD principal keeps track of local ADs and when one is encountered in the DAG, the only action that is required is to simply move the last node pointer. In effect, this acknowledges that the indicated autonomous domain has been reached and progress is indicated in the DAG by advancing to the next node. However, the AD principal also keeps track of main ADs and when one is encountered in the DAG, the AD principal redirects to the next node in the DAG. The routing mechanism for the principal is then invoked to see if it can be routed. This redirecting process is not unique to main ADs, however; for example, main XDPs also redirect. How local and main entries are routed differently is handled in the next subsection.
 
-When a routing table entry is freed, the following steps are taken in local_free_ad:
+This subsection is about creating functions for adding a new XID to the routing table, deleting an XID from the routing table, freeing an XID once it has been removed from the routing table, and dumping the routing table. These four pieces of functionality are implemented each for both local XIDs and main XIDs, and are grouped together as function pointers inside a type <tt>xia_ppal_all_rt_eops_t</tt>. For example, the AD version of this structure looks like:
+
+ static const xia_ppal_all_rt_eops_t ad_all_rt_eops = {
+         [XRTABLE_LOCAL_INDEX] = {
+                 .newroute = local_newroute,
+                 .delroute = fib_default_local_delroute,
+                 .dump_fxid = local_dump_ad,
+                 .free_fxid = local_free_ad,
+         },
+
+         XIP_FIB_REDIRECT_MAIN,
+ };
+
+The first entry in this structure is a collection containing the four function pointers mentioned above for local ADs. The AD principal defines its own routines for three of them: <tt>local_newroute</tt> (adding a new XID to the routing table), <tt>local_dump_ad</tt> (dumping the routing table), and <tt>local_free_ad</tt> (freeing an XID that has been removed from the routing table). The other function, <tt>fib_default_local_delroute</tt>, is used for deleting an XID from the routing table. This function can be used because there is no special processing required for local AD routing table entries.
+
+The second entry in this structure is a macro that represents another collection containing the four function pointers mentioned above for main ADs. The function pointers in that macro point to default routines that manage XIDs that redirect, as main ADs do.
+
+The <tt>xia_ppal_all_rt_eops_t</tt> will vary based on how the local and main entries are handled.
+
+TODO: Insert descriptions newroute, delroute, dump_fxid, and free_fxid functions for local ADs.
 
 ===Defining a Delivery Function===
 
@@ -108,4 +127,4 @@ When the last node pointer in the DAG refers to an AD principal, the following s
 * xia_find_xid_rcu is called to find the table entry for the given AD XID.
 * Depending on whether the given AD XID is a local AD or main AD, the DST's passthrough and sink actions are defined appropriately.
 
-==Using xiaconf to Use a Principal==
+==Adding a Principal to xiaconf==
