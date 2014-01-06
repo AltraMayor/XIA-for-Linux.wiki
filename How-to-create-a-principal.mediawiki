@@ -25,7 +25,7 @@ Each step is assumed to be executed from within the top-level XIA-for-Linux dire
 
 ===Adding Makefile Targets and Kernel Configuration Files===
 
-To compile the principal and build its module, Makefile targets are added for both the core XIA module and the AD principal. These additions are:
+To compile the principal and build its module, Makefile targets are added for both the core XIA module and the new principal. Using the AD principal as an example, these additions are:
 
 * An entry in net/xia/Kconfig of the following form:
 
@@ -64,7 +64,7 @@ When a principal's module is loaded, the following steps are typically executed:
 * <tt>xip_add_router</tt> is called to add the given principal's routing process to the overall XIA routing process. In other words, it puts a pointer to this principal's routing function in the array of routing functions to be selected at routing-time by the XIA routing mechanism.
 * <tt>ppal_add_map</tt> is called to map a principal name to a principal type identifier.
 
-For example, the following steps are taken in <tt>xia_ad_init</tt>.
+For example, the above steps are taken in <tt>xia_ad_init</tt>.
 
 When the principal's module is unloaded, the following steps are typically executed: 
 
@@ -72,20 +72,24 @@ When the principal's module is unloaded, the following steps are typically execu
 * <tt>xip_del_router</tt> is called to delete this principal's routing process from the overall XIA routing process.
 * <tt>xia_unregister_pernet_subsys</tt> is called to unregister the network namespace for this principal.
 
-For example, the following steps are taken in <tt>xia_ad_exit</tt>:
+For example, the above steps are taken in <tt>xia_ad_exit</tt>.
 
-===Defining Principal Instance Init/Exit Functions===
+===Defining Principal Instance Initialization/Exit Functions===
 
-When an instance of a principal is created, the following steps are taken in ad_net_init:
+When an instance of a principal is created, the following steps are typically taken:
 
-* create_ad_ctx is called to create a new AD context and initialize it.
-* init_xid_table is called to create a new table in the FIB for AD routing.
-* xip_add_ppal_ctx is called to add the AD context to the given struct net. It does this by attaching to struct netns_xia, which has an entry in struct net.
+* <tt>create_ad_ctx</tt> is called to create a new AD context and initialize it. A principal's context contains information relevant to each principal instance, such as the principal type, routing table, dependency anchors, etc.
+* <tt>init_xid_table</tt> is called to create a new table in the FIB for AD routing.
+* <tt>xip_add_ppal_ctx</tt> is called to add the AD context to the current <tt>struct net</tt>. It does this by attaching to <tt>struct netns_xia</tt>, which has an entry in <tt>struct net</tt>. This prevents the need for an arbitrary number of new entries in <tt>struct net</tt>, which would depend on the number of principals loaded.
 
-When an instance of a principal is destroyed, the following steps are taken in ad_net_exit:
+For example, the above steps are taken in <tt>ad_net_init</tt>.
 
-* xip_del_ppal_ctx is called to delete the AD context from the given struct net.
-* free_ad_ctx is called to free the resources that this AD context is using and to free the memory.
+When an instance of a principal is destroyed, the following steps are typically taken:
+
+* <tt>xip_del_ppal_ctx</tt> is called to delete the AD context from the given <tt>struct net</tt>.
+* <tt>free_ad_ctx</tt> is called to free the resources that this AD context is using and to free the memory.
+
+For example, the above steps are taken in <tt>ad_net_exit</tt>.
 
 ===Defining Routing Table Utility Functions===
 
