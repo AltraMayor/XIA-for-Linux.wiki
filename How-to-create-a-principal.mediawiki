@@ -1,10 +1,10 @@
 Note: This page is a work in progress.
 
-This document explains how to create a principal in Linux XIA. Although it briefly touches on the theory of what a principal is, it is mostly meant to explain how to take an idea for a principal and translate it into an implementation in the Linux kernel.
+This document explains how to create a principal in Linux XIA. Although it briefly touches on the theory of what a principal is, it is mostly meant to explain how to take an idea for a principal and translate it into an implementation in the XIA Linux kernel.
 
 ==Designing a Principal==
 
-There is no widely-accepted definition for what a principal is, and there are not necessarily any restrictions on what a principal should or should not be. However, here are some descriptions of what a principal *could* be:
+There is no widely-accepted definition for what a principal is, and there are not necessarily any restrictions on what a principal should or should not do. However, here are some descriptions of what a principal *could* be:
 
 // descriptions from Michel's thesis proposal presentation
 
@@ -12,12 +12,12 @@ Before trying to implement a principal, it is a good idea to have some plan for:
 
 * How the principal should behave upon instantiation.
 * How the principal may interact with other principals.
-* How the principal should behave when it is processed in a DAG.
+* How the principal should behave when it is processed in a DAG when it is a local entry and when it is a main entry.
 * How the principal should build and use its routing table.
 
 Once the principal has been designed, it can be implemented.
 
-==Implementing a Principal==
+==Implementing a Principal in XIA Linux==
 
 This section describes how a principal can be implemented in the Linux kernel by using the AD principal as an example.
 
@@ -57,18 +57,22 @@ To compile the principal and build its module, Makefile targets are added for bo
 
 ===Defining Module Loading/Unloading Functions===
 
-When the principal's module is loaded, the following steps are taken in xia_ad_init:
+When a principal's module is loaded, the following steps are typically executed:
 
-* vxt_register_xidty is called to register XIDTYPE_AD as a virtual XID type.
-* xia_register_pernet_subsys, which is a wrapper for register_pernet_subsys, is called in order to guarantee that XIA principals are initialized after XIA core. This function registers a network namespace subsystem for this principal which has init and exit functions that are called when network namespaces are created and destroyed.
-* xip_add_router is called to add the given principal's routing process to the overall XIA routing process. In other words, it puts a pointer to this principal's deliver function in the array of deliver functions to be selected at routing-time by the XIA routing mechanism.
-* ppal_add_map is called to map a principal name to a principal type identifier.
+* <tt>vxt_register_xidty</tt> is called to create a virtual XID type, which serves as an index into an array of principals for the main XIA routing mechanism.
+* <tt>xia_register_pernet_subsys</tt>, which is a wrapper for <tt>register_pernet_subsys</tt>, is called in order to guarantee that XIA principals are initialized after XIA core. This function registers a network namespace subsystem for this principal which has initialization and exit functions that are called when network namespaces are created and destroyed.
+* <tt>xip_add_router</tt> is called to add the given principal's routing process to the overall XIA routing process. In other words, it puts a pointer to this principal's routing function in the array of routing functions to be selected at routing-time by the XIA routing mechanism.
+* <tt>ppal_add_map</tt> is called to map a principal name to a principal type identifier.
 
-When the principal's module is unloaded, the following steps are taken in xia_ad_exit:
+For example, the following steps are taken in <tt>xia_ad_init</tt>.
 
-* ppal_del_map is called to remove the mapping between a principal name and a principal type identfier.
-* xip_del_router is called to delete this principal's routing process from the overall XIA routing process.
-* xia_unregister_pernet_subsys is called to unregister the network namespace for this principal.
+When the principal's module is unloaded, the following steps are typically executed: 
+
+* <tt>ppal_del_map</tt> is called to remove the mapping between a principal name and a principal type identifier.
+* <tt>xip_del_router</tt> is called to delete this principal's routing process from the overall XIA routing process.
+* <tt>xia_unregister_pernet_subsys</tt> is called to unregister the network namespace for this principal.
+
+For example, the following steps are taken in <tt>xia_ad_exit</tt>:
 
 ===Defining Principal Instance Init/Exit Functions===
 
@@ -99,3 +103,5 @@ When the last node pointer in the DAG refers to an AD principal, the following s
 
 * xia_find_xid_rcu is called to find the table entry for the given AD XID.
 * Depending on whether the given AD XID is a local AD or main AD, the DST's passthrough and sink actions are defined appropriately.
+
+==Using xiaconf to Use a Principal==
