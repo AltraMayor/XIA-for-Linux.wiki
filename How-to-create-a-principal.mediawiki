@@ -108,7 +108,6 @@ This subsection is about creating functions for adding a new XID to the routing 
                  .dump_fxid = local_dump_ad,
                  .free_fxid = local_free_ad,
          },
-
          XIP_FIB_REDIRECT_MAIN,
  };
 
