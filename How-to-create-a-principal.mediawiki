@@ -119,7 +119,11 @@ The <tt>xia_ppal_all_rt_eops_t</tt> will vary based on how the local and main en
 
 TODO: Insert descriptions newroute, delroute, dump_fxid, and free_fxid functions for local ADs.
 
-===Defining a Delivery Function===
+===Defining a Deliver Function===
+
+''Note: The steps taken in this subsection can vary for different principals.''
+
+Once it is decided how local entries and main entries will behave and functions are implemented to populate the routing tables, we must define how a principal is routed when an instance of the principal is encountered in a DAG. The distinction between local and main entries is again important, since they will likely be routed in different ways.
 
 When the last node pointer in the DAG refers to an AD principal, the following steps are taken in ad_deliver:
 
