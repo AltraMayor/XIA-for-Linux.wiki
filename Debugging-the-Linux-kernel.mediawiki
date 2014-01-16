@@ -185,6 +185,7 @@ Currently, the upstream Wireshark application does not have XIA support. However
 
 * Ubuntu 12.10 Quantal Quetzal (amd64, i386)
 * Ubuntu 13.04 Raring Ringtail (amd64, i386)
+* Ubuntu 13.10 Saucy Salamander (amd64, i386)
 
 There are several options for obtaining Wireshark with XIA support:
 
