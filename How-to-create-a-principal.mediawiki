@@ -148,6 +148,10 @@ The AD principal does not use any DST input/output functions because no special 
          xdst->dst.output = local_output_output;
  }
 
+First, the function checks the value of <tt>xdst->input</tt>. If that value is true, then the packet in question came from a network device. If it is false, then it comes from a local application. Therefore, if a packet came from a network device, then the <tt>local_input_*</tt> functions are used. If a packet came from an application, then the <tt>local_output_*</tt> functions are used. Note that "local" in the function names is used because this is the part of the code that handles local XDPs. If it was code that handled main XDPs, then the function names would be <tt>main_input_*</tt> and <tt>main_output_*</tt>.
 
+Once the origin of the packet is decided, we assign separate DST input and output functions. The input functions are called when a packet arrives at a network interface, and the output functions are called when a packet is being written to a network interface.
+
+For example, <tt>local_input_input</tt> is called when a packet that is destined for a local XDP arrives from an external source. Since local XDPs represent a socket, <tt>local_input_input</tt> simply delivers the packet to the socket. However, <tt>local_input_output</tt> is called when a packet that is to be written to a network device had arrived from an external source. Since this case should not happen, the <tt>local_input_output</tt> throws an error.
 
 ==Adding a Principal to xiaconf==
