@@ -123,9 +123,31 @@ The <tt>xia_ppal_all_rt_eops_t</tt> will vary based on how the local and main en
 
 Once it is decided how local entries and main entries will behave and functions are implemented to populate the routing tables, we must define how a principal is routed when an instance of the principal is encountered in a DAG. The distinction between local and main entries is again important, since they will likely be routed in different ways.
 
-When the last node pointer in the DAG refers to an AD principal, the following steps are taken in ad_deliver:
+When the last node pointer in the DAG refers to an AD principal, the following steps are taken in <tt>ad_deliver</tt>:
 
-* xia_find_xid_rcu is called to find the table entry for the given AD XID.
-* Depending on whether the given AD XID is a local AD or main AD, the DST's passthrough and sink actions are defined appropriately.
+* <tt>xia_find_xid_rcu</tt> is called to find the routing table entry for the given AD XID. If no entry is found, then we need to add a negative dependency to indicate an unknown instance of a known principal.
+* Depending on whether the given AD XID is a local AD or main AD, the DST's passthrough and sink actions are defined appropriately in <tt>ad_deliver</tt> using the following constants:
+** <tt>XDA_DIG</tt>: select this edge, which in effect advances the last node pointer and a new query with the next principal is necessary.
+** <tt>XDA_ERROR</tt>: an error occurred. This is frequently used for cases where a principal is inappropriately placed as a sink in a DAG; for example, an AD cannot be a sink.
+** <tt>XDA_DROP</tt>: silently drop the packet without further processing.
+** <tt>XDA_METHOD</tt>: use the associated DST input/output methods for additional processing.
+** <tt>XDA_METHOD_AND_SELECT_EDGE</tt>: use the associated DST input/output method for additional processing and advance the last node in the DAG.
+*: Although all of these constants are available, the AD principal does not use all of them. For local ADs, if the AD is a sink then <tt>XDA_ERROR</tt> is used. For local ADs, if the AD is not a sink (it is a passthrough) then <tt>XDA_DIG</tt> is used. This indicates that we've reached the autonomous domain and we can continue processing the DAG. <tt>XRP_ACT_FORWARD</tt> is returned to indicate that the DST entry should now be equipped to forward packets based on the information given.
+*: For main ADs, redirects are used. Therefore, <tt>fib_mrd_redirect</tt> is called to find the next XID entry and <tt>XRP_ACT_REDIRECT</tt> is returned to indicate that next XID entry will be consulted to see how to continue forwarding.
+*: If further packet processing is necessary, then either <tt>XDA_METHOD</tt> or <tt>XDA_METHOD_AND_SELECT_EDGE</tt> should be used and DST input/output functions must be defined. See the subsection below for information about defining DST input/output functions.
+
+====DST Input/Output Functions====
+
+The AD principal does not use any DST input/output functions because no special packet processing is needed when handling ADs. However, an example of this functionality can be found in XDP's deliver function:
+
+ if (xdst->input) {
+         xdst->dst.input = local_input_input;
+         xdst->dst.output = local_input_output;
+ } else {
+         xdst->dst.input = local_output_input;
+         xdst->dst.output = local_output_output;
+ }
+
+
 
 ==Adding a Principal to xiaconf==
