@@ -179,3 +179,5 @@ To add an additional command to <tt>xip</tt>, you need to add references to your
  /* From xipXXX.c */
  int do_XXX(int argc, char **argv);
 
+===Defining Functions for Adding, Deleting, and Dumping Routing Table Entries===
+
