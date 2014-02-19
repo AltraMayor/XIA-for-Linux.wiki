@@ -170,15 +170,12 @@ To add an additional command to <tt>xip</tt>, you need to add references to your
 
  "where  OBJECT := { ad | dst | hid | serval | xdp | XXX }\n"
 
-* A reference in xip/xip.c:do_help of the following form (in alphabetical order):
+* A reference in xip/xip.c <tt>struct cmd cmds[]</tt> of the following form (in alphabetical order):
 
- { "xdp",	do_xdp		},
  { "XXX",	do_XXX		},
 
 * A reference in xip/xip_common.h of the following form (in alphabetical order):
 
- /* From xipxdp.c */
- int do_xdp(int argc, char **argv);
  /* From xipXXX.c */
  int do_XXX(int argc, char **argv);
 
