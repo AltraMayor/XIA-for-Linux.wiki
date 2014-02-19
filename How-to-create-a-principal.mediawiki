@@ -158,7 +158,7 @@ For example, <tt>local_input_input</tt> is called when a packet that is destined
 
 xiaconf is a collection of utilities for controlling an XIA stack. Once you add a new principal to the stack, you need to be able to control it using xiaconf, which holds the source code for <tt>xip</tt>.
 
-===Editing Makefile Targets Header Files===
+===Editing Makefile Targets and Header Files===
 
 To add an additional command to <tt>xip</tt>, you need to add references to your new principal in a Makefile and in some header files. These references are:
 
