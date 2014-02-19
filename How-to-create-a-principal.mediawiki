@@ -181,3 +181,25 @@ To add an additional command to <tt>xip</tt>, you need to add references to your
 
 ===Defining Functions for Adding, Deleting, and Dumping Routing Table Entries===
 
+In the section above about defining routing table utility functions, we implemented the kernel-side routing table functionality in the principal's module. Now we are going to define the userspace functionality that invokes those routines in the kernel to allow users to interact with the routing table.
+
+====Defining a Usage Function====
+
+The first thing to do is to design and implement a usage function. You need to decide how you are going to let users interact with instances of your principal in the routing table. Typically, users should be allowed to add and delete local entries, add and delete main entries (routes), and show local and main entries.
+
+For example, the usage function for AD is defined as:
+
+ static int usage(void)
+ {
+ 	fprintf(stderr,
+ "Usage: xip ad { addlocal | dellocal } ID\n"
+ "	 xip ad addroute ID gw XID\n"
+ "	 xip ad delroute ID\n"
+ "	 xip ad show { locals | routes }\n"
+ "where	 ID := HEXDIGIT{20}\n"
+ "	 XID := PRINCIPAL '-' ID\n"
+ "	 PRINCIPAL := '0x' NUMBER | STRING\n");
+ 	 return -1;
+ }
+
+This shows how the user can use the various <tt>ad</tt> commands with <tt>xip</tt>.
