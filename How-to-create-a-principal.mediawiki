@@ -155,3 +155,27 @@ Once the origin of the packet is decided, we assign separate DST input and outpu
 For example, <tt>local_input_input</tt> is called when a packet that is destined for a local XDP arrives from an external source. Since local XDPs represent a socket, <tt>local_input_input</tt> simply delivers the packet to the socket. However, <tt>local_input_output</tt> is called when a packet that is to be written to a network device had arrived from an external source. Since this case should not happen, the <tt>local_input_output</tt> throws an error.
 
 ==Adding a Principal to xiaconf==
+
+xiaconf is a collection of utilities for controlling an XIA stack. Once you add a new principal to the stack, you need to be able to control it using xiaconf, which holds the source code for <tt>xip</tt>.
+
+===Editing Makefile Targets Header Files===
+
+To add an additional command to <tt>xip</tt>, you need to add references to your new principal in a Makefile and in some header files. These references are:
+
+* An reference in xip/Makefile on the line <tt>XIP_OBJ_INCLUDE</tt> of the following form:
+
+ XIP_OBJ_INCLUDE = xip.o xiart.o xipad.o xipdst.o xipxdp.o xipserval.o xipXXX.o
+
+* A reference in xip/xip.c:usage of the following form (in alphabetical order):
+
+ "where  OBJECT := { ad | dst | hid | serval | xdp | XXX }\n"
+
+* A reference in xip/xip_common.h of the following form (in alphabetical order):
+
+ /* From xipserval.c */
+ int do_serval(int argc, char **argv);
+ /* From xipXXX.c */
+ int do_XXX(int argc, char **argv);
+ /* From xipxdp.c */
+ int do_xdp(int argc, char **argv);
+
