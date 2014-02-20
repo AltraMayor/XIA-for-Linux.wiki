@@ -162,6 +162,8 @@ In the section above about defining routing table utility functions, we implemen
 
 ===Editing Makefile Targets and Header Files===
 
+''Note: The steps taken in this subsection should likely at a minimum be adapted for most principals.''
+
 To add an additional command to <tt>xip</tt>, you need to add references to your new principal in a Makefile and in some header files. These references are:
 
 * An reference in xip/Makefile on the line <tt>XIP_OBJ_INCLUDE</tt> of the following form:
@@ -254,6 +256,48 @@ The fields <tt>nlmsg_flags</tt> and <tt>nlmsg_type</tt> are the only ones that d
 ===Defining Functions for Adding and Deleting Main Entries (Routes)===
 
 ''Note: The steps taken in this subsection can vary for different principals. You may want to review the section Defining Functions for Adding and Deleting Local Entries in conjunction with this section to get a feel for what is appropriate for your principal.''
+
+Main routing table entries (routes) can be different from local routing table entries. Typically, a route is a combination of an XID and a gateway through which we can route to that XID. Therefore, we are usually no longer just keeping track of the XID entry, but we are also concerned about the gateway for that XID, such as in the case of the AD principal (which we will look at as an example).
+
+However, just as in the case of the local entry, the difference between adding and deleting a route can be very minimal. For the case of the AD principal, the difference is essentially three statements. When a new route is added, <tt>do_addroute</tt> is called. When a local entry is deleted, <tt>do_delroute</tt> is called:
+
+ static int do_addroute(int argc, char **argv)
+ {
+         struct xia_xid dst, gw;
+
+         if (argc != 3) {
+                 fprintf(stderr, "Wrong number of parameters\n");
+                 return usage();
+         }
+         if (strcmp(argv[1], "gw")) {
+                 fprintf(stderr, "Wrong parameters\n");
+                 return usage();
+         }
+         xrt_get_ppal_id("ad", usage, &dst, argv[0]);
+         xrt_get_xid(usage, &gw, argv[2]);
+
+         return xrt_modify_route(&dst, &gw);
+ }
+
+ static int do_delroute(int argc, char **argv)
+ {
+         struct xia_xid dst;
+
+         if (argc != 1) {
+                 fprintf(stderr, "Wrong number of parameters\n");
+                 return usage();
+         }
+         xrt_get_ppal_id("ad", usage, &dst, argv[0]);
+
+         return xrt_modify_route(&dst, NULL);
+ }
+
+Beyond these functions, the code for these two cases is exactly the same. Both functions call <tt>xrt_modify_route</tt>, which contains some rtnetlink code. However, notice that they pass in as a third parameter a gateway for the new route (or <tt>NULL</tt> to represent that a route should be deleted).
+
+Again, the difference between adding and deleting an entry boils down to just a few statements inside <tt>xrt_modify_route</tt>. Moreover, notice that when we are adding an entry, we need to keep track of the gateway:
+
+ if (to_add)
+         addattr_l(&req.n, sizeof(req), RTA_GATEWAY, gw, sizeof(*gw));
 
 ===Defining Functions for Showing Local and Main Entries===
 
