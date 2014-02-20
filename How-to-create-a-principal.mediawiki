@@ -264,7 +264,6 @@ However, just as in the case of the local entry, the difference between adding a
  static int do_addroute(int argc, char **argv)
  {
          struct xia_xid dst, gw;
-
          if (argc != 3) {
                  fprintf(stderr, "Wrong number of parameters\n");
                  return usage();
@@ -275,26 +274,23 @@ However, just as in the case of the local entry, the difference between adding a
          }
          xrt_get_ppal_id("ad", usage, &dst, argv[0]);
          xrt_get_xid(usage, &gw, argv[2]);
-
          return xrt_modify_route(&dst, &gw);
  }
 
  static int do_delroute(int argc, char **argv)
  {
          struct xia_xid dst;
-
          if (argc != 1) {
                  fprintf(stderr, "Wrong number of parameters\n");
                  return usage();
          }
          xrt_get_ppal_id("ad", usage, &dst, argv[0]);
-
          return xrt_modify_route(&dst, NULL);
  }
 
 Beyond these functions, the code for these two cases is exactly the same. Both functions call <tt>xrt_modify_route</tt>, which contains some rtnetlink code. However, notice that they pass in as a third parameter a gateway for the new route (or <tt>NULL</tt> to represent that a route should be deleted).
 
-Again, the difference between adding and deleting an entry boils down to just a few statements inside <tt>xrt_modify_route</tt>. Moreover, notice that when we are adding an entry, we need to keep track of the gateway:
+Again, the difference between adding and deleting an entry boils down to just a few statements inside <tt>xrt_modify_route</tt>. This is just like <tt>modify_local</tt>, but with a slight change. Moreover, notice that when we are adding an entry, we need to keep track of the gateway:
 
  if (to_add)
          addattr_l(&req.n, sizeof(req), RTA_GATEWAY, gw, sizeof(*gw));
