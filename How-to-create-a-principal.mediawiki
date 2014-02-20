@@ -156,7 +156,7 @@ For example, <tt>local_input_input</tt> is called when a packet that is destined
 
 ==Adding a Principal to xiaconf==
 
-xiaconf is a collection of utilities for controlling an XIA stack. You should again look at the <tt>xip</tt> code for principals that have already been implemented to get an idea for how this code should work. A good place to start would be copying the code in xip/xipad.c to a file for your new principal (such as in xip/xipXXX.c) and to work from there.
+xiaconf is a collection of utilities for controlling an XIA stack. You should again look at the <tt>xip</tt> code for principals that have already been implemented to get an idea for how this code should work. A good place to start would be copying the code in xip/xipad.c to a file for your new principal (such as in xip/xipXXX.c) and to work from there. In this guide, we will use the AD principal as an example.
 
 In the section above about defining routing table utility functions, we implemented the kernel-side routing table functionality in the principal's module. Now we are going to define the userspace functionality that invokes those routines in the kernel to allow users to interact with the routing table.
 
