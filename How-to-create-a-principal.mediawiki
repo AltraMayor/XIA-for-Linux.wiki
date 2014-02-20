@@ -214,4 +214,37 @@ The next thing to do is to define a <tt>do_help</tt> function, which essentially
          exit(1);
  }
 
+====Defining Functions for Adding and Deleting Local Entries====
 
+The difference between adding and deleting a routing table entry can be very minimal. For the case of the AD principal, the difference is essentially two variables. When a new local entry is added, <tt>do_addlocal</tt> is called. When a local entry is deleted, <tt>do_dellocal</tt> is called:
+
+ static int do_addlocal(int argc, char **argv)
+ {
+         return do_local(argc, argv, 1);
+ }
+
+ static int do_dellocal(int argc, char **argv)
+ {
+         return do_local(argc, argv, 0);
+ }
+
+Beyond these functions, the code for these two cases is exactly the same. Both functions call <tt>do_local</tt> to do some processing and to fetch a DST entry for the XID in question, but they pass in as a third parameter whether or not the request is for a new entry (1 is to add an entry, 0 is to delete an entry). <tt>do_local</tt> then calls <tt>modify_local</tt>, which contains some rtnetlink code. The rtnetlink environment allows userspace applications to communicate with the network stack through request messages.
+
+Most of this code can be copied from principal to principal without changing it, if all you need to do is keep track of local entries.
+
+Recall that the only difference between adding and deleting a local entry so far is the third parameter passed to <tt>do_local</tt>. <tt>do_local</tt> actually further passes that value to <tt>modify_local</tt> as <tt>int to_add</tt> and then uses it in the following way:
+
+ static int modify_local(const struct xia_xid *dst, int to_add)
+ {
+         ...
+         if (to_add) {
+                 req.n.nlmsg_flags = NLM_F_REQUEST|NLM_F_CREATE|NLM_F_EXCL;
+                 req.n.nlmsg_type = RTM_NEWROUTE;
+         } else {
+                 req.n.nlmsg_flags = NLM_F_REQUEST;
+                 req.n.nlmsg_type = RTM_DELROUTE;
+         }
+         ...
+ }
+
+The fields <tt>nlmsg_flags</tt> and <tt>nlmsg_type</tt> are the only ones that differentiate adding a local entry from deleting a local entry. The rest of the code in <tt>modify_local</tt> is exactly the same.
