@@ -156,7 +156,7 @@ For example, <tt>local_input_input</tt> is called when a packet that is destined
 
 ==Adding a Principal to xiaconf==
 
-xiaconf is a collection of utilities for controlling an XIA stack. Once you add a new principal to the stack, you need to be able to control it using xiaconf, which holds the source code for <tt>xip</tt>.
+xiaconf is a collection of utilities for controlling an XIA stack. Once you add a new principal to the stack, you need to be able to control it using xiaconf, which holds the source code for <tt>xip</tt>. You should again look at the <tt>xip</tt> code for principals that have already been implemented. A good place to start would be copying the code in xip/xipad.c to a file for your new principal (such as in xip/xipXXX.c) and to work from there.
 
 ===Editing Makefile Targets and Header Files===
 
@@ -181,7 +181,7 @@ To add an additional command to <tt>xip</tt>, you need to add references to your
 
 ===Defining Functions for Adding, Deleting, and Dumping Routing Table Entries===
 
-In the section above about defining routing table utility functions, we implemented the kernel-side routing table functionality in the principal's module. Now we are going to define the userspace functionality that invokes those routines in the kernel to allow users to interact with the routing table.
+In the section above about defining routing table utility functions, we implemented the kernel-side routing table functionality in the principal's module. Now we are going to define the userspace functionality that invokes those routines in the kernel to allow users to interact with the routing table. You should put this new code in the xip directory in a file such as xipXXX.c, where XXX is your principal name.
 
 ====Defining Usage and Help Functions====
 
