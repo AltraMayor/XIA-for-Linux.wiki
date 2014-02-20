@@ -230,7 +230,7 @@ The difference between adding and deleting a routing table entry can be very min
 
 Beyond these functions, the code for these two cases is exactly the same. Both functions call <tt>do_local</tt> to do some processing and to fetch a DST entry for the XID in question, but they pass in as a third parameter whether or not the request is for a new entry (1 is to add an entry, 0 is to delete an entry). <tt>do_local</tt> then calls <tt>modify_local</tt>, which contains some rtnetlink code. The rtnetlink environment allows userspace applications to communicate with the network stack through request messages.
 
-Most of this code can be copied from principal to principal without changing it, if all you need to do is keep track of local entries.
+Most of this code can be copied from principal to principal without changing it, if all you need to do is keep track of local entries without any additional processing. If you do have additional processing to do, then your mileage may vary.
 
 Recall that the only difference between adding and deleting a local entry so far is the third parameter passed to <tt>do_local</tt>. <tt>do_local</tt> actually further passes that value to <tt>modify_local</tt> as <tt>int to_add</tt> and then uses it in the following way:
 
