@@ -1,4 +1,4 @@
-Note: This page is a work in progress.
+''Note: This page is a work in progress.''
 
 This document explains how to create a principal in Linux XIA. Although it briefly touches on the theory of what a principal is, it is mostly meant to explain how to take an idea for a principal and translate it into an implementation in the XIA Linux kernel.
 
@@ -183,7 +183,7 @@ To add an additional command to <tt>xip</tt>, you need to add references to your
 
 In the section above about defining routing table utility functions, we implemented the kernel-side routing table functionality in the principal's module. Now we are going to define the userspace functionality that invokes those routines in the kernel to allow users to interact with the routing table.
 
-====Defining a Usage Function====
+====Defining Usage and Help Functions====
 
 The first thing to do is to design and implement a usage function. You need to decide how you are going to let users interact with instances of your principal in the routing table. Typically, users should be allowed to add and delete local entries, add and delete main entries (routes), and show local and main entries.
 
@@ -203,3 +203,15 @@ For example, the usage function for AD is defined as:
  }
 
 This shows how the user can use the various <tt>ad</tt> commands with <tt>xip</tt>.
+
+The next thing to do is to define a <tt>do_help</tt> function, which essentially invokes the <tt>usage</tt> method and exits. This function will likely look the same for most principals. For the AD principal, it looks like:
+
+ static int do_help(int argc, char **argv)
+ {
+         UNUSED(argc);
+         UNUSED(argv);
+         usage();
+         exit(1);
+ }
+
+
