@@ -156,7 +156,9 @@ For example, <tt>local_input_input</tt> is called when a packet that is destined
 
 ==Adding a Principal to xiaconf==
 
-xiaconf is a collection of utilities for controlling an XIA stack. Once you add a new principal to the stack, you need to be able to control it using xiaconf, which holds the source code for <tt>xip</tt>. You should again look at the <tt>xip</tt> code for principals that have already been implemented. A good place to start would be copying the code in xip/xipad.c to a file for your new principal (such as in xip/xipXXX.c) and to work from there.
+xiaconf is a collection of utilities for controlling an XIA stack. You should again look at the <tt>xip</tt> code for principals that have already been implemented to get an idea for how this code should work. A good place to start would be copying the code in xip/xipad.c to a file for your new principal (such as in xip/xipXXX.c) and to work from there.
+
+In the section above about defining routing table utility functions, we implemented the kernel-side routing table functionality in the principal's module. Now we are going to define the userspace functionality that invokes those routines in the kernel to allow users to interact with the routing table.
 
 ===Editing Makefile Targets and Header Files===
 
@@ -179,11 +181,9 @@ To add an additional command to <tt>xip</tt>, you need to add references to your
  /* From xipXXX.c */
  int do_XXX(int argc, char **argv);
 
-===Defining Functions for Adding, Deleting, and Dumping Routing Table Entries===
+===Defining Usage and Help Functions===
 
-In the section above about defining routing table utility functions, we implemented the kernel-side routing table functionality in the principal's module. Now we are going to define the userspace functionality that invokes those routines in the kernel to allow users to interact with the routing table. You should put this new code in the xip directory in a file such as xipXXX.c, where XXX is your principal name.
-
-====Defining Usage and Help Functions====
+''Note: The steps taken in this subsection should likely at a minimum be adapted for most principals.''
 
 The first thing to do is to design and implement a usage function. You need to decide how you are going to let users interact with instances of your principal in the routing table. Typically, users should be allowed to add and delete local entries, add and delete main entries (routes), and show local and main entries.
 
@@ -214,7 +214,9 @@ The next thing to do is to define a <tt>do_help</tt> function, which essentially
          exit(1);
  }
 
-====Defining Functions for Adding and Deleting Local Entries====
+===Defining Functions for Adding and Deleting Local Entries===
+
+''Note: The steps taken in this subsection can vary for different principals. You may want to review the section Defining Functions for Adding and Deleting Main Entries (Routes) in conjunction with this section to get a feel for what is appropriate for your principal.''
 
 The difference between adding and deleting a routing table entry can be very minimal. For the case of the AD principal, the difference is essentially two variables. When a new local entry is added, <tt>do_addlocal</tt> is called. When a local entry is deleted, <tt>do_dellocal</tt> is called:
 
@@ -248,3 +250,11 @@ Recall that the only difference between adding and deleting a local entry so far
  }
 
 The fields <tt>nlmsg_flags</tt> and <tt>nlmsg_type</tt> are the only ones that differentiate adding a local entry from deleting a local entry. The rest of the code in <tt>modify_local</tt> is exactly the same.
+
+===Defining Functions for Adding and Deleting Main Entries (Routes)===
+
+''Note: The steps taken in this subsection can vary for different principals. You may want to review the section Defining Functions for Adding and Deleting Local Entries in conjunction with this section to get a feel for what is appropriate for your principal.''
+
+===Defining Functions for Showing Local and Main Entries===
+
+''Note: The steps taken in this subsection can vary for different principals.''
