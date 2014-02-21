@@ -330,4 +330,43 @@ For the main case, the <tt>do_show</tt> function calls <tt>xrt_list_rt_redirects
 
 ====Dumping Additional Information with Each Entry====
 
-Sometimes it is necessary to display more information about a routing table entry than just its XID. For example, when showing neighbors in the HID principal, the XID, hardware address, and interface is displayed for each routing table entry.
+Sometimes it is necessary to display more information about a routing table entry than just its XID. For example, when showing neighbors in the HID principal, the XID, hardware address, and interface is displayed for each routing table entry:
+
+ # xip hid showneighs
+ to hid-7ac27f90663ef36da12cfcc37c9a6bb6b85dec96
+ lladdr: 00:90:f5:ba:71:5f	dev: eth0
+ flags []
+
+This can be done by adding nested attributes to the routing table entry via rtnetlink. First, this has to be done on the kernel side in the principal's module. For example, the HID code, the following struct is declared:
+
+ struct rtnl_xia_hid_hdw_addrs {
+         __u16           hha_len;
+         __u8            hha_addr_len;
+         __u8            hha_ha[MAX_ADDR_LEN];
+         int             hha_ifindex;
+ };
+
+This is the data structure that will hold all of the additional information. Also in the HID code, the function <tt>main_dump_hid</tt> uses the above struct:
+
+ ha_attr = nla_nest_start(skb, RTA_MULTIPATH);
+ ...
+ list_for_each_entry(pos_ha, &mhid->xhm_haddrs, ha_list) {
+         struct rtnl_xia_hid_hdw_addrs *rtha =
+                 nla_reserve_nohdr(skb, sizeof(*rtha));
+         ...
+         rtha->hha_addr_len = pos_ha->dev->addr_len;
+         memmove(rtha->hha_ha, pos_ha->ha, rtha->hha_addr_len);
+         rtha->hha_ifindex = pos_ha->dev->ifindex;
+         ...
+ }
+ nla_nest_end(skb, ha_attr);
+
+Notice that this information is stored in the RTA_MULTIPATH attribute of the table. This is important, because back in the <tt>xip</tt> program, we are going to fetch this information through that same attribute. The <tt>print_neigh</tt> function in xip/xiphid.c is very similar to the <tt>print_route</tt> function described above in xip/xipad.c, but <tt>print_neigh</tt> also takes into account the extra information:
+
+ if (tb[RTA_MULTIPATH]) {
+         struct rtnl_xia_hid_hdw_addrs *rtha =
+                 RTA_DATA(tb[RTA_MULTIPATH]);
+         ...
+ }
+
+Once the data structure is fetched, each entry can be printed out one at a time using a loop and the functions <tt>RTHA_OK</tt> and <tt>RTHA_NEXT</tt> from the HID code.
