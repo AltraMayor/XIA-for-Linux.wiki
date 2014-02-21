@@ -4,11 +4,7 @@ This document explains how to create a principal in Linux XIA. Although it brief
 
 ==Designing a Principal==
 
-There is no widely-accepted definition for what a principal is, and there are not necessarily any restrictions on what a principal should or should not do. However, here are some descriptions of what a principal *could* be:
-
-// descriptions from Michel's thesis proposal presentation
-
-Before trying to implement a principal, it is a good idea to have some plan for:
+There is no widely-accepted definition for what a principal is, and there are not necessarily any restrictions on what a principal should or should not do. However, before trying to implement a principal, it is a good idea to have some plan for:
 
 * How the principal should behave upon instantiation.
 * How the principal may interact with other principals.
