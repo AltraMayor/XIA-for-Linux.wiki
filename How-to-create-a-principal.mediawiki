@@ -298,3 +298,36 @@ Again, the difference between adding and deleting an entry boils down to just a 
 ===Defining Functions for Showing Local and Main Entries===
 
 ''Note: The steps taken in this subsection can vary for different principals.''
+
+This section describes how to define functions that dump, or display, the routing table entries for a principal. The difference between the local and main entries is minimal. When defining these functions for your own principal, it's possible that the code will be almost exactly the same as the code already existing in the principals, especially since much of the code is specific to the rtnetlink mechanism and not to the principals themselves.
+
+The first thing to do is to define a filter for the routing table dump. This ensures that we get the correct version (local vs. main) when displaying the table. The filter is a tuple containing the 32-bit table identifier and a 32-bit XID type:
+
+ static struct
+ {
+         __u32           tb;
+         xid_type_t      xid_type;
+ } filter;
+
+In the AD principal, when the user tries to dump the routing table the <tt>do_show</tt> function is called in xip/xipad.c. After checking for the correct number of parameters, this function then determines whether the user is requesting the local table or the main table:
+
+ name = argv[0];
+ if (!matches(name, "locals")) {
+         return dump(XRTABLE_LOCAL_INDEX);
+ } else if (!matches(name, "routes")) {
+         xid_type_t ty;
+         assert(!ppal_name_to_type("ad", &ty));
+         return xrt_list_rt_redirects(XRTABLE_MAIN_INDEX, ty);
+ } else {
+         fprintf(stderr, "Unknow routing table '%s', it must be either 'locals', or 'routes'\n",
+                 name);
+         return usage();
+ }
+
+For the local case, the <tt>dump</tt> function is called. This initiates a dump request message through rtnetlink, and indicates that <tt>print_route</tt> will be the callback function. When it is invoked, <tt>print_route</tt> does some error checking (including using the filter to make sure the correct table is being shown) and prints a routing table entry. The <tt>print_route</tt> function is called once for every entry in the table. For most principals, this is how local entries will be printed out. It's possible that there could be some more information associated with the entry that needs to be shown, however. For that, see the section titled "Dumping Additional Information with Each Entry" below.
+
+For the main case, the <tt>do_show</tt> function calls <tt>xrt_list_rt_redirects</tt>. This function can be used to dump any routing table entries that redirect in the forwarding mechanism, as main AD entries do. <tt>xrt_list_rt_redirects</tt>, which is in xip/xiart.c, prints out the exact same thing that <tt>print_route</tt> displays for the local case.
+
+====Dumping Additional Information with Each Entry====
+
+Sometimes it is necessary to display more information about a routing table entry than just its XID. For example, when showing neighbors in the HID principal, the XID, hardware address, and interface is displayed for each routing table entry.
