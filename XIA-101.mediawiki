@@ -104,10 +104,11 @@ the router making the routing decision.
 For example, assuming that principal CID is not largely deployed,
 one can still reach <math>CID_1</math> even if <math>HID_1</math> is the only host
 aware of the CID principal (dashed edges reflect lower priority):
-XXXXXXXXXXXXXXXXXXXXXXXX
+[[images/addresses/fallback2.png]]
+
 Finally, the ''iterative refinement'' pattern combines
 scoping and fallback patterns.
 In the event host addresses such as <math>HID_1</math> are not globally routable,
 we can have <math>CID_1</math> fall back to an AD XID (<math>AD_1</math>) where <math>HID_1</math>
 is presumed to reside:
-XXXXXXXXXXXXXXXXXXXXXXXX
+[[images/addresses/iterative-refinement.png]]
