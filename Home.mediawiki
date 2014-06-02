@@ -1,9 +1,7 @@
-Welcome to the XIA-for-Linux wiki!
+Welcome to Linux XIA's wiki!
 
-The XIA project's [http://www.cs.cmu.edu/~xia/ homepage] has general information about XIA. This wiki is about the native implementation of XIA in Linux kernel.
+The XIA project's [http://www.cs.cmu.edu/~xia/ homepage] has general information about XIA. A short introduction to XIA is available [[XIA 101 | here]]. This wiki is about the native implementation of XIA in the Linux kernel.
 
-The following pages describe [[How to install]] and [[How to set up]] Linux XIA. Common questions are answered at [[FAQ]].
+The following pages describe [[How to install]] and [[How to set up]] Linux XIA. Common questions are answered at page [[FAQ]]. More content is available in the box "Pages" on the right of this page.
 
-For more content, click on "Pages" close to the top of this page.
-
-Join us at Google Groups [http://groups.google.com/group/linux-xia Linux XIA].
+Join us at Google Groups [http://groups.google.com/group/linux-xia Linux XIA] to stay in sync with the project and discuss your ideas.
