@@ -4,9 +4,9 @@ There is a repository that contains scripts for creating many containers that ha
 
  $ git clone http://github.com/cjdoucette/xlxc.git
 
-Before the scripts can be used, the basic LXC package must be obtained:
+Before the scripts can be used, the basic LXC package and Ruby must be obtained:
 
- # apt-get install lxc
+ # apt-get install lxc ruby1.9.1
 
 == Using the XLXC Scripts ==
 
