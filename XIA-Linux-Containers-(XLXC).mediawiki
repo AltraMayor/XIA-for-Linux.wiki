@@ -31,9 +31,9 @@ The second script in this directory is xlxc-destroy. The purpose of this script 
 It is recommended to use xlxc-create and xlxc-destroy in combination with lxc-execute, which is capable of running a given container on a command. For example, if the user wants to make an XIA container add an HID, then the following commands could be used:
 
  # ruby xlxc-create.rb
- # lxc-execute -n xia1 -- sudo xip hid new xia1 && sudo xip hid add xia1 && yes > /dev/null
+ # lxc-execute -n xia1 -- sudo xip hid new xia1 && sudo xip hid add xia1 && cat
 
-This would create an XIA container, create a new HID, and add that HID to the container. The final command, yes > /dev/null, is a way of keeping the container running. Otherwise, the container will close.
+This would create an XIA container, create a new HID, and add that HID to the container. The final command, cat, is a way of keeping the container running. Otherwise, the container will close.
 
 An even more useful way of doing this would be to create a script that the container can run. For example, a Ruby script for the container to run may look like:
 
@@ -42,7 +42,7 @@ An even more useful way of doing this would be to create a script that the conta
  `sudo xip hid new xia1`
  `sudo xip hid add xia1`
  # Keep container running.
- yes > /dev/null
+ `cat`
 
 Then, the script must either be bind mounted to the container or copied into the container. From the perspective of the host, the root filesystem for a container named "xia1" is usually found in /var/lib/lxc/xia1/rootfs (on Ubuntu, at least). With the script in place, the commands could instead be:
 
