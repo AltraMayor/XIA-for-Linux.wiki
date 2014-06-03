@@ -52,3 +52,5 @@ Then, the script must either be bind mounted to the container or copied into the
 Of course, this would require installing, bind mounting, or copying the ruby application into the container as well. However, now container.rb could contain any number of commands that the container would execute.
 
 '''Note:''' Some commands, such as adding or removing modules, seem to not be permitted in the containers. Therefore, in order to use XIA, the host would first have to load any principals that are desired. However, the containers are then free to, for example, add routing table entries.
+
+'''Note:''' In order to use lxc-execute, each container must also have LXC installed, bind mounted, or copied into it. In xlxc-create there is an example of how to bind mount the relevant LXC files from the host to a container, but depending on your version of Ubuntu and LXC your mileage may vary.
