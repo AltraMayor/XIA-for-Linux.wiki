@@ -254,3 +254,4 @@ You can also find a couple of sample XIP and NWP packet captures [https://github
 ==Where to find more information about kernel debugging?==
 
 * Chapter 18 of book [http://www.amazon.com/Linux-Kernel-Development-3rd-Edition/dp/0672329468/ Linux Kernel Development] summarizes common debugging techniques used by Linux kernel developers.
+* Page [[XIA Linux Containers (XLXC)]] shows how to simplify debugging of a couple machines using Linux Containers.
