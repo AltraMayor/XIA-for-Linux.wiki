@@ -34,7 +34,7 @@ To create containers without XIA tools available, use the --ip option:
 
   # ruby xlxc-create.rb --count=2 --ip
 
-This would create two containers, named ''ip1'' and ''ip2''.
+This would create two containers, named ''ip1'' and ''ip2''. At this point, the only difference between an XIA container and an IP container is that XIA containers have an /etc/xia directory, which contain state information for XIA. Therefore, if the host is running an XIA kernel, then even IP containers would also technically be running an XIA kernel.
 
 === xlxc-destroy ===
 
