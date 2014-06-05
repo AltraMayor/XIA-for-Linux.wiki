@@ -57,23 +57,21 @@ lxc-execute is capable of running a container on a command. For example, if the 
 
 This would create an XIA container, create a new HID, and add that HID to the container. The final command, cat, is a way of keeping the container running. Otherwise, the container will close.
 
-An even more useful way of doing this would be to create a script that the container can run. For example, a bash script for the container to run may look like:
+A more flexible way of doing this would be to create a script that the container can run. xlxc-create is equipped to be able to create a unique script for each container if "--script" is indicated in the xlxc-create command. By default, xlxc-create creates a script for each container that looks like (for a container named ''xia1''): 
 
-'''container.sh''
- # Add HIDs to start NWP.
+'''run.sh''
+ # Add HID for this container.
  sudo xip hid new xia1
  sudo xip hid add xia1
  # Keep container running.
  cat
 
-Then, the script must either be bind mounted to the container or copied into the container. From the perspective of the host, the root filesystem for a container named ''xia1'' is usually found in /var/lib/lxc/xia1/rootfs (on Ubuntu, at least). With this script, the commands could instead be:
+This executable script can then be found in the root directory of the container. From the perspective of the host, it is /var/lib/lxc/xia1/rootfs/run.sh. With this script, the commands could instead be:
 
- # ruby xlxc-create.rb
- # chmod +x container.sh
- # cp container.sh /var/lib/lxc/xia1/rootfs/container.sh
+ # ruby xlxc-create.rb --script
  # lxc-execute -n xia1 -- ./container.sh
 
-This way, container.sh can contain any number of commands to be executed automatically without logging-in to the container.
+This way, container.sh can contain any number of commands to be executed automatically without logging-in to the container. Users are encouraged to edit the create_script function in xlxc-create to make their own container scripts.
 
 === lxc-start and lxc-console ===
 
