@@ -10,7 +10,15 @@ Before the scripts can be used, the basic LXC package, Ruby, and tools for netwo
 
 == Ubuntu Version Information ==
 
-The XLXC scripts currently work only for Ubuntu 13.04 (Raring Ringtail).
+The XLXC scripts are currently updated for Ubuntu 13.10 (Saucy Salamander). However, the following other versions are also supported
+
+ * Ubuntu 13.04 (Raring Ringtail)
+
+To obtain scripts for an older version of Ubuntu, checkout the branch corresponding to that version. For example, if you would like the raring scripts:
+
+ $ git clone http://github.com/cjdoucette/xlxc.git
+ $ cd xlxc
+ $ git checkout raring
 
 == Using the XLXC Scripts ==
 
