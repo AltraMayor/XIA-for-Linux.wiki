@@ -46,6 +46,8 @@ The second script in this directory is xlxc-destroy. The purpose of this script 
 
 It is recommended to use xlxc-create and xlxc-destroy in combination with lxc-execute, lxc-start, and lxc-console, which are programs built into the lxc package.
 
+'''Note:''' Containers share the kernel with the host. Therefore, a container cannot add or remove kernel modules. In order to use XIA, the host must first load any principals that are desired. However, containers are then free to use those principals in their namespace by, for example, adding entries to their routing table.
+
 === lxc-execute ===
 
 lxc-execute is capable of running a container on a command. For example, if the user wants to make an XIA container and add an HID, then the following commands could be used:
@@ -88,5 +90,3 @@ There are two ways to log-in to a container. Here we assume the name of the cont
 
 '''Start a container, and immediately log-in to it.'''
  # lxc-start -n xia1
-
-'''Note:''' Containers share the kernel with the host. Therefore, a container cannot add or remove kernel modules. In order to use XIA, the host must first load any principals that are desired. However, containers are then free to use those principals in their namespace by, for example, adding entries to their routing table.
