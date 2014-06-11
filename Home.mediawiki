@@ -4,6 +4,18 @@ Welcome to Linux XIA's wiki!
 
 eXpressive Internet Architecture (XIA) is a network (meta) architecture that supports evolution of all components of its stack. A short introduction to XIA is available [[XIA 101 | here]]. This wiki is about the native implementation of XIA in the Linux kernel. General information about the XIA project is available [http://www.cs.cmu.edu/~xia/ here].
 
+==How can XIA help me?==
+
+The answer to this question depends on your role. The following paragraphs give you some examples.
+
+'''Network researcher.''' If you have designed a network architecture, you may be now facing questions related to how to implement and test this new architecture, how to incrementally deploy it, and how to interoperate with TCP/IP. Linux XIA offers you the chance of only implementing the components that make your architecture unique and saving time reusing components already implemented by others such as inter- and intra-networking forwarding, reliable transport, and interoperability with TCP/IP.
+
+'''Linux kernel developers.''' Have you ever wondered what would be the equivalent to Linux's virtual file system (VFS) interface in networks? We have built this interface. If you map file systems to principals, the VFS interface would be XIP, the protocol that binds all principals together in XIA. Imagine what one can do with this new flexibility, and help us to move faster toward a world in which having a new network functionality that doesn't need and can't leave with IP doesn't require starting a new network stack from scratch.
+
+'''General hackers.''' If you're looking for interesting projects to work on, browse our code, or ask for things to do on our mailing list. Linux XIA is a young project full of small things that can get you started, and has plenty of opportunities to explore what computer network can really be.
+
+'''Network administrators.''' Linux XIA is still a research project, so, if you're looking for a polished implementation, we are not ready for you at this time.
+
 ==How can I get started?==
 
 The following pages describe [[How to install]] and [[How to set up]] Linux XIA. After installing Linux XIA, the page [[Testing XIA with an echo server]] shows you how to run an echo server. Common questions are answered at page [[FAQ]]. If you are ready to code, you'll want to read [[How to write a principal]], [[Debugging the Linux kernel]], and [[XIA Linux Containers (XLXC)]].
