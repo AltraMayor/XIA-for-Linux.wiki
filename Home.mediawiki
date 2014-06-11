@@ -1,10 +1,12 @@
-Welcome to Linux XIA's wiki!
+=Welcome to Linux XIA's wiki!=
 
-==What's XIA?==
+This wiki is about the native implementation of XIA in the Linux kernel, Linux XIA. For general information about the XIA project, visit the project's [http://www.cs.cmu.edu/~xia/ web site].
 
-eXpressive Internet Architecture (XIA) is a network (meta) architecture that supports evolution of all components of its stack. A short introduction to XIA is available [[XIA 101 | here]]. This wiki is about the native implementation of XIA in the Linux kernel. General information about the XIA project is available [http://www.cs.cmu.edu/~xia/ here].
+=What's (Linux) XIA?=
 
-==How can XIA help me?==
+eXpressive Internet Architecture (XIA) is a network (meta) architecture that supports evolution of all components of its network stack, and promotes interoperability among these components. Page [[XIA 101]] presents a short introduction to XIA, whereas the PhD thesis [https://drive.google.com/file/d/0B7rBS9DPmw4AWWZQOUJhV2xDV3M/edit?usp=sharing Linux XIA: An Interoperable Meta Network Architecture] should satisfy those interested in deep diving into Linux XIA.
+
+=How can Linux XIA help me?=
 
 The answer to this question depends on your role. The following paragraphs give you some examples.
 
@@ -16,7 +18,7 @@ The answer to this question depends on your role. The following paragraphs give 
 
 '''Network administrators.''' Linux XIA is still a research project, so, if you're looking for a polished implementation, we are not ready for you at this time.
 
-==How can I get started?==
+=How can I get started?=
 
 The following pages describe [[How to install]] and [[How to set up]] Linux XIA. After installing Linux XIA, the page [[Testing XIA with an echo server]] shows you how to run an echo server. Common questions are answered at page [[FAQ]]. If you are ready to code, you'll want to read [[How to write a principal]], [[Debugging the Linux kernel]], and [[XIA Linux Containers (XLXC)]].
 
