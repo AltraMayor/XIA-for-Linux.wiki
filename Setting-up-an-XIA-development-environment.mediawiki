@@ -1,0 +1,159 @@
+This document will describe the steps needed to start developing
+applications using Linux XIA. Before you begin, you'll need an
+installation of the XIA fork of the Linux kernel.
+
+Most users will want to install the custom Linux kernel to a virtual
+machine, even if you currently run Linux. Most of the documentation in
+this wiki includes information and asides about using Linux XIA in
+a virtual machine. The steps below
+detail the process of downloading and using
+[http://www.virtualbox.org VirtualBox] for XIA development. If you
+already have VirtualBox, you can skip to the [[How to install]]
+article for a manual installation, or you may simply download one of
+the ready-to-go appliances from the next section.
+
+However, if you would like to install the custom kernel natively on
+your machine, you may skip the below instructions and see
+[[How to install]] for help with downloading, compiling, and
+installing the custom kernel. When you're done, you can come back here
+to learn how to start development of your application.
+
+
+==Pre-configured virtual appliances==
+
+The following virtual appliances have the Linux XIA custom kernel
+compiled and installed so you can start development immediately.
+They currently use the [http://www.ubuntu.com Ubuntu] (14.04 LTS)
+distribution as a base, for ease and compatibility. They also have
+<tt>xiaconf</tt> installed; for more information about <tt>xiaconf</tt>,
+see [http://github.com/AltraMayor/xiaconf the repository on GitHub].
+
+These virtual appliances are in Open Virtualization Format (i.e., they
+are <tt>.ova</tt> files), so they may be used with virtualization
+software other than VirtualBox.
+
+* [https://drive.google.com/file/d/0B4RWDMNs31BGLVhTdkxrenBpckU/edit?usp=sharing Ubuntu 14.04 LTS with Linux XIA custom kernel (64-bit)]
+* [https://drive.google.com/file/d/0B4RWDMNs31BGLWlFblp6dzQ2dEE/edit?usp=sharing Ubuntu 14.04 LTS with Linux XIA custom kernel (32-bit)]
+
+''Note:'' the default user in these appliances is '''developer''',
+and the password is '''developer'''.
+
+''Note:'' the default kernel version in these 14.04 LTS images is 3.13.0,
+but the XIA custom kernel installed is 3.11.0. By default, the XIA kernel
+is selected upon boot, but you can make this change by following the
+instructions in this
+[http://askubuntu.com/questions/100232/how-do-i-change-the-grub-boot-order Ask Ubuntu post].
+
+If you are using VirtualBox, you can import the <tt>.ova</tt> file
+by selecting ''Import Appliance...'' from the ''File'' menu. Then use
+the wizard to complete the import. If you are not using VirtualBox, see
+the section below.
+
+
+==Setting up your own virtual machine==
+
+If you decide not to use the pre-configured appliances above, or if your
+virtualization software does not support the Open Virtualization Format,
+you can start from scratch with your own. We recommend that you start with
+Ubuntu, the installation media for which you can
+[http://www.ubuntu.com/download find here].
+
+Use your virtualization software to create a new virtual machine, insert the
+installation media into the virtual disc drive, and install Ubuntu. Then you
+can continue with [[How to install]] to download, compile, and install the
+custom version of the Linux kernel.
+
+===Using VirtualBox to set up your own VM===
+
+If you decide to use VirtualBox, we can give you more specific instructions to
+manually install the Linux XIA kernel to a VM.
+
+# Visit the [http://virtualbox.org/wiki/Downloads VirtualBox downloads page] and acquire the appropriate VirtualBox version for your operating system and architecture.
+# Visit the [http://www.ubuntu.com/download Ubuntu downloads page] and acquire the latest version of the Ubuntu distribution. If your machine has a 64-bit processor, choose the 64-bit version.
+# Enjoy a cup of tea or coffee while the Ubuntu installation media downloads.
+# Open the VirtualBox application.
+# From the ''Machine'' menu, select ''New...'' or press the blue ''New'' button in the tool bar.
+# Use the new virtual machine wizard to create a new virtual machine.
+#* Choose ''Linux'' as the machine type.
+#* If your machine has a 64-bit processor, choose ''Ubuntu (64-bit)'' as the version. If your machine has a 32-bit processor, choose ''Ubuntu (32-bit)'' as the version.
+#* When selecting the memory size, '''do not''' accept the default size of 512 MB. Select at least 1024 MB of memory space, otherwise the kernel compilation will fail.
+#* When prompted to create a new virtual hard disk drive, '''do not''' accept the default size of 8 GB. Select at least 20 GB of disk space, otherwise the kernel compilation will fail.
+# Start the new virtual machine. You will be prompted to select installation media: find the Ubuntu installation media on your hard disk drive and select it.
+# Follow the Ubuntu installation prompts in the VM.
+# When the machine reboots, follow the instructions in the [[How to install]] document.
+
+
+==Installing <tt>xiaconf</tt>==
+
+<tt>xiaconf</tt> is a repository
+[http://github.com/AltraMayor/xiaconf available here] that provides
+configuration utilities for the XIA kernel modules and includes
+<tt>libxia</tt>, the userspace toolkit for developing XIA applications.
+The repository also includes header files like <tt>xia_socket.h</tt>, which
+defines the <tt>AF_XIA</tt> and <tt>PF_XIA</tt> constants. As XIA becomes more
+integrated, we expect these definitions to move to the Linux kernel headers; for
+now, you will need to acquire them via <tt>xiaconf</tt>.
+
+<tt>xiaconf</tt> (and <tt>libxia</tt>) can be acquired by cloning the Git
+repository. If you used the pre-configured appliances above, there is no need to
+acquire <tt>xiaconf</tt>: it should already be installed, and the source code
+should be available in the <tt>developer</tt> user's home directory.
+
+If you manually installed the XIA kernel by following the
+instructions from the [[How to install]] article, you should have Git
+installed. However, you may not have the OpenSSL development libraries
+installed, which are required to compile <tt>xip</tt>. To install the OpenSSL
+libraries in Ubuntu, run the following command from the command line:
+
+ $ sudo apt-get install libssl-dev
+
+To acquire the <tt>xiaconf</tt> repository, clone it from Github:
+
+ $ git clone git://github.com/AltraMayor/xiaconf.git
+
+Change directory into the <tt>xiaconf</tt> repository:
+
+ $ cd xiaconf
+
+Then run the following command to build <tt>libxia</tt>
+and <tt>xip</tt>:
+
+ $ make
+
+To install the <tt>xip</tt> program into <tt>/sbin</tt> and the <tt>libxia</tt>
+shared library to <tt>/usr/lib</tt>, run:
+
+ $ sudo make install
+
+
+==Installing and using <tt>cscope</tt> (optional)==
+
+[http://cscope.sourceforge.net Cscope] is a code navigation tool for browsing a
+large volume of C source code. It can be used to easily navigate the XIA kernel
+source code, or you might use it while developing your C or C++ application. It
+is rather like an enhanced, code-aware version of <tt>grep</tt>.
+
+Try searching your Linux distribution repositories for <tt>cscope</tt>. If you
+are using the pre-configured VMs above, or are running Ubuntu 14.04 LTS, the
+following command installs <tt>cscope</tt>:
+
+ $ sudo apt-get install cscope
+
+If you would like to use <tt>cscope</tt> to debug the tools in the
+<tt>xiaconf</tt> repository, you can make the <tt>cscope</tt> target from
+the base directory of the <tt>xiaconf</tt> repository like so:
+
+ $ make cscope
+
+''Note:'' if you use <tt>vim</tt>, see
+[http://cscope.sourceforge.net/cscope_vim_tutorial.html this article] for
+details on how to use <tt>cscope</tt> from directly inside <tt>vim</tt>.
+
+
+==Your first XIA-enabled application==
+
+By now, you should have a real or virtual machine running the XIA custom Linux
+kernel with the <tt>xiaconf</tt> source code available, and its tools built and
+installed. To get an idea of how an XIA-enabled application works, see
+[[Testing XIA with an echo server]]. This article will guide you through setting
+up a simple echo server and client.
