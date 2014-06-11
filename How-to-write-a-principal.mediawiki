@@ -1,6 +1,6 @@
 ''Note: This page is a work in progress.''
 
-This document explains how to create a principal in Linux XIA. Although it briefly touches on the theory of what a principal is, it is mostly meant to explain how to take an idea for a principal and translate it into an implementation in the XIA Linux kernel.
+This document explains how to write a principal in Linux XIA. Although it briefly touches on the theory of what a principal is, it is mostly meant to explain how to take an idea for a principal and translate it into an implementation in the XIA Linux kernel.
 
 ==Designing a Principal==
 
