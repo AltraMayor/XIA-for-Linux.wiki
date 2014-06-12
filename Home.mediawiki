@@ -18,9 +18,9 @@ The answer to this question depends on your role. The following paragraphs give 
 
 '''Network administrators.''' Linux XIA is still a research project, so, if you're looking for a polished implementation, we are not ready for you at this time.
 
-=How can I get started?=
+=How do I get started?=
 
-The following pages describe [[How to install]] and [[How to set up]] Linux XIA. After installing Linux XIA, the page [[Testing XIA with an echo server]] shows you how to run an echo server. Common questions are answered at page [[FAQ]]. If you are ready to code, you'll want to read [[How to write a principal]], [[Debugging the Linux kernel]], and [[XIA Linux Containers (XLXC)]].
+The following pages describe [[How to install]] and [[How to set up]] Linux XIA. If you prefer to download a virtual machine ready for development, check out page [[Setting up an XIA development environment]]. After installing Linux XIA, the page [[Testing XIA with an echo server]] shows you how to run an echo server. Common questions are answered at page [[FAQ]]. If you are ready to code, you'll want to read [[How to write a principal]], [[Debugging the Linux kernel]], and [[XIA Linux Containers (XLXC)]].
 
 More content is available in the box "Pages" on the right of this page.
 
