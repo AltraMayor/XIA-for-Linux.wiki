@@ -88,6 +88,8 @@ To start and log-in to a container, lxc-start and lxc-console can be used. By de
 login: ''ubuntu'' <br>
 password: ''ubuntu''
 
+You can also log-in as root, which requires no password.
+
 There are two ways to log-in to a container. Here we assume the name of the container is ''xia1''.
 
 '''Start a container, and later log-in to it.'''
