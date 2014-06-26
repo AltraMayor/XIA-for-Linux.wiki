@@ -46,7 +46,7 @@ This would create two containers, named ''ip1'' and ''ip2''. At this point, the 
 
 === xlxc-destroy ===
 
-The second script in this directory is xlxc-destroy. The purpose of this script is to stop and destroy any containers specified, including any files that were bind mounted. To do this, the user needs to specify the name of the containers to be destroyed by listing the name of the relevant network stack and the indexes of the containers. For example, if there are four XIA containers (named ''xia1'', ''xia2'', ''xia3'', ''xia4''), to destroy the last three of them, use the following command:
+The second script in this directory is xlxc-destroy. The purpose of this script is to '''stop and destroy''' any containers specified, including any files that were bind mounted. To do this, the user needs to specify the name of the containers to be destroyed by listing the name of the relevant network stack and the indexes of the containers. For example, if there are four XIA containers (named ''xia1'', ''xia2'', ''xia3'', ''xia4''), to destroy the last three of them, use the following command:
 
   # ruby xlxc-destroy.rb xia 2 4
 
