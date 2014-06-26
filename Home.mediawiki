@@ -1,6 +1,6 @@
 =Welcome to Linux XIA's wiki!=
 
-This wiki is about the native implementation of XIA in the Linux kernel, Linux XIA. For general information about the XIA project, visit the project's [http://www.cs.cmu.edu/~xia/ web site]. If you're looking for the implementation of XIA in the Click modular router, check out this [https://github.com/XIA-Project/xia-core/wiki wiki].
+This wiki is about the native implementation of XIA in the Linux kernel, Linux XIA. For general information about the XIA project, visit the project's [http://www.cs.cmu.edu/~xia/ web site]. If you're looking for the implementation of XIA in the Click modular router, check out their [https://github.com/XIA-Project/xia-core/wiki wiki].
 
 =What's (Linux) XIA?=
 
