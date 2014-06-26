@@ -98,3 +98,5 @@ There are two ways to log-in to a container. Here we assume the name of the cont
 
 '''Start a container, and immediately log-in to it.'''
  # lxc-start -n xia1
+
+Once in the console of a container, one can release the terminal from the console pressing <tt>Ctrl+a q</tt>. If it's ever necessary, one can enter <tt>Ctrl+a</tt> in a container's console pressing <tt>Ctrl+a Ctrl+a</tt>.
