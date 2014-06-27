@@ -6,7 +6,10 @@ The net-echo application can be obtained by executing:
 
  git clone git://github.com/AltraMayor/net-echo.git
 
-To install, follow the instructions in the README file.
+To build and install programs <tt>ecli</tt>, <tt>eclicork</tt>, and <tt>eserv</tt> into <tt>/bin</tt>, run:
+
+ $ sudo make install
+
 
 ==Using net-echo==
 
