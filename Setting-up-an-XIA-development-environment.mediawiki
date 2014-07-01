@@ -83,7 +83,7 @@ manually install the Linux XIA kernel to a VM.
 # When the machine reboots, follow the instructions in the [[How to install]] document.
 
 
-==Installing <tt>xiaconf</tt>==
+===Installing <tt>xiaconf</tt>===
 
 <tt>xiaconf</tt> is a repository
 [http://github.com/AltraMayor/xiaconf available here] that provides
@@ -126,7 +126,7 @@ shared library to <tt>/usr/lib</tt>, run:
  $ sudo make install
 
 
-==Installing and using <tt>cscope</tt> (optional)==
+===Installing and using <tt>cscope</tt> (optional)===
 
 [http://cscope.sourceforge.net Cscope] is a code navigation tool for browsing a
 large volume of C source code. It can be used to easily navigate the XIA kernel
