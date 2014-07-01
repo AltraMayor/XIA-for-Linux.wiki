@@ -8,6 +8,7 @@ The net-echo application can be obtained by executing:
 
 To build and install programs <tt>ecli</tt>, <tt>eclicork</tt>, and <tt>eserv</tt> into <tt>/bin</tt>, run:
 
+ $ cd net-echo/
  $ sudo make install
 
 
