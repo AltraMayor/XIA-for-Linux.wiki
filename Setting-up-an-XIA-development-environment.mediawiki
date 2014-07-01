@@ -1,4 +1,4 @@
-This document will describe the steps needed to start developing
+This document describes the steps to start developing
 applications using Linux XIA. Before you begin, you'll need an
 installation of the XIA fork of the Linux kernel.
 
