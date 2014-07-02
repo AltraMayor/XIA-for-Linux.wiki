@@ -32,8 +32,14 @@ These virtual appliances are in Open Virtualization Format (i.e., they
 are <tt>.ova</tt> files), so they may be used with virtualization
 software other than VirtualBox.
 
-* [https://drive.google.com/file/d/0B4RWDMNs31BGLVhTdkxrenBpckU/edit?usp=sharing Ubuntu 14.04 LTS with Linux XIA custom kernel (64-bit)]
-* [https://drive.google.com/file/d/0B4RWDMNs31BGLWlFblp6dzQ2dEE/edit?usp=sharing Ubuntu 14.04 LTS with Linux XIA custom kernel (32-bit)]
+===Current version===
+
+The current version of these appliances is '''version 2''', updated
+on July 1, 2014. If you downloaded an earlier version, you can check
+the Changelog below to see what changes we made to the appliances.
+
+* [https://drive.google.com/file/d/0B4RWDMNs31BGcm52QlRBdE1MV0k/edit?usp=sharing Ubuntu 14.04 LTS (64-bit)] (version 2)
+* [https://drive.google.com/file/d/0B4RWDMNs31BGMlhrVDNnYUM5TzQ/edit?usp=sharing Ubuntu 14.04 LTS (32-bit)] (version 2)
 
 If you are using VirtualBox, you can import the <tt>.ova</tt> file
 by selecting ''Import Appliance...'' from the ''File'' menu. Then use
@@ -49,6 +55,13 @@ is selected upon boot, but you can make this change by following the
 instructions in this
 [http://askubuntu.com/questions/100232/how-do-i-change-the-grub-boot-order Ask Ubuntu post].
 
+====Changelog====
+=====Version 2=====
+* Updated all packages using Ubuntu's updater
+* Disabled screen lock
+* Added Terminal icon to launch bar
+* Added newest version of <tt>net-echo</tt>
+* Installed OpenSSH (use <tt>sudo apt-get install openssh-server</tt> to install)
 
 ==Setting up your own virtual machine==
 
