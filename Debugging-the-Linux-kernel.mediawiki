@@ -173,6 +173,59 @@ Linux's kernel cannot be compiled without compiling optimizations, and these opt
 
 * When a function is static and only called once in a file, gcc will make this function inline. Thus, one cannot walk through this function because it's just a line for kgdb. Solution, drop the static qualifier for the functions that show this problem and you want to analyse while debugging.
 
+==Taking advantage of the kernel module mechanism==
+
+Thanks to Linux XIA promoting principals to be mapped to kernel modules, principal developers can save time testing and debugging their principals. Instead of compiling the whole kernel for each change, developers can simply compile their principals and update the testing kernel '''without a reboot'''. Of course, this is only possible if the principal under test doesn't mess the running kernel up during the test and while the principal is being unloaded. This section presents this process through an example that can be easily adapted to each developer's need.
+
+Once your local copy of the XIA kernel was fully compiled and installed following the steps described in page [[How to install]], a principal developer can continue her work of writing a new principal, in our example here the Serval principal, and compile only the XIA code as follows:
+
+ $ make M=net/xia
+ CC [M]  net/xia/ppal_serval/serval_tcp_output.o
+ LD [M]  net/xia/ppal_serval/xia_ppal_serval.o
+ Building modules, stage 2.
+ MODPOST 6 modules
+ CC      net/xia/ppal_serval/xia_ppal_serval.mod.o
+ LD [M]  net/xia/ppal_serval/xia_ppal_serval.ko
+
+Notice that is important to avoid using 'M=net/xia/ppal_serval' to give the Makefile script the chance to verify that the XIA module was not changed as well. There's a more technical aspect that we'll skip here that is that principals call functions exported by the <tt>xia</tt> module, and the entry point of these functions are kept in <tt>net/xia/Module.symvers</tt>. Finally, if the <tt>xia</tt> module was changed, the steps below must copy this module to account for this dependency.
+
+On the testing VM as root, the old module can be unloaded as follows:
+
+ # rmmod xia_ppal_serval
+
+If the <tt>xia</tt> module is also being updated, all principals must be unloaded before unloading the <tt>xia</tt> module.
+
+The current practice in Linux XIA is for principals to notify when they are successfully loaded or unloaded via kernel log. Therefore, the step before can be verified with command <tt>dmesg</tt> as follows:
+
+ # dmesg | tail
+ bla bla bla # lines omitted
+ [    8.122166] XIA Principal Serval UNloaded
+
+A method developers can use to transfer a new module to the testing VM is to use the command <tt>scp</tt> as follows:
+
+ $ scp net/xia/ppal_serval/*.ko developer@192.168.1.8:
+ xia_ppal_serval.ko                            100% 3836KB   3.8MB/s   00:01    
+
+Once the new module is available on the VM, the following steps will move the new module to its proper place:
+
+ # chmod 644 xia_ppal_serval.ko
+ # chown root:root xia_ppal_serval.ko
+ # mv xia_ppal_serval.ko /lib/modules/`uname -r`/kernel/net/xia/ppal_serval/
+
+The commands <tt>chmod</tt> and <tt>chown</tt> above are meant to avoid problem with security checks performed while loading principals into a kernel. Also notice that the <tt>`uname -r`</tt> takes care of which kernel has to be updated if more than one is installed on the VM; that is, we're updating the ''running kernel''.
+
+With everything in place, the new module can be loaded as follows:
+
+ # modprobe xia_ppal_serval
+
+To verify that it was successfully loaded, one can use the command <tt>dmesg</tt> again as follows:
+
+ # dmesg | tail
+ bla bla bla # lines omitted
+ [    8.122166] XIA Principal Serval UNloaded
+ [   10.818589] XIA Principal Serval loaded
+
+
 ==Wireshark with XIA support==
 
 [http://www.wireshark.org Wireshark] is a network protocol analyzer that lets users inspect packet data. It provides a GUI through which users can view conveniently-formatted packet information broken down by protocol.
