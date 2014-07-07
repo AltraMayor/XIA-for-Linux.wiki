@@ -177,7 +177,9 @@ Linux's kernel cannot be compiled without compiling optimizations, and these opt
 
 Thanks to Linux XIA promoting principals to be mapped to kernel modules, principal developers can save time testing and debugging their principals. Instead of compiling the whole kernel for each change, developers can simply compile their principals and update the testing kernel '''without a reboot'''. Of course, this is only possible if the principal under test doesn't mess the running kernel up during the test and while the principal is being unloaded. This section presents this process through an example that can be easily adapted to each developer's need.
 
-Once your local copy of the XIA kernel was fully compiled and installed following the steps described in page [[How to install]], a principal developer can continue her work of writing a new principal, in our example here the Serval principal, and compile only the XIA code as follows:
+The first step is to compile and install the XIA kernel following the steps described in page [[How to install]]. This step is important to avoid binary mismatches between the (testing) running kernel and the compiled binaries. Notice that this step is also essential to use kgdb.
+
+Once your local binary of the XIA kernel is the same of the running kernel, a principal developer can continue her work of writing a new principal, in our example here the Serval principal, and compile only the XIA code as follows:
 
  $ make M=net/xia
  CC [M]  net/xia/ppal_serval/serval_tcp_output.o
