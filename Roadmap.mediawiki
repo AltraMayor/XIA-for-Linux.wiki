@@ -19,13 +19,13 @@ Depends on: no dependencies
 
 Status: Not started
 
-This principal will make Linux XIA a layerless network stack, and enable the creation of a simpler, powerful control plane.
+This principal will highlight Linux XIA as a layerless network stack, and enable the creation of a simpler, powerful control plane.
 
 
 ==Patching open source applications (OSSAPP)==
 Depends on: TCP-like transport
 
-Status: Not started
+Status: started
 
 Bringing iperf, nginx, and Firefox to XIA allows one to test a lot of things.
 
