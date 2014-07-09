@@ -97,7 +97,10 @@ Status: Done
 The idea here is to have connection state, reliable delivery, flow control, and optional ordered delivery. We ported Serval to XIA; Serval offers all these features and more.
 
 
+==U4ID and United4ID Principals==
+Status: Done
 
+These principals allow Linux XIA to interoperate with IPv4 networks, and Click XIA's variation of U4ID.
 
 
 =Not Priority=
@@ -144,7 +147,7 @@ Linux kernel doesn't include an RSA implementation because its maintainers have 
 Having intrinsic security for SIDs will serve as a template for all other principals.
 
 
-==Implementing CID principal==
+==CID principal==
 Depends on: Fast-path
 
 Status: Not started
@@ -168,6 +171,12 @@ Status: Not started
 Although raw sockets are hardly going to be useful at beginning, they are easier to implement, and having them working first gives the whole code a good structure to build on.
 
 Raw sockets have to be redesigned to be a way of first testing ideas for principals in userland.
+
+
+==I4ID, X4ID, LPM Principals==
+Status: Not started
+
+These principals offer a gradual migration plan from IPv4 to pure XIA networks. They are not needed at this point. Given that LPM has other uses, it has higher changes of being implemented before the others.
 
 
 =OUT OF ROADMAP=
