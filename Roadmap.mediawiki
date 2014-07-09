@@ -199,6 +199,12 @@ Status: Not started
 These principals offer a gradual migration plan from IPv4 to pure XIA networks. They are not needed at this point. Given that LPM has other uses, it has higher changes of being implemented before the others.
 
 
+==Macro XIP Addresses==
+Status: Not started
+
+Simplify the work that applications have to do to create XIP addresses.
+
+
 ==Port BIND to XIA==
 Status: Not started
 
