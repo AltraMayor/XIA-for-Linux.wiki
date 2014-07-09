@@ -2,6 +2,34 @@ The implementation steps of Linux XIA stack are described below. The roadmap pre
 
 =To be done=
 
+==zFilter Principal==
+Status: started
+
+It is multicast principal that does not keep state per multicast group, but router's neighbors.
+
+
+==Implementing a video application for XIA==
+Status: started
+
+The application will take advantage of zFilter principal to multicast a live-video transmission, and erasure codes to make the transmission reliable.
+
+
+==Ether Principal==
+Depends on: no dependencies
+
+Status: Not started
+
+This principal will make Linux XIA a layerless network stack, and enable the creation of a simpler, powerful control plane.
+
+
+==Patching open source applications (OSSAPP)==
+Depends on: TCP-like transport
+
+Status: Not started
+
+Bringing iperf, nginx, and Firefox to XIA allows one to test a lot of things.
+
+
 ==Making into Linus' source tree==
 Depend on: All items above this one
 
@@ -32,14 +60,6 @@ Depends on: Local HIDs be bound to network interfaces
 Status: Not started
 
 Providing intra-domain routing is fundamental to allow users to build testbeds comprised of more than a few machines. Quagga (http://www.quagga.net/) offers a good starting point to avoid developing from scratch.
-
-
-==Patching open source applications (OSSAPP)==
-Depends on: TCP-like transport
-
-Status: Not started
-
-Bringing Bind, Apache, and Firefox to XIA allows one to test a lot of things.
 
 
 =DONE=
@@ -177,6 +197,12 @@ Raw sockets have to be redesigned to be a way of first testing ideas for princip
 Status: Not started
 
 These principals offer a gradual migration plan from IPv4 to pure XIA networks. They are not needed at this point. Given that LPM has other uses, it has higher changes of being implemented before the others.
+
+
+==Port BIND to XIA==
+Status: Not started
+
+The idea is to have a name resolution for XIA. A new resource record type is needed for XIP addresses.
 
 
 =OUT OF ROADMAP=
