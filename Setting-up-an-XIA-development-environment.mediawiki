@@ -38,8 +38,8 @@ The current version of these appliances is '''version 2''', updated
 on July 1, 2014. If you downloaded an earlier version, you can check
 the Changelog below to see what changes we made to the appliances.
 
-* [https://drive.google.com/file/d/0B4RWDMNs31BGcm52QlRBdE1MV0k/edit?usp=sharing Ubuntu 14.04 LTS (64-bit)] (version 2)
-* [https://drive.google.com/file/d/0B4RWDMNs31BGMlhrVDNnYUM5TzQ/edit?usp=sharing Ubuntu 14.04 LTS (32-bit)] (version 2)
+* [https://drive.google.com/file/d/0B8S5B22FDHvkRHAzakNBbWxJSGs/edit?usp=sharing Ubuntu 14.04 LTS (64-bit)] (version 2)
+* [https://drive.google.com/file/d/0B8S5B22FDHvkTGV1ZjVlNVBxMVU/edit?usp=sharing Ubuntu 14.04 LTS (32-bit)] (version 2)
 
 If you are using VirtualBox, you can import the <tt>.ova</tt> file
 by selecting ''Import Appliance...'' from the ''File'' menu. Then use
