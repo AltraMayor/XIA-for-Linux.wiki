@@ -18,6 +18,19 @@ The answer to this question depends on your role. The following paragraphs give 
 
 '''Network administrators.''' Linux XIA is still a research project, so, if you're looking for a polished implementation, we are not ready for you at this time.
 
+=What can Linux XIA already do?=
+
+Below is a list of features available in Linux XIA. This list does not intend to be exhaustive, neither to suggest that Linux XIA is production ready, but just to give a sense of maturity of the codebase to newcomers. A network stack is a large piece of software, and Linux XIA is still a young project. A short-term [[Roadmap]] is available as well.
+
+* Fully independent network stack. If it were practical to compile a Linux kernel without TCP/IP, XIA would still work;
+* Loading/unloading of principals on-the-fly. This simplifies testing and debugging of principals;
+* Routing redirects. Routing redirects enables principals to delegate functions to other principals during runtime, that is, code is reused without imposing static dependency between principals. Put another way, no principal is required, so the set of loaded principals is entirely left to the discretion of the owner of the machines;
+* Implemented principals: AD, HID, XDP, U4ID, Serval. AD and HID provide the basic functionality of IP: delivery packets between two machines. XDP and Serval are the first analogues to UDP and TCP, respectively. U4ID enables Linux XIA to interoperate with TCP/IP networks;
+* Support for Linux Containers (LXC). Supporting LXC means that Linux XIA is ready for the cloud, and can simulate large deployments;
+* Support for POSIX socket API (including synch and asynch file calls!). Application developers don't need to learn a new interface to start coding, and one can port legacy applications without heavily rewriting them;
+* Support for NetLink socket to manage stack in userland. Applications can control the stack using Linux's interface of choice for that;
+* Wireshark extended to support Linux XIA's protocols. See page [[Debugging the Linux kernel]].
+
 =How do I get started?=
 
 The following pages describe [[How to install]] and [[How to set up]] Linux XIA. If you prefer to download a virtual machine ready for development, check out page [[Setting up an XIA development environment]]. After installing Linux XIA, the page [[Testing XIA with an echo server]] shows you how to run an echo server. Common questions are answered at page [[FAQ]]. If you are ready to code, you'll want to read [[How to write a principal]], [[Debugging the Linux kernel]], and [[XIA Linux Containers (XLXC)]].
