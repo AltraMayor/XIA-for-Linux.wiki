@@ -28,7 +28,7 @@ Below is a list of features available in Linux XIA. This list does not intend to
 * Implemented principals: AD, HID, XDP, U4ID, Serval. AD and HID provide the basic functionality of IP: delivery packets between two machines. XDP and Serval are the first analogues to UDP and TCP, respectively. U4ID enables Linux XIA to interoperate with TCP/IP networks;
 * Support for Linux Containers (LXC). Supporting LXC means that Linux XIA is ready for the cloud, and can simulate large deployments;
 * Support for POSIX socket API (including synch and asynch file calls!). Application developers don't need to learn a new interface to start coding, and one can port legacy applications without heavily rewriting them;
-* Support for NetLink socket to manage stack in userland. Applications can control the stack using Linux's interface of choice for that;
+* Support for RT NetLink socket to manage stack in userland. Applications can control the stack using Linux's interface of choice for that;
 * Wireshark extended to support Linux XIA's protocols. See page [[Debugging the Linux kernel]].
 
 =How do I get started?=
