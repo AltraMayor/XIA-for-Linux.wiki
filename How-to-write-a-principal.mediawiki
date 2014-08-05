@@ -55,12 +55,10 @@ To compile the principal and build its module, Makefile targets are added for bo
 
 ''Note: The steps taken in this subsection should likely at a minimum be adapted for most principals.''
 
-For loading and unloading a module, each principal should have an initialization and exit function. For example, the AD module has <tt>xia_ad_init</tt> and <tt>xia_ad_exit</tt> for those respective tasks.
+For loading and unloading a module, each principal should have an initialization and exit function. For example, the AD module has <tt>xia_ad_init</tt> and <tt>xia_ad_exit</tt> for those respective tasks. Below are descriptions of the functions called within <tt>xia_ad_init</tt>, which may help you to determine whether they are necessary for your new principal:
 
-The following steps are taken in <tt>xia_ad_init</tt>:
-
-* <tt>vxt_register_xidty</tt> is called to create a virtual XID type, which serves as an index into an array of principals for the main XIA routing mechanism.
-* <tt>xia_register_pernet_subsys</tt>, which is a wrapper for <tt>register_pernet_subsys</tt>, is called in order to guarantee that XIA principals are initialized after XIA core. This function registers a network namespace subsystem for this principal which has initialization and exit functions that are called when network namespaces are created and destroyed.
+* <tt>vxt_register_xidty</tt> is called to create a virtual XID type, which serves as an index into an array of loaded principals for the main XIA routing mechanism.
+* <tt>xia_register_pernet_subsys</tt>, which is a wrapper for <tt>register_pernet_subsys</tt>, is called in order to guarantee that XIA principals are initialized after XIA core. This function registers a network namespace subsystem for this principal which has initialization and exit functions that are called when network namespaces are created and destroyed. More information about network namespaces is in the section "Defining Network Namespace Initialization/Exit Functions" below.
 * <tt>xip_add_router</tt> is called to add the given principal's routing process to the overall XIA routing process. In other words, it puts a pointer to this principal's routing function in the array of routing functions to be selected at routing-time by the XIA routing mechanism.
 * <tt>ppal_add_map</tt> is called to map a principal name to a principal type identifier.
 
@@ -74,28 +72,28 @@ The following steps are taken in <tt>xia_ad_exit</tt>:
 
 ''Note: The steps taken in this subsection should likely at a minimum be adapted for most principals.''
 
-There are also initialization and exit functions for adding or deleting per-principal information to a network namespace. For example, the AD module has <tt>ad_net_init</tt> and <tt>ad_net_exit</tt> for those respective tasks.
+Network namespaces allow an operating system to have separate instances of interfaces and routing tables that operate separately from each other. Since Linux XIA supports this functionality, there are also initialization and exit functions for adding or deleting per-principal information to a network namespace. The AD module has <tt>ad_net_init</tt> and <tt>ad_net_exit</tt> for this purpose.
 
 The following steps are taken in <tt>ad_net_init</tt>:
 
-* <tt>create_ad_ctx</tt> is called to create a new AD context and initialize it. In general, a principal's context contains information relevant to the principal in each network namespace instance, such as the principal type, routing table, dependency anchors, etc. Some contexts can have additional information; for example, the XDP principal's context has fields for XIA socket information.
+* <tt>create_ad_ctx</tt> is called to create a new AD context and initialize it. In general, a principal's context contains information relevant to the principal in each network namespace instance, such as the principal type, routing table, dependency anchors, etc. Some contexts can have additional information; for example, the XDP principal's context has fields for XIA socket information, and the U4ID principal's context has a field for the source of a encapsulation tunnel.
 * <tt>init_xid_table</tt> is called to create a new table in the FIB for AD routing.
 * <tt>xip_add_ppal_ctx</tt> is called to add the AD context to the current <tt>struct net</tt>. It does this by attaching to <tt>struct netns_xia</tt>, which has an entry in <tt>struct net</tt>. This prevents the need for an arbitrary number of new entries in <tt>struct net</tt>, which would depend on the number of principals loaded.
 
 The following steps are taken in <tt>ad_net_exit</tt>:
 
 * <tt>xip_del_ppal_ctx</tt> is called to delete the AD context from the given <tt>struct net</tt>.
-* <tt>free_ad_ctx</tt> is called to free the resources that this AD context is using and to free the memory.
+* <tt>free_ad_ctx</tt> is called to free the resources that this AD context is using, including the routing table.
 
 ===Defining Routing Table Utility Functions===
 
 ''Note: The steps taken in this subsection can vary for different principals.''
 
-For each principal, there are typically two different types of routing table entries: local and main. Local entries represent instances of the principal that are hosted on the local host. Main entries represent instances of the principal that are hosted elsewhere in the network. For example, a local AD would be one that represents the local autonomous domain. A main AD would be one that represents an autonomous domain somewhere else in the network. Although this distinction between local and main entries is not absolutely necessary, it's how most network entities handle routing tables. For example, the notion of local and main entries is used in the IP stack as well as in most principals in XIA. Therefore, it is recommended that any new principals use the local/main dichotomy.
+For each principal, there are typically two different types of routing table entries: local and main. Local entries represent instances of the principal that are hosted on the local host. Main entries represent instances of the principal that are hosted elsewhere in the network. For example, a local AD would be one that represents the local autonomous domain. A main AD would be one that represents an autonomous domain somewhere else in the network. Although this distinction between local and main entries is not absolutely necessary, it's how most network entities handle routing tables. For example, the notion of local and main entries is used in the IP stack as well as in most principals in XIA. Although it is recommended that any new principals use the local/main dichotomy, it is not strictly necessary. For example, the U4ID principal only uses local routing table entries, and the United4ID principal doesn't have any distinction between local and main entries (since it redirects to other principals).
 
 The way local and main XIDs are handled varies from principal to principal. Some principals choose not to handle certain entries at all, and instead redirect the routing to the next principal in the DAG. For example, the AD principal keeps track of local ADs and when one is encountered in the DAG, the only action that is required is to simply move the last node pointer. In effect, this acknowledges that the indicated autonomous domain has been reached and progress is indicated in the DAG by advancing to the next node. However, the AD principal also keeps track of main ADs and when one is encountered in the DAG, the AD principal redirects to the next node in the DAG. The routing mechanism for the principal is then invoked to see if it can be routed. This redirecting process is not unique to main ADs, however; for example, main XDPs also redirect. How local and main entries are routed differently is handled in the next subsection.
 
-This subsection is about creating functions for adding a new XID to the routing table, deleting an XID from the routing table, freeing an XID once it has been removed from the routing table, and dumping the routing table. These four pieces of functionality are implemented each for both local XIDs and main XIDs, and are grouped together as function pointers inside a type <tt>xia_ppal_all_rt_eops_t</tt>. For example, the AD version of this structure looks like:
+This subsection is about creating functions for adding a new XID to the routing table, deleting an XID from the routing table, freeing an XID once it has been removed from the routing table, and dumping the routing table for display. These four pieces of functionality are implemented each for both local XIDs and main XIDs, and are grouped together as function pointers inside a type <tt>xia_ppal_all_rt_eops_t</tt>. For example, the AD version of this structure looks like:
 
  static const xia_ppal_all_rt_eops_t ad_all_rt_eops = {
          [XRTABLE_LOCAL_INDEX] = {
@@ -162,7 +160,7 @@ In the section above about defining routing table utility functions, we implemen
 
 To add an additional command to <tt>xip</tt>, you need to add references to your new principal in a Makefile and in some header files. These references are:
 
-* An reference in xip/Makefile on the line <tt>XIP_OBJ_INCLUDE</tt> of the following form:
+* An reference in xip/Makefile on the line <tt>XIP_OBJ_INCLUDE</tt> of the following form (in alphabetical order):
 
  XIP_OBJ_INCLUDE = xip.o xiart.o xipad.o xipdst.o xipxdp.o xipserval.o xipXXX.o
 
@@ -357,7 +355,7 @@ This is the data structure that will hold all of the additional information. Als
  }
  nla_nest_end(skb, ha_attr);
 
-Notice that this information is stored in the RTA_MULTIPATH attribute of the table. This is important, because back in the <tt>xip</tt> program, we are going to fetch this information through that same attribute. The <tt>print_neigh</tt> function in xip/xiphid.c is very similar to the <tt>print_route</tt> function described above in xip/xipad.c, but <tt>print_neigh</tt> also takes into account the extra information:
+Notice that this information is stored in the RTA_MULTIPATH attribute of the table. This is important, because back in the <tt>xip</tt> program, we are going to fetch this information through that same attribute (there are other RTA_* attributes available for different purposes -- net/xia/fib_frontend.c in the kernel tree is a good starting point to see how they are used). The <tt>print_neigh</tt> function in xip/xiphid.c is very similar to the <tt>print_route</tt> function described above in xip/xipad.c, but <tt>print_neigh</tt> also takes into account the extra information:
 
  if (tb[RTA_MULTIPATH]) {
          struct rtnl_xia_hid_hdw_addrs *rtha =
