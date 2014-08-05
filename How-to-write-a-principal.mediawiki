@@ -7,9 +7,9 @@ This document explains how to write a principal in Linux XIA. Although it briefl
 There is no widely-accepted definition for what a principal is, and there are not necessarily any restrictions on what a principal should or should not do. However, before trying to implement a principal, it is a good idea to have some plan for:
 
 * How the principal should behave upon instantiation.
+* What kind of routing table entries are necessary for the principal (explained more in the section "Defining Routing Table Utility Functions" below).
+* How the principal should behave when it is processed in a DAG.
 * How the principal may interact with other principals.
-* How the principal should behave when it is processed in a DAG when it is a local entry and when it is a main entry.
-* How the principal should build and use its routing table.
 
 Once the principal has been designed, it can be implemented.
 
