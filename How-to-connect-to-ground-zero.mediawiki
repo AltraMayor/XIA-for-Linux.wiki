@@ -25,10 +25,42 @@ Can a Click-XIA person write this section?
 
 =Setting up an OpenVPN tunnel=
 
-This article documents the necessary steps to configure an [https://openvpn.net/index.php/open-source/ OpenVPN] gateway and respective clients. The configuration described here is geared towards simplicity, therefore ignoring possible security issues that would complicate client configuration (eg. client certificate generation).
+== Client configuration ==
 
+Client configuration is simpler than its server counterpart. Install the OpenVPN package with
+
+  # apt-get install openvpn
+
+just as it was done for the server. Once again, the configuration file can be named arbitrarily, as long as it has a <tt>.conf</tt> extension. We'll refer to it as <tt>client.conf</tt> in this documentation. The contents of <tt>client.conf</tt> are as follows.
+
+ remote MY_SERVER_IP_ADDRESS
+ client
+ dev tun
+ proto tcp-client
+ port 443
+ resolv-retry infinite
+ nobind
+ persist-key
+ persist-tun
+ ca ca.crt
+ comp-lzo
+ verb 4
+ ns-cert-type server
+ auth-user-pass passwd
+
+The only value to be edited in <tt>client.conf</tt> is <tt>MY_SERVER_IP_ADDRESS</tt> which must match the server's address in <tt>server.conf</tt>, although here you can use its DNS name too.
+
+Two extra files are required in addition to <tt>client.conf</tt> in <tt>/etc/openvpn</tt>. The <tt>ca.crt</tt> file is the same as the one used for the server configuration. The <tt>passwd</tt> file must contain two lines, the first being the username and the second being the password. Since our authentication script in the server always returns successfully, the content of these lines is arbitrary. The file can therefore be generated with the command below.
+
+  # echo -ne "a\nb\n" > /etc/openvpn/passwd
+
+Once all configuration files are in place, the OpenVPN daemon can be started:
+
+ service openvpn start
 
 == Server configuration ==
+
+This article documents the necessary steps to configure an [https://openvpn.net/index.php/open-source/ OpenVPN] gateway and respective clients. The configuration described here is geared towards simplicity, therefore ignoring possible security issues that would complicate client configuration (eg. client certificate generation).
 
 To install OpenVPN on the server, install the <tt>openvpn</tt> package:
 
@@ -74,39 +106,6 @@ Five extra files must be copied to <tt>/etc/openvpn</tt> to complete the server 
 
  #!/bin/sh
  exit 0
-
-Once all configuration files are in place, the OpenVPN daemon can be started:
-
- service openvpn start
-
-== Client configuration ==
-
-Client configuration is simpler than its server counterpart. Install the OpenVPN package with
-
-  # apt-get install openvpn
-
-just as it was done for the server. Once again, the configuration file can be named arbitrarily, as long as it has a <tt>.conf</tt> extension. We'll refer to it as <tt>client.conf</tt> in this documentation. The contents of <tt>client.conf</tt> are as follows.
-
- remote MY_SERVER_IP_ADDRESS
- client
- dev tun
- proto tcp-client
- port 443
- resolv-retry infinite
- nobind
- persist-key
- persist-tun
- ca ca.crt
- comp-lzo
- verb 4
- ns-cert-type server
- auth-user-pass passwd
-
-The only value to be edited in <tt>client.conf</tt> is <tt>MY_SERVER_IP_ADDRESS</tt> which must match the server's address in <tt>server.conf</tt>, although here you can use its DNS name too.
-
-Two extra files are required in addition to <tt>client.conf</tt> in <tt>/etc/openvpn</tt>. The <tt>ca.crt</tt> file is the same as the one used for the server configuration. The <tt>passwd</tt> file must contain two lines, the first being the username and the second being the password. Since our authentication script in the server always returns successfully, the content of these lines is arbitrary. The file can therefore be generated with the command below.
-
-  # echo -ne "a\nb\n" > /etc/openvpn/passwd
 
 Once all configuration files are in place, the OpenVPN daemon can be started:
 
