@@ -1,6 +1,15 @@
-== Introduction ==
+THIS PAGE IS A WORK IN PROGRESS.
+
+You got XIA running on your laptop, desktop, virtual machine, Raspberry Pi, or whatever other form of computing you have access, and would like to connect it to "the XIA Internet".
+At this point in time, the XIA Internet is a single server in our lab that runs a Linux XIA kernel and an echo server (see page [[Testing XIA with an echo server]] for details); we expect to grown the number of servers and applications as the project matures.
+Ground zero, as we call this mini Linux XIA island, accepts tunnels to other XIA deployments through principals U4ID and United4ID, and OpenVPN tunnels.
+
+The preferred connection method is through U4ID. United4ID is only meant to help Click XIA's users to join ground zero. Users that do not have a routable IP address, or a way to forward UDP port 0x41D (decimal 1053), can still join ground zero through an OpenVPN tunnel. Please notice that OpenVPN tunnels are IP only, so you will still need principal U4ID, or United4ID to interoperate with XIA.
+
+= Setting up an OpenVPN tunnel =
 
 This article documents the necessary steps to configure an [https://openvpn.net/index.php/open-source/ OpenVPN] gateway and respective clients. The configuration described here is geared towards simplicity, therefore ignoring possible security issues that would complicate client configuration (eg. client certificate generation).
+
 
 == Server configuration ==
 
@@ -124,4 +133,4 @@ At the end of this procedure the following files will have been generated in the
 
 ==Acknoledgments==
 
-We would like to thank Andre Nathan that developed and tested the OpenVPN setup used here.
+We would like to thank Andre Nathan for having developed and tested the OpenVPN setup used here.
