@@ -121,3 +121,7 @@ At the end of this procedure the following files will have been generated in the
 * dh2048.pem: Diffie Hellman parameters (server)
 * server.crt: server certificate (server)
 * server.key: server key (server)
+
+==Acknoledgments==
+
+We would like to thank Andre Nathan that developed and tested the OpenVPN setup used here.
