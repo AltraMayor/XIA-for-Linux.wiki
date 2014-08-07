@@ -6,7 +6,24 @@ Ground zero, as we call this mini Linux XIA island, accepts tunnels to other XIA
 
 The preferred connection method is through U4ID. United4ID is only meant to help Click XIA's users to join ground zero. Users that do not have a routable IP address, or a way to forward UDP port 0x41D (decimal 1053), can still join ground zero through an OpenVPN tunnel. Please notice that OpenVPN tunnels are IP only, so you will still need principal U4ID, or United4ID to interoperate with XIA.
 
-= Setting up an OpenVPN tunnel =
+Please be respectful and only use this facility for tests, demo, and general experimentation. We do not have personnel to maintain our infrastructure. Thus, if ground zero is target of abuse, and/or goes down, we will turn it off until we need it back.
+
+The current IP address used to connect to ground zero is 128.197.41.209.
+
+=Setting up a U4ID tunnel=
+
+In order to access the echo service on ground zero, you will need to have at least principals XDP and U4ID running on your deployment. In case you do not have a routable IP address, make sure that your firewall is forwarding the UDP port 0x41D to the proper address of your host. With all that set up, all you need to use the following server address:
+
+ xdp-1234567890123456789012345678901234567890-1:
+ u4id-80c529d1041d0000000000000000000000000000-0
+
+See page [[Testing XIA with an echo server]] to learn how to use the echo client.
+
+=Setting up a United4ID=
+
+Can a Click-XIA person write this section?
+
+=Setting up an OpenVPN tunnel=
 
 This article documents the necessary steps to configure an [https://openvpn.net/index.php/open-source/ OpenVPN] gateway and respective clients. The configuration described here is geared towards simplicity, therefore ignoring possible security issues that would complicate client configuration (eg. client certificate generation).
 
