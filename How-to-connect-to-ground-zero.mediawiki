@@ -1,0 +1,123 @@
+== Introduction ==
+
+This article documents the necessary steps to configure an [https://openvpn.net/index.php/open-source/ OpenVPN] gateway and respective clients. The configuration described here is geared towards simplicity, therefore ignoring possible security issues that would complicate client configuration (eg. client certificate generation).
+
+== Server configuration ==
+
+To install OpenVPN on the server, install the <tt>openvpn</tt> package:
+
+ # apt-get install openvpn
+
+The configuration below sets up an OpenVPN server listening on TCP port 443. This choice of port was done due to the fact that many public networks block outgoing traffic to non-HTTP(s) ports, so using the HTTPS port for the server ensures most clients will be able to connect to it.
+
+The OpenVPN initialization script will load any <tt>*.conf</tt> files found in <tt>/etc/openvpn</tt> as VPN configurations, so the name of this file does not matter, as long as it has the correct extension. For our purposes, we'll refer to this file as <tt>/etc/openvpn/server.conf</tt> or simply <tt>server.conf</tt>.
+
+ local MY_SERVER_IP_ADDRESS
+ server MY_VPN_NETWORK MY_VPN_NETMASK
+ push "route MY_NETWORK MY_NETMASK"
+ push "dhcp-option DNS MY_DNS_SERVER_ADDRESS"
+ port 443
+ dev tun
+ proto tcp-server
+ script-security 3
+ persist-key
+ persist-tun
+ ca ca.crt
+ cert server.crt
+ key server.key
+ comp-lzo
+ verb 4
+ dh dh2048.pem
+ status openvpn-status.log
+ mute 20
+ keepalive 10 120
+ auth-user-pass-verify auth.sh via-env
+ client-cert-not-required
+ username-as-common-name
+
+The four topmost directives contain text that must be adapted so that the server can work. Replace the <tt>MY_*</tt> with appropriate values:
+
+* <tt>MY_SERVER_IP_ADDRESS</tt>: the IP address of the OpenVPN server.
+* <tt>MY_VPN_NETWORK</tt>: the network to be used for the VPN. The server will use the first address of the network, while the remaining ones will be allocated to connected clients.
+* <tt>MY_VPN_NETMASK</tt>: the netmask of the VPN network, in dotted quad notation.
+* <tt>MY_NETWORK</tt>: the network that connected clients will be given access to via the VPN tunnel.
+* <tt>MY_NETMASK</tt>: the netmask of that network, in dotted quad notation.
+* <tt>MY_DNS_SERVER_ADDRESS</tt>: the IP address of your network's DNS server. This is optional and is only really necessary if you're tunneling to an internal network whose node names cannot be resolved from the internet (eg. an RFC 1918 network).
+
+Five extra files must be copied to <tt>/etc/openvpn</tt> to complete the server configuration: <tt>ca.crt</tt> <tt>server.crt</tt>, <tt>server.key</tt> and <tt>dh2048.pem</tt> are related to establishing the PKI (public key infrastructure) for the VPN. While our configuration does not require client certificates (directive <tt>client-cert-not-required</tt>), the server still needs this infrastructure. These files are provided in this article, and instructions to generate them are described in the appendix. Finally, <tt>auth.sh</tt> is a shell script that is responsible for handling user authentication. Since we're allowing any clients to authenticate, this script must simply exit with a status of <tt>0</tt>, meaning a successful authentication was performed. Simply paste the code below in <tt>/etc/openvpn/auth.sh</tt> and make the script executable with <tt>chmod 755 /etc/openvpn/auth.sh</tt>.
+
+ #!/bin/sh
+ exit 0
+
+Once all configuration files are in place, the OpenVPN daemon can be started:
+
+ service openvpn start
+
+== Client configuration ==
+
+Client configuration is simpler than its server counterpart. Install the OpenVPN package with
+
+  # apt-get install openvpn
+
+just as it was done for the server. Once again, the configuration file can be named arbitrarily, as long as it has a <tt>.conf</tt> extension. We'll refer to it as <tt>client.conf</tt> in this documentation. The contents of <tt>client.conf</tt> are as follows.
+
+ remote MY_SERVER_IP_ADDRESS
+ client
+ dev tun
+ proto tcp-client
+ port 443
+ resolv-retry infinite
+ nobind
+ persist-key
+ persist-tun
+ ca ca.crt
+ comp-lzo
+ verb 4
+ ns-cert-type server
+ auth-user-pass passwd
+
+The only value to be edited in <tt>client.conf</tt> is <tt>MY_SERVER_IP_ADDRESS</tt> which must match the server's address in <tt>server.conf</tt>, although here you can use its DNS name too.
+
+Two extra files are required in addition to <tt>client.conf</tt> in <tt>/etc/openvpn</tt>. The <tt>ca.crt</tt> file is the same as the one used for the server configuration. The <tt>passwd</tt> file must contain two lines, the first being the username and the second being the password. Since our authentication script in the server always returns successfully, the content of these lines is arbitrary. The file can therefore be generated with the command below.
+
+  # echo -ne "a\nb\n" > /etc/openvpn/passwd
+
+Once all configuration files are in place, the OpenVPN daemon can be started:
+
+ service openvpn start
+
+== Appendix: Generating a PKI ==
+
+The public key infrastructure is generated by a set of helper scripts called "easy-rsa", provided in a separate package. This package creates scripts in <tt>/usr/share/easy-rsa</tt>. It is recommended that a copy of them is made, where the PKI building procedure will be executed.
+
+  # apt-get install easy-rsa
+  $ cp -a /usr/share/easy-rsa .
+
+=== Generate the Certificate Authority (CA) ===
+
+In the directory where the copy of "easy-rsa" was created, execute the following steps. The first task is to edit the <tt>easy-rsa/vars</tt> file. Open it with a text editor and replace the following variables: <tt>KEY_COUNTRY</tt>, <tt>KEY_PROVINCE</tt>, <tt>KEY_CITY</tt>, <tt>KEY_ORG</tt>, <tt>KEY_EMAIL</tt>. Next, initialize the PKI running the commands below.
+
+ cd easy-rsa
+ . ./vars
+ ./clean-all
+ ./build-ca
+
+The <tt>build-ca</tt> script will run OpenSSL in interactive mode, which will require the user to input data to complete the process. Most of the required information will be set to default values fetched from the variables edited in the <tt>vars</tt> file above. Only the <tt>Common Name</tt> parameter must be explicitly filled in.
+
+Next, generate the server certificate and key:
+
+  ./build-key-server server
+
+As above, most parameters can be set to their default values. Only the <tt>Common Name</tt> must be typed. When it is queried, type <tt>server</tt>. Next, two other questions require positive reponses so that the process can be finished. Simply type <tt>y</tt> to both.
+
+The final step is to generate the Diffie-Hellman parameters:
+
+  ./build-dh
+
+At the end of this procedure the following files will have been generated in the <tt>keys</tt> directory:
+
+* ca.crt: the root CA certificate (server + client)
+* ca.key: the root CA key (only needed to generate client certificates, not used in this setup)
+* dh2048.pem: Diffie Hellman parameters (server)
+* server.crt: server certificate (server)
+* server.key: server key (server)
