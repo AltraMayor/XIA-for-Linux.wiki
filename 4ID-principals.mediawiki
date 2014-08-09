@@ -6,7 +6,19 @@ This page presents the 4ID principals in order of interaction with legacy networ
 
 Status: ''implemented''.
 
-The U4ID principal allows XIP packets to be encapsulated into the payload in UDP/IPv4 packets.
+The U4ID principal allows XIP packets to be encapsulated into the payload of UDP/IPv4 packets so that XIP can effectively be tunneled through legacy networks.
+
+===Design===
+
+TODO
+
+===Implementation===
+
+TODO
+
+===Use===
+
+TODO
 
 ==I4ID==
 
