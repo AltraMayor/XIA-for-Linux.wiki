@@ -24,4 +24,4 @@ The X4ID principal leverages IP's routing table to forward XIDs. In other words,
 
 Status: ''not yet implemented''.
 
-The LPM principal populates its routing tables with information from BGP sessions directly, which allows ggreater routing power but eliminates the need to depend on the TCP/IP stack.
+The LPM principal populates its routing tables with information from BGP sessions directly, which allows greater routing power similar to the X4ID principal, but eliminates the need to depend on the TCP/IP stack.
