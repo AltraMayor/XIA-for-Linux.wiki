@@ -10,43 +10,37 @@ Before the scripts can be used, the basic LXC package, Ruby, and tools for netwo
 
 == Ubuntu Version Information ==
 
-The XLXC scripts are currently updated for Ubuntu 13.10 (Saucy Salamander). However, the following other versions are also supported:
-
-* Ubuntu 13.04 (Raring Ringtail)
-
-To obtain scripts for an older version of Ubuntu, checkout the branch corresponding to that version. For example, if you would like the raring scripts:
-
- $ git clone http://github.com/cjdoucette/xlxc.git
- $ cd xlxc
- $ git checkout raring
+The XLXC scripts are currently updated for Ubuntu 14.04 (Trusty Tahr). Your mileage may vary if trying to use XLXC with a different version of Ubuntu. However, you can obtain a virtual machine running Ubuntu 14.04 with an XIA kernel on the page [https://github.com/AltraMayor/XIA-for-Linux/wiki/Setting-up-an-XIA-development-environment Setting up an XIA development environment].
 
 == Using the XLXC Scripts ==
 
-=== xlxc-create ===
+=== xlxc-create.rb ===
 
-The first script in this directory is xlxc-create. This script is capable of creating multiple XIA or IP containers, which are always named in the form "stacki" where "stack" is either "xia" or "ip" and "i" is the number container of that stack.
+The first script in this directory is xlxc-create.rb. This script is capable of creating multiple, dual-stacked (IP and XIA) containers by bind mounting key parts of the host's filesystem and instantiating ethernet bridges. To do so, you may specify the naming scheme of the containers and how many containers you would like in the following way:
+
+ ruby xlxc-create.rb NAME START_INDEX END_INDEX [--reset] [--script]
 
 To create just a single Linux XIA container, while running an XIA kernel execute the following command:
 
- # ruby xlxc-create.rb
+ # ruby xlxc-create.rb xia 1 1
 
 This would create a single container named ''xia1''.
 
-To create multiple containers at once, the --count option can be used:
+To create multiple containers at once, execute a command like the following:
 
-  # ruby xlxc-create.rb --count=4
+ # ruby xlxc-create.rb xia 1 4
 
 This would create four containers, named ''xia1'', ''xia2'', ''xia3'', and ''xia4''.
 
-To create containers without XIA tools available, use the --ip option:
+To reset containers by re-bind mounting their filesystems and re-creating their ethernet bridges, execute a command like the following:
 
-  # ruby xlxc-create.rb --count=2 --ip
+ # ruby xlxc-create-rb xia 1 4 --reset
 
-This would create two containers, named ''ip1'' and ''ip2''. At this point, the only difference between an XIA container and an IP container is that XIA containers have an /etc/xia directory, which contain state information for XIA. Therefore, if the host is running an XIA kernel, then even IP containers would also technically be running an XIA kernel.
+This resetting is useful in situations such as when containers are created and then the host is rebooted. At that point, the bridges and bind mounts will have been deleted, so they can be reinstalled using this option.
 
-=== xlxc-destroy ===
+=== xlxc-destroy.rb ===
 
-The second script in this directory is xlxc-destroy. The purpose of this script is to '''stop and destroy''' any containers specified, including any files that were bind mounted. To do this, the user needs to specify the name of the containers to be destroyed by listing the name of the relevant network stack and the indexes of the containers. For example, if there are four XIA containers (named ''xia1'', ''xia2'', ''xia3'', ''xia4''), to destroy the last three of them, use the following command:
+The second script in this directory is xlxc-destroy.rb. The purpose of this script is to '''stop and destroy''' any containers specified, including any files that were bind mounted. To do this, the user needs to specify the name of the containers to be destroyed by listing the naming scheme and the indexes of the containers. For example, if there are four XIA containers (named ''xia1'', ''xia2'', ''xia3'', ''xia4''), to destroy the last three of them, use the following command:
 
   # ruby xlxc-destroy.rb xia 2 4
 
@@ -60,7 +54,7 @@ It is recommended to use xlxc-create and xlxc-destroy in combination with lxc-ex
 
 lxc-execute is capable of running a container on a command. For example, if the user wants to make an XIA container and add an HID, then the following commands could be used:
 
- # ruby xlxc-create.rb
+ # ruby xlxc-create.rb xia 1 1
  # lxc-execute -n xia1 -- sudo xip hid new xia1 && sudo xip hid add xia1 && cat
 
 This would create an XIA container, create a new HID, and add that HID to the container. The final command, cat, is a way of keeping the container running. Otherwise, the container will close.
@@ -76,7 +70,7 @@ A more flexible way of doing this would be to create a script that the container
 
 This executable script can then be found in the root directory of the container. From the perspective of the host, it is /var/lib/lxc/xia1/rootfs/run.sh. With this script, the commands could instead be:
 
- # ruby xlxc-create.rb --script
+ # ruby xlxc-create.rb xia 1 1 --script
  # lxc-execute -n xia1 -- ./run.sh
 
 This way, run.sh can contain any number of commands to be executed automatically without logging-in to the container. Users are encouraged to edit the create_script function in xlxc-create to make their own container scripts.
