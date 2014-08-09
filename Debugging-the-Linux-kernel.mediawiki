@@ -241,6 +241,7 @@ Currently, the upstream Wireshark application does not have XIA support. However
 * Ubuntu 12.10 Quantal Quetzal (amd64, i386)
 * Ubuntu 13.04 Raring Ringtail (amd64, i386)
 * Ubuntu 13.10 Saucy Salamander (amd64, i386)
+* Ubuntu 14.04 Trusty Tahr (amd64, i386)
 
 There are several options for obtaining Wireshark with XIA support:
 
@@ -264,9 +265,19 @@ If you already have a copy of Wireshark, then see the [https://github.com/AltraM
 
 ====Option 2: Download .deb files and dpkg====
 
-You can download and install a Wireshark application complete with the XIA packet dissectors in the [https://github.com/cjdoucette/wireshark-xia-pkg wireshark-xia-pkg] repository. The README file there will walk you through the steps.
+You can download and install a Wireshark application complete with the XIA packet dissectors in the [https://launchpad.net/~doucette-4/+archive/ubuntu/wireshark-xia Wireshark-XIA Launchpad repository].
 
-Note that some of the .deb files are not strictly necessary for installation; the README provides more information on that as well.
+You should first remove any official Wireshark application that you may have installed.
+
+On the Wireshark-XIA PPA page, first click on "View Package Details." Then, find the series of the application that you would like, and click on the appropriate "wireshark-*" link under "Source" on the same page.
+
+Under "Package Files" download both files ending in *_all.deb. Then, if your architecture is i386, download all files ending in *_i386.deb. Otherwise, download all files ending in *_amd64.
+
+Once you have downloaded all of these files in the same directory, issue this command:
+
+ # dpkg -i *deb
+
+Note: any packages used for documentation (doc), development (dev), or debugging (dbg) are not necessary, and can be safely excluded from downloading and the dpkg command.. 
 
 ====Option 3: Download and install developer’s version====
 
