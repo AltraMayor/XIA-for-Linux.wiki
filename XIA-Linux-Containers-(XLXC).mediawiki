@@ -79,7 +79,7 @@ This executable script can then be found in the root directory of the container.
  # ruby xlxc-create.rb --script
  # lxc-execute -n xia1 -- ./run.sh
 
-This way, container.sh can contain any number of commands to be executed automatically without logging-in to the container. Users are encouraged to edit the create_script function in xlxc-create to make their own container scripts.
+This way, run.sh can contain any number of commands to be executed automatically without logging-in to the container. Users are encouraged to edit the create_script function in xlxc-create to make their own container scripts.
 
 === lxc-start and lxc-console ===
 
