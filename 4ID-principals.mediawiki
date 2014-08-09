@@ -1,0 +1,27 @@
+In order to be a practical and deployable architecture, Linux XIA must on some level coexist with IP networks. This page describes the 4ID series of principals, which provide avenues for utilizing different degrees of IPv4 network functionality. The same ideas could theoretically be applied to the IPv6 architecture, although the 6ID series of principals has not yet been planned.
+
+This page presents the 4ID principals in order of interaction with legacy network functionality, with principals relying more heavily on IPv4 listed first.
+
+==U4ID==
+
+Status: ''implemented''.
+
+The U4ID principal allows XIP packets to be encapsulated into the payload in UDP/IPv4 packets.
+
+==I4ID==
+
+Status: ''not yet implemented''.
+
+The I4ID principal allows XIP packets to be encapsulated into the payload of an IP packet by writing XIP into the ''protocol'' field of the IP header.
+
+==X4ID==
+
+Status: ''not yet implemented''.
+
+The X4ID principal leverages IP's routing table to forward XIDs. In other words, routers forward X4IDs by directly looking up the corresponding IP address in the IP routing table. In this way, XIA can leverage the IP routing infrastructure such as BGP sessions.
+
+==LPM==
+
+Status: ''not yet implemented''.
+
+The LPM principal populates its routing tables with information from BGP sessions directly, which allows ggreater routing power but eliminates the need to depend on the TCP/IP stack.
