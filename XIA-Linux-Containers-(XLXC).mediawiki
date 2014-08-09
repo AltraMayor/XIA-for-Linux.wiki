@@ -32,7 +32,7 @@ To create multiple containers at once, execute a command like the following:
 
 This would create four containers, named ''xia1'', ''xia2'', ''xia3'', and ''xia4''.
 
-To reset containers by re-bind mounting their filesystems and re-creating their ethernet bridges, execute a command like the following:
+To reset containers by re-bind mounting their filesystems and recreating their ethernet bridges, execute a command like the following:
 
  # ruby xlxc-create-rb xia 1 4 --reset
 
@@ -42,7 +42,7 @@ This resetting is useful in situations such as when containers are created and t
 
 The second script in this directory is xlxc-destroy.rb. The purpose of this script is to '''stop and destroy''' any containers specified, including any files that were bind mounted. To do this, the user needs to specify the name of the containers to be destroyed by listing the naming scheme and the indexes of the containers. For example, if there are four XIA containers (named ''xia1'', ''xia2'', ''xia3'', ''xia4''), to destroy the last three of them, use the following command:
 
-  # ruby xlxc-destroy.rb xia 2 4
+ # ruby xlxc-destroy.rb xia 2 4
 
 == Further Using XLXC ==
 
