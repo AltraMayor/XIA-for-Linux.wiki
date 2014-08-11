@@ -243,6 +243,8 @@ Currently, the upstream Wireshark application does not have XIA support. However
 * Ubuntu 13.10 Saucy Salamander (amd64, i386)
 * Ubuntu 14.04 Trusty Tahr (amd64, i386)
 
+However, note that the later releases have greater functionality. For example, only the Ubuntu 14.04 version is capable of correctly dissecting XIP packets that contain Serval information. The older versions can still be useful, even if they are not technically up-to-date.
+
 There are several options for obtaining Wireshark with XIA support:
 
 ====Option 1: Add an APT repository (recommended)====
