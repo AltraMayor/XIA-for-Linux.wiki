@@ -40,7 +40,7 @@ Once an Ethernet bridge is created, a container can be created using that bridge
 
 For example:
 
- # ruby xlxc-reate.rb -n xia0 -b xiabr
+ # ruby xlxc-create.rb -n xia0 -b xiabr
 
 == Run a Container ==
 
@@ -67,7 +67,7 @@ You can also log-in as root, which requires no password.
 
 xlxc-execute.rb is capable of running a container on a command. For example, if the user wants to make an XIA container and add an HID, then the following commands could be used:
 
- # ruby lxc-execute.rb -n xia0 -- sudo xip hid new xia0 && sudo xip hid add xia0 && cat
+ # ruby xlxc-execute.rb -n xia0 -- sudo xip hid new xia0 && sudo xip hid add xia0 && cat
 
 This would start an XIA container, create a new HID, and add that HID to the container. The final command, cat, is a way of keeping the container running. Otherwise, the container will close.
 
