@@ -124,13 +124,15 @@ This command will warn you if there are containers associated with a bridge you 
 
  # ruby xlxc-bridge.rb -b bridge --del --force
 
-== Create a Container Network ==
+== Miscellaneous ==
+
+=== Create a Container Network ===
 
 There is also a script named xlxc-net.rb that makes creating a large number of containers very easy. It is basically a wrapper for xlxc-bridge.rb and xlxc-create.rb, and is used in the form:
 
  # ruby xlxc-net.rb -n name -s size -t topology -i iface
 
- For example, to create a bridge and ten containers all on the same LAN (using the same bridge), the following command could be used:
+For example, to create a bridge and ten containers all on the same LAN (using the same bridge), the following command could be used:
 
  # ruby xlxc-net.rb -n xia -s 10 -t connected -i eth0
 
@@ -149,8 +151,6 @@ To destroy a network of containers, xlxc-net.rb can also be used:
 For example, to delete the connected network created above:
 
  # ruby xlxc-net.rb -n xia -s 10 -t connected --del 
-
-== Miscellaneous ==
 
 === Using LXC Scripts ===
 
