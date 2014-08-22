@@ -96,7 +96,7 @@ For example:
 
  # ruby xlxc-stop.rb -n xia0
 
-== Destroy a Container =
+== Destroy a Container ==
 
 Once you are done with a container, you can destroy it using the xlxc-destroy.rb script.
 
