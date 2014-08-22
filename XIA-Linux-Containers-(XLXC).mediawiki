@@ -1,4 +1,4 @@
-It is useful to create many XIA hosts for debugging and testing purposes. Although virtual machines can be created to suit this need, simulating larger networks of dozens or hundreds of nodes requires a more lightweight virtualization solution. [https://linuxcontainers.org/ Linux Containers] are perfect for this task, as they isolate system resources and namespaces to create virtual environments and do not require as many resources as true virtual machines do.
+It is useful to create many XIA hosts for debugging and testing purposes. Although virtual machines can be created to suit this need, simulating larger networks of dozens or hundreds of nodes requires a more lightweight virtualization solution. [https://linuxcontainers.org/ Linux Containers] are perfect for this task, as they isolate system resources and namespaces to create virtual environments but do not require as many resources as true virtual machines do.
 
 There is a repository that contains scripts for creating many containers that have the ability to run the XIA kernel, assuming the host machine is running XIA. These scripts can be obtained with this command:
 
@@ -7,6 +7,10 @@ There is a repository that contains scripts for creating many containers that ha
 Before the scripts can be used, the basic LXC package, Ruby, and tools for network bridges must be obtained:
 
  # apt-get install lxc ruby1.9.1 bridge-utils
+
+Additonally, the Ruby library ("gem") netaddr must be installed:
+
+ # gem install netaddr 
 
 == Ubuntu Version Information ==
 
