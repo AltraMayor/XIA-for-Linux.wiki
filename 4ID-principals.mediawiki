@@ -28,6 +28,38 @@ One of the central tenets of XIA is the notion of intrinsic security. There is a
 
 ===Use===
 
+To illustrate how the U4ID principal works, we will use two other applications:
+
+* [https://github.com/AltraMayor/XIA-for-Linux/wiki/Testing-XIA-with-an-echo-server net-echo], an echo application
+* [https://github.com/AltraMayor/XIA-for-Linux/wiki/XIA-Linux-Containers-%28XLXC%29 XLXC], a lightweight-virtualization solution for quickly simulating many XIA hosts
+
+Of course, this demonstration will also require that you use an [https://github.com/AltraMayor/XIA-for-Linux/wiki/Setting-up-an-XIA-development-environment XIA development environment].
+
+==== Host Configuration ====
+
+On the host, we need to create two Linux XIA containers. After obtaining XLXC and all required libraries, navigate to the xlxc directory and issue the following commands (assuming the gateway interface of the host is eth0):
+
+ # ruby xlxc-net.rb -n xia -s 2 -t star -i eth0
+
+This creates a linear topology of three XIA hosts, where a container named xia0 is connected to the host via the Ethernet bridge xia0br, and where the host is connected to a container named xia1 via the Ethernet bridge xia1br.
+
+We also need to make sure the containers have the net-echo application. After obtaining net-echo and all required libraries, navigate to the net-echo directory and issue the following commands:
+
+ $ make
+ # cp -R . /var/lib/lxc/xia0/rootfs
+ # cp -R . /var/lib/lxc/xia1/rootfs
+
+Finally, we need to load the appropriate XIA principals (U4ID and XDP):
+
+ # modprobe xia_ppal_u4id
+ # modprobe xia_ppal_xdp
+
+==== Server Container Configuration ====
+
+TODO
+
+==== Client Container Configuration ====
+
 TODO
 
 ==I4ID==
