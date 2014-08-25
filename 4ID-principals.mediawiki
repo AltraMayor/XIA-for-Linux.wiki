@@ -54,7 +54,7 @@ We also need to load the appropriate XIA principals (U4ID and XDP):
 
 We will use ''xia0'' as the host running the echo server. Therefore, start ''xia0'' running from within the xlxc directory:
 
- # xlxc-start.rb -n xia0
+ # ruby xlxc-start.rb -n xia0
 
 Log-in with the username ''root''. No password should be required.
 
@@ -87,7 +87,7 @@ The set-up for the client is very similar to the set-up for the server.
 
 We will use ''xia1'' as the host running the echo client. Therefore, start ''xia1'' running from within the xlxc directory:
 
- # xlxc-start.rb -n xia1            # and log-in as root, as before
+ # ruby xlxc-start.rb -n xia1            # and log-in as root, as before
 
 Now find the IP address of ''xia1'' using ifconfig as in the previous section. This IP address should be on a different network; for example, it may be 192.168.2.2 (with a netmask of 255.255.255.0). Then add a local U4ID as a tunnel source and destination for this address using the port 0x35d6 (or any other valid port):
 
