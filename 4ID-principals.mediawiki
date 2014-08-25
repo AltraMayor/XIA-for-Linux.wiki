@@ -52,7 +52,7 @@ We also need to load the appropriate XIA principals (U4ID and XDP):
 
 ==== Server Container Configuration ====
 
-We will use ''xia0'' as the host running the server. Therefore, start ''xia0'' running from within the xlxc directory:
+We will use ''xia0'' as the host running the echo server. Therefore, start ''xia0'' running from within the xlxc directory:
 
  # xlxc-start.rb -n xia0
 
@@ -64,7 +64,7 @@ The next task is to find the IP address of the container. Issue the following co
 
 This will display the networking configuration of the container; locate the IPv4 address associated with the ''eth0'' interface. For example, this may be 192.168.1.2.
 
-Next, add the local U4ID as a tunnel for this IP address, using the port 0x35d5 (or any other valid port). For example, if the IP address was found to be 192.168.1.2, this command would be:
+Next, add the local U4ID as a tunnel source and destination for this IP address, using the port 0x35d5 (or any other valid port). For example, if the IP address was found to be 192.168.1.2 (with a netmask of 255.255.255.0), this command would be:
 
  # xip u4id add 192.168.1.2 0x35d5 -tunnel
 
@@ -83,7 +83,28 @@ The server will begin listening, and we can move on to setting-up the echo clien
 
 ==== Client Container Configuration ====
 
-TODO
+The set-up for the client is very similar to the set-up for the server.
+
+We will use ''xia1'' as the host running the echo client. Therefore, start ''xia1'' running from within the xlxc directory:
+
+ # xlxc-start.rb -n xia1            # and log-in with root, as before
+
+Now find the IP address of ''xia1'' using the same approach as the last section. This IP address should be on a different network; for example, it may be 192.168.2.2 (with a netmask of 255.255.255.0). Then add a local U4ID as a tunnel source and destination for this address using the port 0x35d6:
+
+ # xip u4id add 192.168.2.2 0x35d6 -tunnel
+
+Finally, create two address files. The first, server_address.txt, should exactly match the file created in the section above. The second, client_address.txt, should contain the address of the echo client. This address will be a DAG consisting of two nodes: a U4ID and an XDP. Our example U4ID above combined with an XDP that represents the client instance (note the 'b' at the end of the XDP, whereas the server XDP contained an 'a' instead) would be:
+
+'''client_address.txt'''
+
+ u4id-c0a8020235d60000000000000000000000000000-1:
+ xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b-0
+
+We now have a running container, the net-echo application, a U4ID instance in the local routing table, and the addresses of the server and client instance. We are now ready to run the net-echo client application:
+
+ # ecli datagram xip client_address.txt server_address.txt
+
+We can then enter text strings or files to be echoed.
 
 ==I4ID==
 
