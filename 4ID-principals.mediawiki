@@ -33,15 +33,17 @@ To illustrate how the U4ID principal works, we will use two other applications:
 * [https://github.com/AltraMayor/XIA-for-Linux/wiki/Testing-XIA-with-an-echo-server net-echo], an echo application
 * [https://github.com/AltraMayor/XIA-for-Linux/wiki/XIA-Linux-Containers-%28XLXC%29 XLXC], a lightweight-virtualization solution for quickly simulating many XIA hosts
 
-These applications should be obtained, and net-echo should also be installed into the /bin directory of the host. This demonstration will also require that you use an [https://github.com/AltraMayor/XIA-for-Linux/wiki/Setting-up-an-XIA-development-environment XIA development environment].
+Follow the instructions at the above links to obtain the applications and install the net-echo executables into the /bin directory of the host.
+
+This demonstration will also require that you use an [https://github.com/AltraMayor/XIA-for-Linux/wiki/Setting-up-an-XIA-development-environment XIA development environment]. Follow the instructions at that link to set-up your own environment or to use a virtual machine that has already been configured with XIA.
 
 ==== Host Configuration ====
 
-On the host, we need to create two Linux XIA containers. Navigate to the xlxc directory and issue the following command (assuming the gateway interface of the host is eth0; your gateway interface may be different):
+On the host, we need to create two Linux XIA containers. Navigate to the xlxc directory and issue the following command (assuming the gateway interface of the host is ''eth0''; your gateway interface may be different):
 
  # ruby xlxc-net.rb -n xia -s 2 -t star -i eth0
 
-This creates a linear topology of three XIA hosts, where a container named xia0 is connected to the host via the Ethernet bridge xia0br, and where the host is connected to a container named xia1 via the Ethernet bridge xia1br.
+This creates a linear topology of three XIA hosts, where a container named ''xia0'' is connected to the host via the Ethernet bridge ''xia0br'', and where the host is connected to a container named ''xia1'' via the Ethernet bridge ''xia1br''.
 
 We also need to load the appropriate XIA principals (U4ID and XDP):
 
@@ -50,30 +52,30 @@ We also need to load the appropriate XIA principals (U4ID and XDP):
 
 ==== Server Container Configuration ====
 
-We will use xia0 as the host running the server. Therefore, start xia0 running from within the xlxc directory:
+We will use ''xia0'' as the host running the server. Therefore, start ''xia0'' running from within the xlxc directory:
 
  # xlxc-start.rb -n xia0
 
-Log-in with the username root. No password should be required.
+Log-in with the username ''root''. No password should be required.
 
-The next task is to find the IPv4 address. Issue the following command:
+The next task is to find the IP address of the container. Issue the following command:
 
  # ifconfig
 
-This will display the networking configuration of the container; locate the IPv4 address associated with the eth0 interface. For example, this may be 192.168.1.2.
+This will display the networking configuration of the container; locate the IPv4 address associated with the ''eth0'' interface. For example, this may be 192.168.1.2.
 
-Next, add the local U4ID as a tunnel for this IPv4 address, using the port 0x35d5 (or any other valid port). For example, if the IP address was found to be 192.168.1.2, this command would be:
+Next, add the local U4ID as a tunnel for this IP address, using the port 0x35d5 (or any other valid port). For example, if the IP address was found to be 192.168.1.2, this command would be:
 
  # xip u4id add 192.168.1.2 0x35d5 -tunnel
 
-Finally, create a file that contains the address of the server listening instance. This address will be a DAG consisting of two nodes: a U4ID and an XDP. Recall from the "Design" section above that the U4ID XID format is four bytes for the IP address, followed by two bytes for a port number, followed by fourteen bytes of zeros. Therefore, our example U4ID above combined with an XDP that represents the server instance would be:
+Finally, create a file server_address.txt that contains the address of the server listening instance. This address will be a DAG consisting of two nodes: a U4ID and an XDP. Recall from the "Design" section above that the U4ID XID format is four bytes for the IP address, followed by two bytes for a port number, followed by fourteen bytes of zeros. Therefore, our example U4ID above combined with an XDP that represents the server instance would be:
 
 '''server_address.txt'''
 
  u4id-c0a8010235d50000000000000000000000000000-1:
  xdp-007f4e38904e83634acc7e1340ef7665e3f1f57a-0
 
-We now have a running container, the net-echo application installed, a U4ID instance in the local routing table, and the address of the server instance. We are now ready to run the net-echo server application:
+We now have a running container, the net-echo application, a U4ID instance in the local routing table, and the address of the server instance. We are now ready to run the net-echo server application:
 
  # eserv datagram xip server_address.txt
 
