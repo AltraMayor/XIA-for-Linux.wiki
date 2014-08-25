@@ -33,9 +33,7 @@ To illustrate how the U4ID principal works, we will use two other applications:
 * [https://github.com/AltraMayor/XIA-for-Linux/wiki/Testing-XIA-with-an-echo-server net-echo], an echo application
 * [https://github.com/AltraMayor/XIA-for-Linux/wiki/XIA-Linux-Containers-%28XLXC%29 XLXC], a lightweight-virtualization solution for quickly simulating many XIA hosts
 
-Follow the instructions at the above links to obtain the applications and install the net-echo executables into the /bin directory of the host.
-
-This demonstration will also require that you use an [https://github.com/AltraMayor/XIA-for-Linux/wiki/Setting-up-an-XIA-development-environment XIA development environment]. Follow the instructions at that link to set-up your own environment or to use a virtual machine that has already been configured with XIA.
+Follow the instructions at the above links to obtain the applications and install the net-echo executables into the /bin directory of the host. This demonstration will also require that you use an [https://github.com/AltraMayor/XIA-for-Linux/wiki/Setting-up-an-XIA-development-environment XIA development environment]. Follow the instructions at that link to set-up your own environment or to use a virtual machine that has already been configured with XIA.
 
 ==== Host Configuration ====
 
@@ -43,7 +41,7 @@ On the host, we need to create two Linux XIA containers. Navigate to the xlxc di
 
  # ruby xlxc-net.rb -n xia -s 2 -t star -i eth0
 
-This creates a linear topology of three XIA hosts, where a container named ''xia0'' is connected to the host via the Ethernet bridge ''xia0br'', and where the host is connected to a container named ''xia1'' via the Ethernet bridge ''xia1br''.
+This creates a linear topology of three XIA hosts, where a container named ''xia0'' is connected to the host via the Ethernet bridge ''xia0br'', and where the host is connected to a container named ''xia1'' via the Ethernet bridge ''xia1br''. Notice that ''xia0'' and ''xia1'' are not on the same LAN or network, so in order for them to communicate, the packets must pass through the host.
 
 We also need to load the appropriate XIA principals (U4ID and XDP):
 
