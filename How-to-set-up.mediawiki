@@ -315,7 +315,7 @@ To remove an entry from the local U4ID table, use "del" instead of "add":
 Any currently listening UDP sockets that are associated with local U4ID entries can be viewed using the "show" command of the xip u4id application. The command will also display whether the socket is the tunnel source socket and whether checksumming is enabled. For example:
 
  # xip u4id show
- to u4id-c0a8010241d00000000000000000000000000000
-  using IP socket: 192.168.1.2:16848
+ to u4id-c0a8640241d00000000000000000000000000000
+  using IP socket: 192.168.100.2:16848
   tunnel socket: yes (checksumming enabled)
   flags []
