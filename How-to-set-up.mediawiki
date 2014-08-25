@@ -290,7 +290,7 @@ The management of FlowID main table is done replacing "service" to "flow" in the
 
 There is only a local routing table for U4IDs; main U4IDs, or routes, are not recorded. This is because we need to be able to identify when there is a U4ID representing a local socket to be able to do encapsulation and decapsulation. However, the delivery of packets to other hosts is not the responsibility of XIA when using the U4ID principal. Forwarding packets to other hosts is done in the space of the IP stack; therefore, we do not need to keep U4ID route information in the XIA routing table.
 
-Every local U4ID entry that is added to the routing table represents a tunnel destination for an XIP packet encapsulated in a UDP/IP packet. In other words, it represents a listening UDP socket that is expecting an encapsulated XIP packet. To add a local U4ID entry, the following command can be used:
+Every local U4ID entry that is added to the routing table represents a tunnel destination for an XIP packet encapsulated in a UDP/IP packet. In other words, it represents a local listening UDP socket that is expecting an encapsulated XIP packet. To add a local U4ID entry, the following command can be used:
 
  # xip u4id add 192.168.100.2 0x41d0
 
