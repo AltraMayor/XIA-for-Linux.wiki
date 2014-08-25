@@ -28,7 +28,9 @@ One of the central tenets of XIA is the notion of intrinsic security. There is a
 
 ===Use===
 
-To illustrate how the U4ID principal works, we will use two other applications:
+The basic use of the U4ID principal using the xip application is available on the [https://github.com/AltraMayor/XIA-for-Linux/wiki/How-to-set-up#U4ID_Principal How to set-up] page.
+
+However, to illustrate how the U4ID principal works, we can use two other applications:
 
 * [https://github.com/AltraMayor/XIA-for-Linux/wiki/Testing-XIA-with-an-echo-server net-echo], an echo application
 * [https://github.com/AltraMayor/XIA-for-Linux/wiki/XIA-Linux-Containers-%28XLXC%29 XLXC], a lightweight-virtualization solution for quickly simulating many XIA hosts
@@ -85,13 +87,13 @@ The set-up for the client is very similar to the set-up for the server.
 
 We will use ''xia1'' as the host running the echo client. Therefore, start ''xia1'' running from within the xlxc directory:
 
- # xlxc-start.rb -n xia1            # and log-in with root, as before
+ # xlxc-start.rb -n xia1            # and log-in as root, as before
 
-Now find the IP address of ''xia1'' using the same approach as the last section. This IP address should be on a different network; for example, it may be 192.168.2.2 (with a netmask of 255.255.255.0). Then add a local U4ID as a tunnel source and destination for this address using the port 0x35d6:
+Now find the IP address of ''xia1'' using ifconfig as in the previous section. This IP address should be on a different network; for example, it may be 192.168.2.2 (with a netmask of 255.255.255.0). Then add a local U4ID as a tunnel source and destination for this address using the port 0x35d6 (or any other valid port):
 
  # xip u4id add 192.168.2.2 0x35d6 -tunnel
 
-Finally, create two address files. The first, server_address.txt, should exactly match the file created in the section above. The second, client_address.txt, should contain the address of the echo client. This address will be a DAG consisting of two nodes: a U4ID and an XDP. Our example U4ID above combined with an XDP that represents the client instance (note the 'b' at the end of the XDP, whereas the server XDP contained an 'a' instead) would be:
+Finally, create two address files. The first file, server_address.txt, should exactly match the file created in the previous section. The second file, client_address.txt, should contain the address of the echo client. This address will be a DAG consisting of two nodes: a U4ID and an XDP. Our example U4ID above combined with an XDP that represents the client instance would be (note the 'b' at the end of the XDP, whereas the server XDP in server_address.txt contained an 'a' at the end instead):
 
 '''client_address.txt'''
 
