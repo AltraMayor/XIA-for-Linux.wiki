@@ -20,7 +20,7 @@ The XLXC scripts are currently updated for Ubuntu 14.04 (Trusty Tahr). Your mile
 
 To create containers, an Ethernet bridge must first be created. This will allow containers to communicate with the host and, potentially, with other containers.
 
-=== Create a Bridge Using xlxc-bridge.rb  ===
+=== Create an Ethernet Bridge Using xlxc-bridge.rb  ===
 
 In order to create a bridge, you need a name for the bridge, the name of the gateway interface on the host, and a block of IP addresses in CIDR notation for interfaces that will attach to the bridge. The format of the command to create a bridge with the xlxc-bridge.rb script is:
 
@@ -124,9 +124,7 @@ This command will warn you if there are containers associated with a bridge you 
 
  # ruby xlxc-bridge.rb -b bridge --del --force
 
-== Miscellaneous ==
-
-=== Create a Container Network ===
+== Create a Container Network ==
 
 There is also a script named xlxc-net.rb that makes creating a large number of containers very easy. It is basically a wrapper for xlxc-bridge.rb and xlxc-create.rb, and is used in the form:
 
@@ -151,6 +149,8 @@ To destroy a network of containers, xlxc-net.rb can also be used:
 For example, to delete the connected network created above:
 
  # ruby xlxc-net.rb -n xia -s 10 -t connected --del 
+
+== Miscellaneous ==
 
 === Using LXC Scripts ===
 
