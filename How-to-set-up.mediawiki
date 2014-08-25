@@ -283,3 +283,39 @@ The command below undoes the previous <tt>xip serval addroute service</tt>.
  # xip serval delroute service e6c604830b595ed20e706088301b516de8c8cf15
 
 The management of FlowID main table is done replacing "service" to "flow" in the previous commands.
+
+==U4ID Principal==
+
+===Managing U4ID local routing table===
+
+There is only a local routing table for U4IDs; main U4IDs, or routes, are not recorded. This is because we need to be able to identify when there is a U4ID representing a local socket to be able to do encapsulation and decapsulation. However, the delivery of packets to other hosts is not the responsibility of XIA when using the U4ID principal. Forwarding packets to other hosts is done in the space of the IP stack; therefore, we do not need to keep U4ID route information in the XIA routing table.
+
+Every local U4ID entry that is added to the routing table represents a tunnel destination for an XIP packet encapsulated in a UDP/IP packet. In other words, it represents a listening UDP socket that is expecting an encapsulated XIP packet. To add a local U4ID entry, the following command can be used:
+
+ # xip u4id add 192.168.100.2 0x41d0
+
+This will create a UDP socket on the IP address:port tuple of 192.168.100.2:0x41d0.
+
+However, you can optionally specify that a local U4ID entry ''also'' represents the source of a tunnel, in addition to representing the destination of a tunnel:
+
+ # xip u4id add 192.168.100.2 0x41d0 -tunnel
+
+In order for XIP packets to be encapsulated into UDP/IP packets and transmitted, one of the local U4ID entries must have been added with the "-tunnel" flag. Otherwise, there would be no tunnel source from which to send packets. There can only be one tunnel source a time.
+
+By default, UDP checksumming is enabled for every tunnel socket created using the "-tunnel" flag. However, UDP checksumming can also be disabled:
+
+ # xip u4id add 192.168.100.2 0x41d0 -tunnel -disable_checksum
+
+To remove an entry from the local U4ID table, use "del" instead of "add":
+
+ # xip u4id del 192.168.100.2 0x41d0
+
+===Showing U4ID sockets and tunnels===
+
+Any currently listening UDP sockets that are associated with local U4ID entries can be viewed using the "show" command of the xip u4id application. The command will also display whether the socket is the tunnel source socket and whether checksumming is enabled. For example:
+
+ # xip u4id show
+ to u4id-c0a8010241d00000000000000000000000000000
+  using IP socket: 192.168.1.2:16848
+  tunnel socket: yes (checksumming enabled)
+  flags []
