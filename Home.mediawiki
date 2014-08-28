@@ -10,6 +10,7 @@ An overview of our work is available in the [http://youtu.be/3MFCJN9HWbc video].
 
 '''Disclaimer''': the video records an informal talk, no one in the audience, or the companies that they represent endorse Linux XIA.
 
+[[http://img.youtube.com/vi/3MFCJN9HWbc/0.jpg | link = http://youtu.be/3MFCJN9HWbc]]
 
 =How can Linux XIA help me?=
 
