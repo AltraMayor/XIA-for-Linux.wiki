@@ -6,6 +6,11 @@ This wiki is about the native implementation of XIA in the Linux kernel, Linux X
 
 eXpressive Internet Architecture (XIA) is a network (meta) architecture that supports evolution of all components of its network stack, and promotes interoperability among these components. Page [[XIA 101]] presents a short introduction to XIA, whereas the PhD thesis [https://drive.google.com/file/d/0B7rBS9DPmw4AWWZQOUJhV2xDV3M/edit?usp=sharing Linux XIA: An Interoperable Meta Network Architecture] should satisfy those interested in deep diving into Linux XIA.
 
+An overview of our work is available in the [http://youtu.be/3MFCJN9HWbc video]. It was recorded during our visit to Cisco Research Lab in Cambridge, MA on August 26th, 2014. Unfortunately, the video misses the wrap-up section of the presentation because we ran out of memory in the camera. The slides of the presentation are available here: [https://docs.google.com/presentation/d/1OCiw2ahEuLcTohyKJ0UegiBLOeoH0qxJx9U7RnMo4bk/edit?usp=sharing Linux XIA: Enabling a crowdsourced future Internet].
+
+'''Disclaimer''': the video records an informal talk, no one in the audience, or the companies that they represent endorse Linux XIA.
+
+
 =How can Linux XIA help me?=
 
 The answer to this question depends on your role. The following paragraphs give you some examples.
