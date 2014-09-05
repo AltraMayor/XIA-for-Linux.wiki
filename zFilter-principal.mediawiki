@@ -1,0 +1,176 @@
+zFilter principal brings a form of multicast to XIA.
+The central idea of the original design is having Bloom filters as
+the network addresses and network interfaces checked against
+these Bloom-filter addresses to decide to which interfaces packets are forwarded.
+The concept was first presented in the paper
+[http://scholar.google.com/scholar?cluster=9779562219101467140 LIPSIN: line speed publish/subscribe inter-networking].
+
+The current zFilter principal implemented in Linux XIA doesn't try to exactly
+mimic the original design, but to shape it as naturally as possible into XIA.
+This decision has led to two important differences: address length, and
+delegation of final action on packets.
+
+The original design advocates an address length of 248bits
+(see Section 4 of the paper above), where as in Linux XIA the size is 160bits
+to match regular XIDs lengths.
+It doesn't necessarily imply a limitation since XIA's DAG addresses
+enable use of multiple zFilter XIDs to accomodate larger Bloom filters,
+and zFilter can delegate some of its chores to other principals.
+
+Original zFilter was proposed as the forwarding fabric of their design,
+so all other patterns of communication must be mapped onto it.
+Being just another principal in XIA affords zFilter to focus on
+what it does best, and delegating everything else to other principals.
+We took this idea to the limit that zFilter principal only routing redirects
+to accomplish its final actions.
+In other words, all zFilter principal does is to test its XIDs against
+the Bloom filters and to delegate the final action on the packets to
+other principals.
+
+The current zFilter princpal does not implement "Link ID Tags" and
+"Virtual Links" present in the original design.
+This choice afforded us a simpler design, and experimenting with zFilter earlier.
+Nevertheless, we will introduce those features, or variations of them,
+once they become appealing.
+
+The rest of this page describe a simple testing deployment to illustrate
+how the zFilter principal works in practice.
+This testing deployment uses [[XIA Linux Containers (XLXC)]],
+[[Testing XIA with an echo server]], and tcpdump(8).
+
+=Testing deployment=
+
+The testing deployment described below assumes that the reader has access to
+an XIA-enabled host with the following software installed:
+XLXC, echo server, echo client, and tcpdump.
+
+==Loading XIA into kernel==
+
+This demo uses principals HID, XDP, and zFilter.
+They can be loaded into the kernel as follows:
+
+ # modprobe xia
+ # modprobe xia_ppal_hid
+ # modprobe xia_ppal_xdp
+ # modprobe xia_ppal_zf
+
+==Setting up the host==
+
+The fist step is to create a pair of keys for the host with the command below:
+
+ # xip hid new host
+
+Since the pair of keys are going to be unique to your installation,
+you need to find the HID XID of that pair with the command below:
+
+ # xip hid getpub host
+ hid-e6c604830b595ed20e706088301b516de8c8cf15
+ 
+ -----BEGIN PUBLIC KEY-----
+ OMMITED
+ -----END PUBLIC KEY-----
+
+With the HID you obtain above,
+create the address <math>\bullet\rightarrow HID_1\rightarrow XDP_1</math>
+and save it into file <code>server_addr</code>.
+<math>XDP_1</math> is <code>xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b</code>;
+you can actualy use another value, but be consistent throughout this document.
+The final file <code>server_addr</code> for this example is as follows:
+
+ hid-e6c604830b595ed20e706088301b516de8c8cf15-1:
+ xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b-0
+
+Make the host respond for the HID XID previously created with the command:
+
+ # xip hid addaddr host
+
+In order to test zFilter principal, one needs at least a V-topology network.
+The following commands create two containers that will only connect to the host,
+and start them:
+
+ # ruby xlxc-net.rb -n con -s 2 -t star -i eth0
+ # ruby xlxc-start.rb -n xia0
+ # ruby xlxc-start.rb -n xia1
+
+The last step to set the host up is to load the echo server with
+the following command:
+
+ $ eserv datagram xip server_addr
+
+Notice that you don't need the root user to run the echo server.
+To go over the following steps, you'll need to open two other terminals.
+
+==Setting up the first container==
+
+In a new terminal, log into one of the two containers,
+create an HID XID for it, assign the new HID XID to the container, and
+save the HID XID to enter it in the routing table of
+the zFilter principal at the host later.
+The commands below go over these steps:
+
+ # lxc-console -n con0
+ ?????LOG IN AS ROOT
+ # xip hid new con0
+ # xip hid addaddr con0
+ # xip hid getpub con0
+ ????New HID
+
+In our experiment, this first container will only save all packets that
+reaches it to a file with the command:
+
+ #tcpdump -i eth0 -w con0.dump
+
+==Setting up the second container==
+
+In a new terminal, log into the second container,
+create an HID XID for it, assign the new HID XID to the container,
+save the HID XID to enter it in the routing table of
+the zFilter principal at the host later, and
+enter a local zFilter XID in the local routing table.
+
+The commands below go over these steps:
+
+ # lxc-console -n con1
+ ?????LOG IN AS ROOT
+ # xip hid new con1
+ # xip hid addaddr con1
+ # xip hid getpub con1
+ ????New HID
+ # xip zf addlocal 0100000000000000000000000000000000000000
+
+Before starting the echo client, one needs to save into file
+<code>client_addr</code> the address
+<math>\bullet\rightarrow zF_1\rightarrow XDP_2</math>.
+<math>XDP_2</math> is <code>xdp-7ac27f90663ef36da12cfcc37c9a6bb6b85dec96</code>.
+The final file <code>client_addr</code> for this example is as follows:
+
+ zf-1100000000000000000000000000000000000000-1:
+ xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b-0
+
+The last step is to run the client echo with the following command:
+
+ $ ecli datagram xip client_add server_addr
+
+==Setting up zFilter principal on the host==
+
+The setup above is missing an important step to work, namely,
+populating the routing table of the zFilter principal on the host.
+With yet another new terminal to the host, run the following commands
+to set up the zFilter principal:
+
+ # xip zf addroute 1000000000000000000000000000000000000000 \
+ gw hid-?????????????
+ # xip zf addroute 0100000000000000000000000000000000000000 \
+ gw hid-?????????????
+
+You can close this last terminal now.
+
+==Testing==
+
+At this point everything should be working.
+Whatever you send from the echo client should come back, and
+the tcpdump should be writing the packets it see to the file.
+Send some messages, stop the experiment, and analyze the dump with
+the help of Wireshark; see Section "Wireshark with XIA support" on
+page [Debugging the Linux kernel] for details on
+how to read the dump file.
