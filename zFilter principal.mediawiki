@@ -172,5 +172,5 @@ Whatever you send from the echo client should come back, and
 the tcpdump should be writing the packets it see to the file.
 Send some messages, stop the experiment, and analyze the dump with
 the help of Wireshark; see Section "Wireshark with XIA support" on
-page [Debugging the Linux kernel] for details on
+page [[Debugging the Linux kernel]] for details on
 how to read the dump file.
