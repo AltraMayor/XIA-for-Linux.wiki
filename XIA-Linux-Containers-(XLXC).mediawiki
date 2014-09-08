@@ -131,7 +131,9 @@ This command will warn you if there are containers associated with a bridge you 
 
 == Create and Use a Container Network ==
 
-There is also a script named xlxc-net.rb that makes creating a large number of containers very easy. It is basically a wrapper for xlxc-bridge.rb and xlxc-create.rb, and is used in the form:
+There is also a script named xlxc-net.rb that makes creating a large number of containers very easy. It is basically a wrapper for xlxc-bridge.rb, xlxc-create.rb, xlxc-destroy.rb, xlxc-start.rb, xlxc-stop.rb, and xlxc-execute.rb.
+
+To create a network of containers, xlxc-net.rb is used in the following form:
 
  # ruby xlxc-net.rb -n name -s size --create -t topology
 
@@ -159,9 +161,15 @@ Networks of containers can also be started and stopped using xlxc-net.rb. When s
 
  # ruby xlxc-net.rb -n xia -s 10 --start
 
+This command would start containers xia0, ..., xia9. You can then attach a console to any of these containers using lxc-console:
+
+ # lxc-console -n xia5
+
+To stop all containers at the same time, xlxc-net.rb can be used with the --stop switch:
+
  # ruby xlxc-net.rb -n xia -s 10 --stop
 
-Finally, xlxc-net.rb can also be used to abstract the xlxc-execute.rb script described above to networks of containers. For example:
+Finally, xlxc-net.rb can also be used to abstract the xlxc-execute.rb script (more information above) to networks of containers. For example:
 
  # ruby xlxc-net.rb -n xia -s 10 --execute -- ./run.sh
 
