@@ -190,7 +190,7 @@ page [[Debugging the Linux kernel]] for details on
 how to read the dump file.
 
 The dump file we obtained during our experiment is available
-[[dumps/con0.dump here]].
+[https://github.com/AltraMayor/XIA-for-Linux/wiki/dumps/con0.dump here].
 You should find the following strings in the XIP packets:
 
  Linux XIA
