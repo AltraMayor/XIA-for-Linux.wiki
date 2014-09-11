@@ -91,6 +91,13 @@ and start them:
  # ruby xlxc-net.rb -n con -s 2 --create -t star
  # ruby xlxc-net.rb -n con -s 2 --start
 
+Steps in the following sections will set up an echo client in container <code>con1</code>.
+This client is going to need file <code>server_addr</code>.
+The following command copies file <code>server_addr</code> to <code>/root</code> in
+container <code>con1</code>:
+
+ cp server_addr /var/lib/lxc/con1/rootfs/root/
+
 The last step to set the host up is to load the echo server with
 the following command:
 
