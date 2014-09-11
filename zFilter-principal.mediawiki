@@ -177,7 +177,7 @@ to set up the zFilter principal:
  # xip zf addroute 0100000000000000000000000000000000000000 \
  gw hid-1eaf7b31ee1cad34b02509ed4efe6cc5c7417016
 
-You can close this last terminal now.
+You may close this last terminal now.
 
 ==Testing==
 
