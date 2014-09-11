@@ -76,7 +76,7 @@ One has to follow the steps below only once.
 # Enable a second serial port in your VM; the first serial port is being used to redirect the console as explained in the section before. Under VirtualBox's VM settings,
 ## Select "Serial Ports"/"Port 2";
 ## Check "Enable Serial Port". Field "Port Number" must be "COM2";
-## Set "Port Mode:" to "Host Pipe", and check "Create Pipe";
+## Set "Port Mode" to "Host Pipe", and check "Create Pipe";
 ## Finally, enter in "Port/File Path" the name of the pipe file in the host (e.g., /tmp/myvmpipe).
 # If you haven't socat(1) already installed on your host machine, issue the following command: sudo apt-get install socat
 
