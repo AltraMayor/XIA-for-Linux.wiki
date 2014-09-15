@@ -2,12 +2,6 @@ The implementation steps of Linux XIA stack are described below. The roadmap pre
 
 =To be done=
 
-==zFilter Principal==
-Status: started
-
-It is multicast principal that does not keep state per multicast group, but router's neighbors.
-
-
 ==Implementing a video application for XIA==
 Status: started
 
@@ -121,6 +115,11 @@ The idea here is to have connection state, reliable delivery, flow control, and 
 Status: Done
 
 These principals allow Linux XIA to interoperate with IPv4 networks, and Click XIA's variation of U4ID.
+
+==zFilter Principal==
+Status: Done
+
+It is multicast principal that does not keep state per multicast group, but router's neighbors.
 
 
 =Not Priority=
