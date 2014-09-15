@@ -39,9 +39,9 @@ Follow the instructions at the above links to obtain the applications and instal
 
 ==== Host Configuration ====
 
-On the host, we need to create two Linux XIA containers. Navigate to the xlxc directory and issue the following command (assuming the gateway interface of the host is ''eth0''; your gateway interface may be different):
+On the host, we need to create two Linux XIA containers. Navigate to the xlxc directory and issue the following command:
 
- # ruby xlxc-net.rb -n xia -s 2 -t star -i eth0
+ # ruby xlxc-net.rb -n xia -s 2 --create -t star
 
 This creates a linear topology of three XIA hosts, where a container named ''xia0'' is connected to the host via the Ethernet bridge ''xia0br'', and where the host is connected to a container named ''xia1'' via the Ethernet bridge ''xia1br''. Notice that ''xia0'' and ''xia1'' are not on the same LAN or network, so in order for them to communicate, the packets must pass through the host.
 
@@ -49,6 +49,14 @@ We also need to load the appropriate XIA principals (U4ID and XDP):
 
  # modprobe xia_ppal_u4id
  # modprobe xia_ppal_xdp
+
+If you want to view the packets that will be transmitted between the containers, you can use tcpdump on one of the bridge devices to capture the packet traces and then use [https://github.com/AltraMayor/XIA-for-Linux/wiki/Debugging-the-Linux-kernel#Wireshark_with_XIA_support Wireshark] to view them graphically:
+
+ # tcpdump -i xia0br -w u4id_capture.log
+ (follow sections below to send packets; once sent, quit tcpdump using Ctrl + C)
+ # wireshark u4id_capture.log
+
+If you use tcpdump to capture the UDP packets that are sent between the two containers, and if you enable UDP checksum validation in Wireshark, then you may notice that the UDP checksums appear to be incomplete. However, this is due to [http://wiki.wireshark.org/CaptureSetup/Offloading checksum offloading], and is a false error.
 
 ==== Server Container Configuration ====
 
@@ -62,17 +70,17 @@ The next task is to find the IP address of the container. Issue the following co
 
  # ifconfig
 
-This will display the networking configuration of the container; locate the IPv4 address associated with the ''eth0'' interface. For example, this may be 192.168.1.2.
+This will display the networking configuration of the container; locate the IPv4 address associated with the ''eth0'' interface. For example, this may be 10.0.1.2.
 
-Next, add the local U4ID as a tunnel source and destination for this IP address, using the port 0x35d5 (or any other valid port). For example, if the IP address was found to be 192.168.1.2 (with a netmask of 255.255.255.0), this command would be:
+Next, add the local U4ID as a tunnel source and destination for this IP address, using the port 0x35d5 (or any other valid port). For example, if the IP address was found to be 10.0.1.2 (with a netmask of 255.255.255.0), this command would be:
 
- # xip u4id add 192.168.1.2 0x35d5 -tunnel
+ # xip u4id add 10.0.1.2 0x35d5 -tunnel
 
 Finally, create a file server_address.txt that contains the address of the server listening instance. This address will be a DAG consisting of two nodes: a U4ID and an XDP. Recall from the "Design" section above that the U4ID XID format is four bytes for the IP address, followed by two bytes for a port number, followed by fourteen bytes of zeros. Therefore, our example U4ID above combined with an XDP that represents the server instance would be:
 
 '''server_address.txt'''
 
- u4id-c0a8010235d50000000000000000000000000000-1:
+ u4id-0a00010235d50000000000000000000000000000-1:
  xdp-007f4e38904e83634acc7e1340ef7665e3f1f57a-0
 
 We now have a running container, the net-echo application, a U4ID instance in the local routing table, and the address of the server instance. We are now ready to run the net-echo server application:
@@ -89,22 +97,22 @@ We will use ''xia1'' as the host running the echo client. Therefore, start ''xia
 
  # ruby xlxc-start.rb -n xia1            # and log-in as root, as before
 
-Now find the IP address of ''xia1'' using ifconfig as in the previous section. This IP address should be on a different network; for example, it may be 192.168.2.2 (with a netmask of 255.255.255.0). Then add a local U4ID as a tunnel source and destination for this address using the port 0x35d6 (or any other valid port):
+Now find the IP address of ''xia1'' using ifconfig as in the previous section. This IP address should be on a different network; for example, it may be 10.0.2.2 (with a netmask of 255.255.255.0). Then add a local U4ID as a tunnel source and destination for this address using the port 0x35d5 (or any other valid port):
 
- # xip u4id add 192.168.2.2 0x35d6 -tunnel
+ # xip u4id add 10.0.2.2 0x35d5 -tunnel
 
 Finally, create two address files. The first file, server_address.txt, should exactly match the file created in the previous section. The second file, client_address.txt, should contain the address of the echo client. This address will be a DAG consisting of two nodes: a U4ID and an XDP. Our example U4ID above combined with an XDP that represents the client instance would be (note the 'b' at the end of the XDP, whereas the server XDP in server_address.txt contained an 'a' at the end instead):
 
 '''client_address.txt'''
 
- u4id-c0a8020235d60000000000000000000000000000-1:
+ u4id-0a00020235d50000000000000000000000000000-1:
  xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b-0
 
 We now have a running container, the net-echo application, a U4ID instance in the local routing table, and the addresses of the server and client instance. We are now ready to run the net-echo client application:
 
  # ecli datagram xip client_address.txt server_address.txt
 
-We can then enter text strings or files to be echoed.
+We can then enter text strings or files to be echoed. 
 
 ==I4ID==
 
