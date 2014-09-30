@@ -29,7 +29,7 @@ The answer to this question depends on your role. The following paragraphs give 
 Below is a list of features available in Linux XIA. This list does not intend to be exhaustive, neither to suggest that Linux XIA is production ready, but just to give a sense of maturity of the codebase to newcomers. A network stack is a large piece of software, and Linux XIA is still a young project. A short-term [[Roadmap]] is available as well.
 
 * Fully independent network stack. If it were practical to compile a Linux kernel without TCP/IP, XIA would still work;
-* Loading/unloading of principals on-the-fly. This simplifies testing and debugging of principals;
+* Loading/unloading of principals on-the-fly. This simplifies deployment, testing, and debugging of principals;
 * Routing redirects. Routing redirects enables principals to delegate functions to other principals during runtime, that is, code is reused without imposing static dependency between principals. Put another way, no principal is required, so the set of loaded principals is entirely left to the discretion of the owner of the machines;
 * Implemented principals: AD, HID, XDP, Serval, U4ID, and zFilter. AD and HID provide the basic functionality of IP: delivery packets between two machines. XDP and Serval are the first analogues to UDP and TCP, respectively. U4ID enables Linux XIA to interoperate with TCP/IP networks. zFilter brings a form of multicast to Linux XIA;
 * Support for Linux Containers (LXC). Supporting LXC means that Linux XIA is ready for the cloud, and can simulate large deployments. See page [[XIA Linux Containers (XLXC)]] to learn how we have been using LXC to build our experiments;
