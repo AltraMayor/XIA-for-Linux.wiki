@@ -16,7 +16,6 @@ To install the fountain application, a few other tools are necessary to download
 
 Once these are installed, the libraries and applications can be installed:
 
- $ make libs
  $ make
 
 ==Using Fountain==
