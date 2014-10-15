@@ -108,7 +108,7 @@ To go over the following steps, you'll need to open two other terminals.
 
 ==Setting up the first container==
 
-In a new terminal, log into one of the two containers,
+In a new terminal, log into one of the two containers as ''root'',
 create an HID XID for it, assign the new HID XID to the container, and
 save the HID XID to enter it in the routing table of
 the zFilter principal at the host later.
@@ -132,7 +132,7 @@ reaches it to a file with the command:
 
 ==Setting up the second container==
 
-In a new terminal, log into the second container,
+In a new terminal, log into the second container as ''root'',
 create an HID XID for it, assign the new HID XID to the container,
 save the HID XID to enter it in the routing table of
 the zFilter principal at the host later, and
@@ -197,3 +197,6 @@ You should find the following strings in the XIP packets:
  Future Internet Architecture
  Linux XIA: An Interoperable Meta Network Architecture
  Linux XIA: Enabling a crowdsourced future Internet
+
+Please notice that the dump file you will obtain might contain many more packets than the one shown here.
+This is to be expected because the file above was shortened.
