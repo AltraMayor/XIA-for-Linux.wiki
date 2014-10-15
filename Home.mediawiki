@@ -8,7 +8,7 @@ eXpressive Internet Architecture (XIA) is a (meta) network architecture that sup
 
 An overview of our work is available in the [http://youtu.be/3MFCJN9HWbc video]. It was recorded during our visit to Cisco Research Lab in Cambridge, MA on August 26th, 2014. Unfortunately, the video misses the wrap-up section of the presentation because we ran out of memory in the camera. The slides of the presentation are available here: [https://docs.google.com/presentation/d/1OCiw2ahEuLcTohyKJ0UegiBLOeoH0qxJx9U7RnMo4bk/edit?usp=sharing Linux XIA: Enabling a crowdsourced future Internet].
 
-'''Disclaimer''': the video records an informal talk, no one in the audience, or the companies that they represent endorse Linux XIA.
+'''Disclaimer''': the video records an informal talk, no one in the audience, or the companies that they represent, endorse Linux XIA.
 
 [[http://img.youtube.com/vi/3MFCJN9HWbc/0.jpg | link = http://youtu.be/3MFCJN9HWbc]]
 
