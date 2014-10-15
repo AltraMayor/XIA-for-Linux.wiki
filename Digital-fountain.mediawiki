@@ -1,4 +1,4 @@
-A digital fountain application [http://conferences.sigcomm.org/sigcomm/1998/tp/paper05.pdf SIGCOMM '98] is capable of reliably distributing large amounts of data across a network. This page describes the digital fountain application that has been built for XIA.
+A digital fountain application [http://conferences.sigcomm.org/sigcomm/1998/tp/paper05.pdf SIGCOMM '98] is capable of reliably distributing large amounts of data across a network without a feedback channel. This page describes the digital fountain application that has been built for XIA.
 
 ==Obtaining and Compiling Fountain==
 
