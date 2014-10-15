@@ -1,0 +1,34 @@
+A digital fountain application [http://conferences.sigcomm.org/sigcomm/1998/tp/paper05.pdf SIGCOMM '98] is capable of reliably distributing large amounts of data across a network. This page describes the digital fountain application that has been built for XIA.
+
+==Obtaining and Compiling Fountain==
+
+To obtain the source code, issue the following command:
+
+ $ git clone http://github.com/cjdoucette/fountain.git
+
+Then change directory to fountain:
+
+ $ cd fountain
+
+To install the fountain application, a few other tools are necessary to download:
+
+ # apt-get install autoconf libtool ruby1.9.1
+
+Once these are installed, the libraries and applications can be installed:
+
+ $ make libs
+ $ sudo make install
+
+==Using Fountain==
+
+The digital fountain works over XDP in XIA only, so you will need an XIA address file for both the client and server that contain XDP identifiers.
+
+Once the address files have been created, you can encode and serve a file on the server using the spray application:
+
+ $ ruby spray.rb srv_addr_file data_file_path
+
+And you can receive and decode a file using the drink application:
+
+ $ ruby drink.rb cli_addr_file srv_addr_file data_file
+
+==Example==
