@@ -2,8 +2,8 @@ zFilter principal brings a form of multicast to XIA.
 The central idea of the original design is having Bloom filters as
 the network addresses and network interfaces checked against
 these Bloom-filter addresses to decide to which interfaces packets are forwarded.
-The concept was first presented in the paper
-[http://scholar.google.com/scholar?cluster=9779562219101467140 LIPSIN: line speed publish/subscribe inter-networking].
+zFilter was first presented in the paper
+[http://scholar.google.com/scholar?cluster=9779562219101467140 LIPSIN: line speed publish/subscribe inter-networking], and is a key component of the European FIA [http://www.fp7-pursuit.eu/ PURSUIT].
 
 The current zFilter principal implemented in Linux XIA doesn't try to exactly
 mimic the original design, but to shape it as naturally as possible into XIA.
