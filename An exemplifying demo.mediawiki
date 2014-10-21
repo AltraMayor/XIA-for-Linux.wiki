@@ -30,6 +30,7 @@ do it on real machines.
 
 All machines must run a Linux XIA kernel, and
 have xiaconf package installed; see page [[How to install]].
+The server and clients will need the Digital Fountain application; see page [[Digital fountain]].
 The demo requires that Wireshark with XIA extensions is installed on one of the machines
 to inspect the traffic that the demo produces; see page [[Debugging the Linux kernel]].
 The experimenter may prefer to have this Wireshark yet on a fifth machine to keep
@@ -42,7 +43,34 @@ On Ubuntu, tcpdump can be installed with the command:
 
 
 ==Setting the machines up==
+
+Once the machines are connected together, and all the software is in place,
+one has to assign HIDs to each machine, and enumerate the HID associated to each machine as shown below:
+
+ 
+ ### On the server
+ # xip hid new server
+ # xip hid getpub server
+ 
+ ### On the router
+ # xip hid new router
+ # xip hid getpub router
+ 
+ ### On client A
+ # xip hid new client-a
+ # xip hid getpub client-a
+ 
+ ### On client B
+ # xip hid new client-b
+ # xip hid getpub client-b
+
+One only needs to execute the steps above once,
+whereas the steps below are supposed to be executed after a machine is rebooted.
+
+
 ===Server===
+
+
 ===Router===
 ===Client A===
 ===Client B===
