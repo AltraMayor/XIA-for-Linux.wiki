@@ -27,3 +27,9 @@ The machines should be put together following the following topology:
 One can adapt this demo to run on virtual machines, but given that
 the intention is to present this demo in public, we have chosen to
 do it on real machines.
+
+==Setting the machines up==
+===Server===
+===Router===
+===Client A===
+===Client B===
