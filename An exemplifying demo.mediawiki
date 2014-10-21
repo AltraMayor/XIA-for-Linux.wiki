@@ -33,3 +33,5 @@ do it on real machines.
 ===Router===
 ===Client A===
 ===Client B===
+
+==Performing the demo==
