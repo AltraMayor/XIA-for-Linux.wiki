@@ -16,3 +16,14 @@ see page [[Digital fountain]].
 Any viable future Internet must interoperate with TCP/IP to lever all
 the infrastructure already deployed.
 To this end, our demo uses U4ID principal; see more about it on page [[4ID principals]].
+
+==Requirements==
+
+This demo requires three machines with a network card, and
+one machine with three network cards.
+The former machines will be hosts, whereas the latter a router.
+The machines should be put together following the following topology:
+[[images/int-demo/int-demo-1.png]]
+One can adapt this demo to run on virtual machines, but given that
+the intention is to present this demo in public, we have chosen to
+do it on real machines.
