@@ -28,6 +28,19 @@ One can adapt this demo to run on virtual machines, but given that
 the intention is to present this demo in public, we have chosen to
 do it on real machines.
 
+All machines must run a Linux XIA kernel, and
+have xiaconf package installed; see page [[How to install]].
+The demo requires that Wireshark with XIA extensions is installed on one of the machines
+to inspect the traffic that the demo produces; see page [[Debugging the Linux kernel]].
+The experimenter may prefer to have this Wireshark yet on a fifth machine to keep
+the demo isolated.
+The demo also requires tcpdump(8) on the router, but it is a good idea to
+have it installed on all machines to help with troubleshooting.
+On Ubuntu, tcpdump can be installed with the command:
+
+ $ sudo apt-get install tcpdump
+
+
 ==Setting the machines up==
 ===Server===
 ===Router===
