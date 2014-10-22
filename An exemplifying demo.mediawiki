@@ -86,9 +86,13 @@ each reboot.
 ===Server===
 
 The server will use principals XDP, U4ID, and zFilter.
+XDP will create the packets,
+U4ID will encapsulate the XIP packets into IP/UDP payloads, and
+zFilter will redirect to U4ID in the second part of the demo.
 
-All the commands below should be executed as root:
-
+The commands below set up the IP stack, load the XIA stack, and
+populate the routing table of XIA.
+All commands must be executed as root:
  
  # Set up IP stack
  ifconfig eth0 10.2.71.1 netmask 255.255.255.252 \
@@ -109,7 +113,13 @@ All the commands below should be executed as root:
 ===Router===
 
 The server will use principals HID, U4ID, and zFilter.
+HID will forward the packets to the intend neighbor,
+U4ID will de-encapsulate the IP packets and handle the XIP packets to the XIA stack, and
+zFilter will redirect to HID.
 
+The commands below set up the IP stack, load the XIA stack, and
+populate the routing table of XIA.
+All commands must be executed as root:
  
  # Set up IP stack
  ifconfig eth0 10.2.71.2 netmask 255.255.255.252 \
@@ -133,12 +143,18 @@ Once the router is set up, one can test
 the IP link between server and router as follows:
 
  ping 10.2.71.1
-
+TODO: sample output.
 
 ===Client A===
 
-Client A will use principals XDP, HID, and zFilter.
+The server will use principals XDP, HID, and zFilter.
+XDP will deliver the packets,
+HID will receive the packets from the neighbors (i.e. the router), and
+zFilter will redirect to XDP in the second part of the demo.
 
+The commands below load the XIA stack, and
+populate the routing table of XIA.
+All commands must be executed as root:
  
  # Loading XIA stack
  modprobe xia
@@ -154,8 +170,14 @@ Client A will use principals XDP, HID, and zFilter.
 
 ===Client B===
 
-Client A will use principals XDP, HID, and zFilter.
+The server will use principals XDP, HID, and zFilter.
+XDP will deliver the packets,
+HID will receive the packets from the neighbors (i.e. the router), and
+zFilter will redirect to XDP in the second part of the demo.
 
+The commands below load the XIA stack, and
+populate the routing table of XIA.
+All commands must be executed as root:
  
  # Loading XIA stack
  modprobe xia
@@ -168,9 +190,14 @@ Client A will use principals XDP, HID, and zFilter.
  xip zf addroute 0010000000000000000000000000000000000000 \
  gw xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b
 
-TODO: Quick test HID, on the router, check neighbors.
+Once the router and clients are set up, one can test
+the XIP links between router and clients running
+the following command '''on the router''':
 
  xip hid showneighs
+TODO: sample output.
+
+The command above must list the HID XIDs of both client A and B.
 
 
 ==Performing the demo==
