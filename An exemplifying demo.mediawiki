@@ -91,7 +91,8 @@ All the commands below should be executed as root:
 
  
  # Set up IP stack
- ifconfig eth0 10.2.71.1 netmask 255.255.255.252 broadcast 10.2.71.3
+ ifconfig eth0 10.2.71.1 netmask 255.255.255.252 \
+ broadcast 10.2.71.3
  
  # Loading XIA stack
  modprobe xia
@@ -111,7 +112,8 @@ The server will use principals HID, U4ID, and zFilter.
 
  
  # Set up IP stack
- ifconfig eth0 10.2.71.2 netmask 255.255.255.252 broadcast 10.2.71.3
+ ifconfig eth0 10.2.71.2 netmask 255.255.255.252 \
+ broadcast 10.2.71.3
  
  # Loading XIA stack
  modprobe xia
