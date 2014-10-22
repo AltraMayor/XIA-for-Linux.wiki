@@ -39,8 +39,82 @@ Below is a list of features available in Linux XIA. This list does not intend to
 
 =How do I get started?=
 
-The following pages describe [[How to install]] and [[How to set up]] Linux XIA. If you prefer to download a virtual machine ready for development, check out page [[Setting up an XIA development environment]]. After installing Linux XIA, the page [[Testing XIA with an echo server]] shows you how to run an echo server. Common questions are answered at page [[FAQ]]. If you are ready to code, you'll want to read [[How to write a principal]], [[Debugging the Linux kernel]], and [[XIA Linux Containers (XLXC)]].
+The first two challenges you will find to get started on Linux XIA are
+(1) wrapping your mind around XIA, and
+(2) getting acquainted to our codebase and tools.
 
-More content is available in the box "Pages" on the right of this page.
+The first challenge emerges from the fact that XIA is not an incremental step
+from TCP/IP, but a leap.
+You can try to understand XIA using the schemas (word borrowed from psychology,
+think of it as mental models) you use to understand TCP/IP.
+However, until you understand TCP/IP from XIA's perspective,
+you will be hindered in XIA.
+You can overcome the first challenge reading as much as you can the content
+provided on this wiki.
+Start reading the things you find most interesting, then look for content
+that answers the questions that will emerge.
+Repeat this strategy until you feel comfortable with diving into any direction.
 
-Join us at Google Groups [http://groups.google.com/group/linux-xia Linux XIA] to stay in sync with the project and discuss your ideas.
+The second challenge may seem scarier to those without experience with
+kernel development, but this challenge is actually about having fun!
+Moreover, our network stack is already quite functional, so you do not need to
+write kernel code to get moving.
+To help you get focused on a reasonable initial goal,
+reproduce one of the two experiments documented in these pages:
+[[4ID principals]], and [[zFilter principal]].
+
+Those experiments allow you to easily put your full name in the payload of
+XIP packets.
+Save the dump file that holds the your-full-name packet, and
+add the number of this packet (first column shown by Wireshark) in
+the name of the dump file.
+You can use this file to show us, or someone else, that you have reproduced
+those experiments.
+
+Alternating between these two challenges helps.
+Got stuck in a step of an experiment? Put it aside and read more stuff on
+the wiki.
+Things are getting to abstract? Go back to the experiment, or
+try another experiment.
+Gauge yourself as you go; if you are not having fun, something is wrong!
+
+Did you get so stuck that you are not making progress toward addressing
+any of the two challenges? Or, do you want to follow our discussions?
+Join us at Google Groups [http://groups.google.com/group/linux-xia Linux XIA]
+to stay in sync with the project, ask questions, and discuss your ideas.
+
+If you live in Boston, attend our weekly meetings at
+[http://www.bu.edu/hic/directions/ Hariri Institute] on Mondays at 10am.
+We meet most weeks, but not all, you can check when the next meeting is, and
+agenda for that day reading our mailing list cited above.
+Please announce yourself on the mailing list before you come,
+so we can grant access to the institute.
+
+In case there is demand, we can have a Google Hangout for our meetings.
+But please notice that this adds a burden on our side, so we are only going
+to do it, and keep it if there is consistent participation on the hangout.
+If you are interested on that, send an e-mail to the mailing list.
+
+While you are getting started in Linux XIA, write down your questions,
+ideas, and suggestions.
+When you find or figure out the answer to one of your questions,
+or obtain it from someone else, add it to your log book.
+We would be happy to include your questions and answers in our [[FAQ]] page.
+Your ideas and suggestions to improve this wiki or any other component of
+this project is also welcome.
+
+All pages of this wiki are listed in the box "Pages" on the right corner of
+this page.
+The following pages describe [[How to install]] and [[How to set up]] Linux XIA.
+If you prefer to download a virtual machine ready for development,
+check out page [[Setting up an XIA development environment]].
+After installing Linux XIA, the page [[Testing XIA with an echo server]] shows
+you how to run an echo server.
+If you are ready to code, you'll want to read [[How to write a principal]],
+[[Debugging the Linux kernel]], and [[XIA Linux Containers (XLXC)]].
+Unless there is a clear reason for writing C code in a coding style other than
+the one used in the Linux kernel, please follow Linux's coding style.
+You find the description of this style
+[https://github.com/AltraMayor/XIA-for-Linux/blob/xia/Documentation/CodingStyle here].
+
+Finally, welcome on board!
