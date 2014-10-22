@@ -170,6 +170,8 @@ Client A will use principals XDP, HID, and zFilter.
 
 TODO: Quick test HID, on the router, check neighbors.
 
+ xip hid showneighs
+
 
 ==Performing the demo==
 
