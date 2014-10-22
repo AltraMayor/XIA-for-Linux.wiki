@@ -202,4 +202,8 @@ The command above must list the HID XIDs of both client A and B.
 
 ==Performing the demo==
 
-TODO:  # tcpdump -i eth0 -w con0.dump
+TODO: Install Digital Fountain.
+TODO: Describe demo.
+TODO: Describe addresses.
+TODO: # tcpdump -i eth0 -w con0.dump
+TODO: Repeat the demo with single-XID address.
