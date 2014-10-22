@@ -51,19 +51,39 @@ one has to assign HIDs to each machine, and enumerate the HID associated to each
  ### On the server
  # xip hid new server
  # xip hid getpub server
+ hid-675597dac83a795358aeb92c96ec4a8c39908b72
+ 
+ -----BEGIN PUBLIC KEY-----
+ OMMITED
+ -----END PUBLIC KEY-----
  
  ### On the router
  # xip hid new router
  # xip hid getpub router
+ hid-eefa98af7649d454b9f2b704012c307ced00f87a 
+ 
+ -----BEGIN PUBLIC KEY-----
+ OMMITED
+ -----END PUBLIC KEY-----
  
  ### On client A
  # xip hid new client-a
  # xip hid getpub client-a
+ hid-4a17e52f5dcc9dbadf15497a52b6f3a214616cff
+ 
+ -----BEGIN PUBLIC KEY-----
+ OMMITED
+ -----END PUBLIC KEY-----
  
  ### On client B
  # xip hid new client-b
  # xip hid getpub client-b
-
+ hid-897f3aa1bb04ad9fd4022ce33678ba9accc83f3e
+ 
+ -----BEGIN PUBLIC KEY-----
+ OMMITED
+ -----END PUBLIC KEY-----
+ 
 One only needs to execute the steps above once,
 whereas the steps below are supposed to be executed after a machine is rebooted.
 
