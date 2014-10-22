@@ -48,15 +48,6 @@ Once the machines are connected together, and all the software is in place,
 one has to assign HIDs to each machine, and enumerate the HID associated to each machine as shown below:
 
  
- ### On the server
- # xip hid new server
- # xip hid getpub server
- hid-675597dac83a795358aeb92c96ec4a8c39908b72
- 
- -----BEGIN PUBLIC KEY-----
- OMMITED
- -----END PUBLIC KEY-----
- 
  ### On the router
  # xip hid new router
  # xip hid getpub router
@@ -84,15 +75,70 @@ one has to assign HIDs to each machine, and enumerate the HID associated to each
  OMMITED
  -----END PUBLIC KEY-----
  
-One only needs to execute the steps above once,
-whereas the steps below are supposed to be executed after a machine is rebooted.
+Notice that the commands above do not assign an HID XID to the server
+since the server is not attached to an XIA network directly.
+
+One only needs to execute the steps of this section once,
+whereas the steps in the following sections are supposed to be executed after
+each reboot.
 
 
 ===Server===
 
+The server will use principals XDP, U4ID, and zFilter.
+
+All the commands below should be executed as root:
+
+TODO: Set IP address 10.2.71.1/30 on eth0
+
+ modprobe xia
+ modprobe xia_ppal_xdp
+ modprobe xia_ppal_u4id
+ modprobe xia_ppal_zf
+
+TODO: Add routes.
+
 
 ===Router===
+
+The server will use principals HID, U4ID, and zFilter.
+
+TODO: Set IP address 10.2.71.2/30 on eth0
+
+ modprobe xia
+ modprobe xia_ppal_hid
+ modprobe xia_ppal_u4id
+ modprobe xia_ppal_zf
+
+TODO: Add routes.
+
+TODO: Quick test IP ping the server.
+
+
 ===Client A===
+
+Client A will use principals XDP, HID, and zFilter.
+
+ modprobe xia
+ modprobe xia_ppal_xdp
+ modprobe xia_ppal_hid
+ modprobe xia_ppal_zf
+
+TODO: Add routes.
+
+
 ===Client B===
+
+Client A will use principals XDP, HID, and zFilter.
+
+ modprobe xia
+ modprobe xia_ppal_xdp
+ modprobe xia_ppal_hid
+ modprobe xia_ppal_zf
+
+TODO: Add routes.
+
+TODO: Quick test HID, on the router, check neighbors.
+
 
 ==Performing the demo==
