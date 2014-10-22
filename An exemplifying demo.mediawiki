@@ -89,8 +89,9 @@ The server will use principals XDP, U4ID, and zFilter.
 
 All the commands below should be executed as root:
 
-TODO: Set IP address 10.2.71.1/30 on eth0
-
+ 
+ # Set up IP stack
+ ifconfig eth0 10.2.71.1 netmask 255.255.255.252 broadcast 10.2.71.3
  
  # Loading XIA stack
  modprobe xia
@@ -108,8 +109,9 @@ TODO: Set IP address 10.2.71.1/30 on eth0
 
 The server will use principals HID, U4ID, and zFilter.
 
-TODO: Set IP address 10.2.71.2/30 on eth0
-
+ 
+ # Set up IP stack
+ ifconfig eth0 10.2.71.2 netmask 255.255.255.252 broadcast 10.2.71.3
  
  # Loading XIA stack
  modprobe xia
@@ -125,7 +127,10 @@ TODO: Set IP address 10.2.71.2/30 on eth0
  xip zf addroute 0010000000000000000000000000000000000000 \
  gw hid-897f3aa1bb04ad9fd4022ce33678ba9accc83f3e
 
-TODO: Quick test IP ping the server.
+Once the router is set up, one can test
+the IP link between server and router as follows:
+
+ ping 10.2.71.1
 
 
 ===Client A===
