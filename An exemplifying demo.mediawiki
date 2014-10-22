@@ -91,12 +91,17 @@ All the commands below should be executed as root:
 
 TODO: Set IP address 10.2.71.1/30 on eth0
 
+ 
+ # Loading XIA stack
  modprobe xia
  modprobe xia_ppal_xdp
  modprobe xia_ppal_u4id
  modprobe xia_ppal_zf
-
-TODO: Add routes.
+ 
+ # Populating routing table
+ xip u4id add 10.2.71.1 0xc3d7 -tunnel
+ xip zf addroute 1000000000000000000000000000000000000000 \
+ gw u4id-0a024801c3d70000000000000000000000000000
 
 
 ===Router===
@@ -105,12 +110,20 @@ The server will use principals HID, U4ID, and zFilter.
 
 TODO: Set IP address 10.2.71.2/30 on eth0
 
+ 
+ # Loading XIA stack
  modprobe xia
  modprobe xia_ppal_hid
  modprobe xia_ppal_u4id
  modprobe xia_ppal_zf
-
-TODO: Add routes.
+ 
+ # Populating routing table
+ xip hid addaddr router
+ xip u4id add 10.2.71.2 0xc3d7
+ xip zf addroute 0100000000000000000000000000000000000000 \
+ gw hid-4a17e52f5dcc9dbadf15497a52b6f3a214616cff
+ xip zf addroute 0010000000000000000000000000000000000000 \
+ gw hid-897f3aa1bb04ad9fd4022ce33678ba9accc83f3e
 
 TODO: Quick test IP ping the server.
 
@@ -119,26 +132,38 @@ TODO: Quick test IP ping the server.
 
 Client A will use principals XDP, HID, and zFilter.
 
+ 
+ # Loading XIA stack
  modprobe xia
  modprobe xia_ppal_xdp
  modprobe xia_ppal_hid
  modprobe xia_ppal_zf
-
-TODO: Add routes.
+ 
+ # Populating routing table
+ xip hid addaddr client-a
+ xip zf addroute 0100000000000000000000000000000000000000 \
+ gw xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b
 
 
 ===Client B===
 
 Client A will use principals XDP, HID, and zFilter.
 
+ 
+ # Loading XIA stack
  modprobe xia
  modprobe xia_ppal_xdp
  modprobe xia_ppal_hid
  modprobe xia_ppal_zf
-
-TODO: Add routes.
+ 
+ # Populating routing table
+ xip hid addaddr client-b
+ xip zf addroute 0010000000000000000000000000000000000000 \
+ gw xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b
 
 TODO: Quick test HID, on the router, check neighbors.
 
 
 ==Performing the demo==
+
+TODO:  # tcpdump -i eth0 -w con0.dump
