@@ -283,6 +283,35 @@ At the clients, XIP delivers each packet to the socket associated to the XDP XID
 the destination address.
 The above steps are repeated to each packet that the digital fountain sends to clients.
 
+In order to run the demo, run the following command on each client respectively:
+ 
+ # On client A
+ ruby drink.rb client-bind-addr file-on-client-a
+ 
+ # On client B
+ ruby drink.rb client-bind-addr file-on-client-b
+
+Finally, to send the file, run the following command on the server:
+
+ ruby spray.rb server-bind-addr server-dst-addr-v1 data_file_path
+
+Replace <CODE>data_file_path</CODE> with any file you want to transmit.
+A suggestion is to video tape the audience with a smartphone, and
+transmit this file.
+
+One can easily verify that the file was successfully received at the clients
+comparing the SHA1 hash of the files.
+Use the following commands to obtain the hashes:
+ 
+ # On the server
+ sha1sum data_file_path
+ 
+ # On client A
+ sha1sum decoded/file-on-client-a
+ 
+ # On client B
+ sha1sum decoded/file-on-client-b
+
 The packets that cross the wires can be analyzed in Wireshark running each of the following
 commands on different terminals on the router as root:
 
