@@ -333,3 +333,11 @@ The result must be same because the zFilter XID in server-dst-addr-v2
 (1) routing redirects to the U4ID XID used in server-dst-addr-v1 at the server,
 (2) follows the same steps of the experiment in the first part of this demo at the router, and
 (3) routing redirects to the XDP XID of the clients at each client.
+
+This demo is complex and, as such, full of details.
+One trying to navigate all these details will find guidance to go through the details
+if one works out the answer of the following question:
+when is the last-node pointer updated throughout the demo?
+Our suggestion is to first answer this question using only your understand of XIA, and
+checking if your understanding is correct looking into the dump files.
+The correct answer is not trivial.
