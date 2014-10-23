@@ -98,10 +98,21 @@ On the server, create the following address files:
 '''server-dst-addr-v2'''
  zf-1110000000000000000000000000000000000000-0
 
+The address server-bind-addr is just the XDP XID to which the digital fountain server will bind.
+The address server-dst-addr-v1 is the canonical "iterative refinement" addressing style of
+the chain of XIDs: U4ID, zFilter, and XDP; see page [[XIA 101]] to review this addressing style.
+Finally, address server-dst-addr-v2 is a single zFilter XID that includes
+the IP link from the server to the router,
+all other links present in the zFilter XID of address server-dst-addr-v1, and
+the clients' XDP XID.
+
 On the clients, create the following address file:
 
 '''client-bind-addr'''
  xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b-0
+
+The address server-dst-addr-v2 is just an XDP XID
+to which the digital fountain clients will bind.
 
 One only needs to execute the steps of this section once,
 whereas the steps in the following sections are supposed to be executed after
@@ -252,8 +263,9 @@ like the example below:
 
 ==Performing the demo==
 
-TODO: Install Digital Fountain.
+This demo consists of multicasting a file from the server to the clients
+leveraging technologies that have not been designed to interoperate.
+
 TODO: Describe demo.
-TODO: Describe addresses.
 TODO: # tcpdump -i eth0 -w con0.dump
 TODO: Repeat the demo with single-XID address.
