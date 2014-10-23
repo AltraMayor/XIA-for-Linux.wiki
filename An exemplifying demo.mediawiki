@@ -341,3 +341,30 @@ when is the last-node pointer updated throughout the demo?
 Our suggestion is to first answer this question using only your understand of XIA, and
 checking if your understanding is correct looking into the dump files.
 The correct answer is not trivial.
+
+
+==Conclusions==
+
+The exemplifying demo described on this page shows two important facts:
+(1) XIA can embed other network architectures, and
+(2) XIA promotes interoperability among its principals.
+The first fact makes concrete the component of our view that asks for
+"embracing old and new technologies".
+The old technologies are TCP/IP and Digital fountain,
+whereas the new ones are zFilter and XIA itself.
+
+The second fact highlights what we expect to become a great source
+of value in XIA: principal interoperability.
+Interoperability enables principals to focus on the things they do best,
+and to delegate everything else to other principals.
+This creates a network effect in which a principal, when deployed, can add
+value to the whole network not only for adding a new function, but
+also for increasing the value of the other already deployed principals.
+For example, adding U4ID principal in an XIA network which already has
+principals zFilter, HID, and XDP already deployed,
+leverages the infrastructure allocated to the TCP/IP internet, and
+adds value to all the other principals that gain more opportunities to be used.
+
+In conclusion, Linux XIA provides a level-playing field that enables
+all Internet stakeholders to crowdsource the future Internet.
+The ball is in your court.
