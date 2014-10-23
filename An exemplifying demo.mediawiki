@@ -265,7 +265,11 @@ like the example below:
 
 This demo consists of multicasting a file from the server to the clients
 leveraging technologies that have not been designed to interoperate.
-The following figure summarizes the entire demo:
+The demo consists of two parts.
+The first part, entirely summarized in the figure below,
+uses a vanilla XIP Address to reach the clients,
+whereas the second part precisely repeats the whole experiment with
+the shortest XIP address possible (i.e. the entry node and a single XID).
 [[images/int-demo/int-demo-2.png]]
 
 At step 1, the fountain application sends an XIP packet whose destination address is
@@ -323,4 +327,9 @@ At the end of the demo, files eth1.dump and eth2.dump should be about the same s
 whereas eth0.dump should be bigger due to the extra IP and UDP headers.
 Nevertheless, the number of packets in each dump file should be about the same.
 
-TODO: Repeat the demo with single-XID address.
+The second part ot the demo consists in repeating
+all steps above using address file server-dst-addr-v2 instead of file server-dst-addr-v1.
+The result must be same because the zFilter XID in server-dst-addr-v2
+(1) routing redirects to the U4ID XID used in server-dst-addr-v1 at the server,
+(2) follows the same steps of the experiment in the first part of this demo at the router, and
+(3) routing redirects to the XDP XID of the clients at each client.
