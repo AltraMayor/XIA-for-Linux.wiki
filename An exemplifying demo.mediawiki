@@ -78,6 +78,31 @@ one has to assign HIDs to each machine, and enumerate the HID associated to each
 Notice that the commands above do not assign an HID XID to the server
 since the server is not attached to an XIA network directly.
 
+The next step is to install the digital fountain application
+on the server and clients A and B, and create the address files
+that will be used during the demo.
+The page [[Digital fountain]] describes
+how to install the digital fountain application;
+please repeat those steps on the server and clients.
+
+On the server, create the following address files:
+
+'''server-bind-addr.txt'''
+ xdp-007f4e38904e83634acc7e1340ef7665e3f1f57a-0
+
+'''server-dst-addr-v1.txt'''
+ u4id-0a024802c3d70000000000000000000000000000-21:
+ zf-0110000000000000000000000000000000000000-2:
+ xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b-210
+
+'''server-dst-addr-v2.txt'''
+ zf-1110000000000000000000000000000000000000-0
+
+On the clients, create the following address file:
+
+'''client-bind-addr.txt'''
+ xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b-0
+
 One only needs to execute the steps of this section once,
 whereas the steps in the following sections are supposed to be executed after
 each reboot.
