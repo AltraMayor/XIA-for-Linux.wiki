@@ -134,6 +134,11 @@ All commands must be executed as root:
  xip zf addroute 1000000000000000000000000000000000000000 \
  gw u4id-0a024802c3d70000000000000000000000000000
 
+'''Warning:''' if you are running a DHCP client on your machine, make sure that
+it will not remove the address just associated to eth0.
+You can either disable the DHCP client, or use one of the options that
+Linux offers to set a static address to an interface.
+
 
 ===Router===
 
