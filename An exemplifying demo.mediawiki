@@ -281,6 +281,17 @@ using the zFilter XID of the address.
 zFilter principal duplicate the original XIP packet and send each copy to client A and B; step 5.
 At the clients, XIP delivers each packet to the socket associated to the XDP XID in
 the destination address.
+The above steps are repeated to each packet that the digital fountain sends to clients.
 
-TODO: # tcpdump -i eth0 -w con0.dump
+The packets that cross the wires can be analyzed in Wireshark running each of the following
+commands on different terminals on the router as root:
+
+ tcpdump -i eth0 -w eth0.dump
+ tcpdump -i eth0 -w eth1.dump
+ tcpdump -i eth0 -w eth2.dump
+
+At the end of the demo, files eth1.dump and eth2.dump should be about the same size,
+whereas eth0.dump should be bigger due to the extra IP and UDP headers.
+Nevertheless, the number of packets in each dump file should be about the same.
+
 TODO: Repeat the demo with single-XID address.
