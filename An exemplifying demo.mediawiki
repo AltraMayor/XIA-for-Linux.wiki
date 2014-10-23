@@ -138,6 +138,7 @@ All commands must be executed as root:
 it will not remove the address just associated to eth0.
 You can either disable the DHCP client, or use one of the options that
 Linux offers to set a static address to an interface.
+The same applies to the IP address set '''on the router.'''
 
 
 ===Router===
@@ -238,7 +239,7 @@ the following command '''on the router''':
  xip hid showneighs
 
 The command above must list the HID XIDs of both client A and B
-like in the example below:
+like the example below:
  
  to hid-4a17e52f5dcc9dbadf15497a52b6f3a214616cff
  lladdr: 00:90:f5:c6:44:5b	dev: eth2
