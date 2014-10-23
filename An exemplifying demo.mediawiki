@@ -107,7 +107,7 @@ All commands must be executed as root:
  # Populating routing table
  xip u4id add 10.2.71.1 0xc3d7 -tunnel
  xip zf addroute 1000000000000000000000000000000000000000 \
- gw u4id-0a024801c3d70000000000000000000000000000
+ gw u4id-0a024802c3d70000000000000000000000000000
 
 
 ===Router===
