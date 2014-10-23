@@ -265,7 +265,22 @@ like the example below:
 
 This demo consists of multicasting a file from the server to the clients
 leveraging technologies that have not been designed to interoperate.
+The following figure summarizes the entire demo:
+[[images/int-demo/int-demo-2.png]]
 
-TODO: Describe demo.
+At step 1, the fountain application sends an XIP packet whose destination address is
+the one contained in the address file server-dst-addr-v1.
+Step 2 starts when XIP evaluates the destination address, and transfer control to principal U4ID.
+U4ID principal encapsulates the packet and handles it to TCP/IP stack, which, in turn,
+sends the packet to the router; step 3.
+
+When the packet arrives at the router, TCP/IP receives it and handles the packet U4ID principal.
+U4ID drops the IP and UDP headers, and handles the XIP packet to XIP; step 4.
+Evaluating the destination address, the XIP running at the router decides to forward the packet
+using the zFilter XID of the address.
+zFilter principal duplicate the original XIP packet and send each copy to client A and B; step 5.
+At the clients, XIP delivers each packet to the socket associated to the XDP XID in
+the destination address.
+
 TODO: # tcpdump -i eth0 -w con0.dump
 TODO: Repeat the demo with single-XID address.
