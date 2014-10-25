@@ -290,10 +290,10 @@ The above steps are repeated to each packet that the digital fountain sends to c
 In order to run the demo, run the following command on each client respectively:
  
  # On client A
- ruby drink.rb client-bind-addr file-on-client-a
+ ruby drink.rb client-bind-addr
  
  # On client B
- ruby drink.rb client-bind-addr file-on-client-b
+ ruby drink.rb client-bind-addr
 
 Finally, to send the file, run the following command on the server:
 
@@ -311,10 +311,10 @@ Use the following commands to obtain the hashes:
  sha1sum data_file_path
  
  # On client A
- sha1sum decoded/file-on-client-a
+ sha1sum decoded/file-sent
  
  # On client B
- sha1sum decoded/file-on-client-b
+ sha1sum decoded/file-sent
 
 The packets that cross the wires can be analyzed in Wireshark running each of the following
 commands on different terminals on the router as root:
