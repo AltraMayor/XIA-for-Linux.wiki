@@ -287,12 +287,8 @@ At the clients, XIP delivers each packet to the socket associated to the XDP XID
 the destination address.
 The above steps are repeated to each packet that the digital fountain sends to clients.
 
-In order to run the demo, run the following command on each client respectively:
- 
- # On client A
- ruby drink.rb client-bind-addr
- 
- # On client B
+In order to run the demo, run the following command on each client:
+
  ruby drink.rb client-bind-addr
 
 Finally, to send the file, run the following command on the server:
