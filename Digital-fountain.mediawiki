@@ -20,35 +20,37 @@ Once these are installed, the libraries and applications can be installed:
 
 ==Using Fountain==
 
-The digital fountain works over XDP in XIA only, so you will need an XIA address file for both the client and server that contain XDP identifiers.
+The digital fountain works over XDP in XIA only. Three addresses are needed: one on the server for binding to a socket (typically just a single XDP node), one on the client for binding to a socket (typically just a single XDP node), and one the represents the address between the server and client.
 
-Once the address files have been created, you can encode and serve a file on the server using the spray application:
+Once the address files have been created, you can open a listening socket on the client to receive ("drink") from the fountain and decode in the following way:
 
- $ ruby spray.rb srv_addr_file data_file_path
+ $ ruby drink.rb client-bind-addr
 
-And you can receive and decode a file using the drink application:
+And you can encode and send ("spray") a file using the fountain from the server in the following way:
 
- $ ruby drink.rb cli_addr_file srv_addr_file data_file
+ $ ruby spray.rb server-bind-addr server-dst-addr path_to_file
 
 ==Example==
 
-Currently the fountain application cannot work on XIA Linux containers (XLXC), but it can work on real hardware and using virtual machines. The example below uses two Ubuntu 14.04 VMs running in an internal network using VirtualBox.
+This example will demonstrate how to use the digital fountain across two hosts on the same LAN. Currently the fountain application cannot work on XIA Linux containers (XLXC), but it can work on real hardware and using virtual machines. The example below uses two Ubuntu 14.04 VMs running in an internal network using VirtualBox.
 
 On both machines, load the HID and XDP principals:
 
  # modprobe xia_ppal_hid
  # modprobe xia_ppal_xdp
 
-Also on both machines, create and add HIDs following the instructions of the [https://github.com/AltraMayor/XIA-for-Linux/wiki/How-to-set-up How to set up] page. We need to create two files based on these HIDs -- one for the server address and one for the client address. For example, say that the server machine's HID is hid-57ebfead7b1e82b31badf53d8526bdee7fd355e4 and the client machine's HID is hid-b8879d56b41e81c574f321162bce1d0675c03bcf. Then the following file should be stored on the server:
+Also on both machines, create and add HIDs following the instructions of the [https://github.com/AltraMayor/XIA-for-Linux/wiki/How-to-set-up How to set up] page. For the purposes of this demonstration, say that the server machine's HID is hid-57ebfead7b1e82b31badf53d8526bdee7fd355e4 and the client machine's HID is hid-b8879d56b41e81c574f321162bce1d0675c03bcf. Then the server should have the following two address files (one for binding to a socket and one for sending to the client):
 
-'''server_address.txt'''
- hid-57ebfead7b1e82b31badf53d8526bdee7fd355e4-1:
+'''server-bind-addr'''
  xdp-007f4e38904e83634acc7e1340ef7665e3f1f57a-0
 
-The client machine should also have a copy of server_address.txt, and should also have a file for its own address:
-
-'''client_address.txt'''
+'''server-dst-addr'''
  hid-b8879d56b41e81c574f321162bce1d0675c03bcf-1:
+ xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b-0
+
+The client should have the following address file (for binding to a socket):
+
+'''client-bind-addr'''
  xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b-0
 
 The server also needs a file to send. A random 1MB file can be generated with the following command on the server:
@@ -56,15 +58,15 @@ The server also needs a file to send. A random 1MB file can be generated with th
  $ mkdir samples
  $ dd if=/dev/urandom of=samples/random.bin bs=1 count=1MB
 
-To encode and serve ("spray") this file, the following command can be run on the server:
+To open a socket, receive ("drink"), and decode this file, the following command can be run on the client:
 
- $ ruby spray.rb server_address.txt samples/random.bin
+ $ ruby drink.rb client-bind-addr
 
-To request, receive ("drink"), and decode this file, the following command can be run on the client:
+To encode and send ("spray") this file, the following command can be run on the server:
 
- $ ruby drink.rb client_address.txt server_address.txt random.bin
+ $ ruby spray.rb server-bind-addr server-dst-addr samples/random.bin
 
-The file will then be stored in decoded/random.bin on the client machine. To verify that it is the correct file, you can use the cksum command:
+The file will then be stored in decoded/random.bin on the client machine (in general, the client will copy the filename up to 17 bytes and will truncate the rest). To verify that it is the correct file, you can use the <code>cksum</code> command:
 
  $ cksum decoded/random.bin
 
