@@ -66,7 +66,7 @@ To encode and send ("spray") this file, the following command can be run on the 
 
  $ ruby spray.rb server-bind-addr server-dst-addr samples/random.bin
 
-The file will then be stored in decoded/random.bin on the client machine (in general, the client will copy the filename up to 17 bytes and will truncate the rest). To verify that it is the correct file, you can use the <code>cksum</code> command:
+The file will then be stored in decoded/random.bin on the client machine (in general, the client will copy the filename up to 18 bytes and will truncate the rest). To verify that it is the correct file, you can use the <code>cksum</code> command:
 
  $ cksum decoded/random.bin
 
