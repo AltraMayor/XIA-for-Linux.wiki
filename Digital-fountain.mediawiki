@@ -14,9 +14,12 @@ To install the fountain application, a few other tools are necessary to download
 
  # apt-get install autoconf libtool ruby1.9.1
 
-Once these are installed, the libraries and applications can be installed:
+Once these are installed, the application can be built and the libraries can be installed:
 
- $ make
+ $ make all
+ $ make install
+
+Note that this is a somewhat unconventional use of <code>make all</code> and <code>make install</code>, since only the libraries that implement Galois Field arithmetic and matrix operations are installed. Eventually, the digital fountain Ruby files will be replaced with executables that can also be installed.
 
 ==Using Fountain==
 
