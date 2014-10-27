@@ -111,7 +111,7 @@ On the clients, create the following address file:
 '''client-bind-addr'''
  xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b-0
 
-The address server-dst-addr-v2 is just an XDP XID
+The address clind-bind-addr is just an XDP XID
 to which the digital fountain clients will bind.
 
 One only needs to execute the steps of this section once,
