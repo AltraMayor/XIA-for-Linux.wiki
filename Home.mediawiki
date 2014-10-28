@@ -117,4 +117,4 @@ the one used in the Linux kernel, please follow Linux's coding style.
 You find the description of this style
 [https://github.com/AltraMayor/XIA-for-Linux/blob/xia/Documentation/CodingStyle here].
 
-Finally, welcome on board!
+Finally, welcome aboard!
