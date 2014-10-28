@@ -91,7 +91,7 @@ On the server, create the following address files:
  xdp-007f4e38904e83634acc7e1340ef7665e3f1f57a-0
 
 '''server-dst-addr-v1'''
- u4id-0a024802c3d70000000000000000000000000000-21:
+ u4id-0a024702c3d70000000000000000000000000000-21:
  zf-0110000000000000000000000000000000000000-2:
  xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b-210
 
@@ -143,7 +143,7 @@ All commands must be executed as root:
  # Populating routing table
  xip u4id add 10.2.71.1 0xc3d7 -tunnel
  xip zf addroute 1000000000000000000000000000000000000000 \
- gw u4id-0a024802c3d70000000000000000000000000000
+ gw u4id-0a024702c3d70000000000000000000000000000
 
 '''Warning:''' if you are running a DHCP client on your machine, make sure that
 it will not remove the address just associated to eth0.
