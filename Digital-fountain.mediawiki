@@ -31,7 +31,7 @@ Once the address files have been created, you can open a listening socket on the
 
 And you can encode and send ("spray") a file using the fountain from the server in the following way:
 
- $ ruby spray.rb server-bind-addr server-dst-addr path_to_file
+ $ ruby spray.rb server-bind-addr server-dst-addr path_to_file failure_rate
 
 ==Example==
 
@@ -65,9 +65,9 @@ To open a socket, receive ("drink"), and decode this file, the following command
 
  $ ruby drink.rb client-bind-addr
 
-To encode and send ("spray") this file, the following command can be run on the server:
+To encode and send ("spray") this file with a 5% failure rate, the following command can be run on the server:
 
- $ ruby spray.rb server-bind-addr server-dst-addr samples/random.bin
+ $ ruby spray.rb server-bind-addr server-dst-addr samples/random.bin 5
 
 The file will then be stored in decoded/random.bin on the client machine (in general, the client will copy the filename up to 18 bytes and will truncate the rest). To verify that it is the correct file, you can use the <code>cksum</code> command:
 
