@@ -33,6 +33,8 @@ And you can encode and send ("spray") a file using the fountain from the server 
 
  $ ruby spray.rb server-bind-addr server-dst-addr path_to_file failure_rate
 
+The digital fountain is theoretically capable of handling a 50% loss of packets, since the application creates as many coding packets as data packets. However, a 5-10% loss rate is realistic and acceptable, and by a 20% packet loss there are noticeable decoding failures.
+
 ==Example==
 
 This example will demonstrate how to use the digital fountain across two hosts on the same LAN. Currently the fountain application cannot work on XIA Linux containers (XLXC), but it can work on real hardware and using virtual machines. The example below uses two Ubuntu 14.04 VMs running in an internal network using VirtualBox.
