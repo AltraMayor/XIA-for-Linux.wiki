@@ -293,11 +293,15 @@ In order to run the demo, run the following command on each client:
 
 Finally, to send the file, run the following command on the server:
 
- ruby spray.rb server-bind-addr server-dst-addr-v1 data_file_path
+ ruby spray.rb server-bind-addr server-dst-addr-v1 data_file_path failure_rate
 
 Replace <CODE>data_file_path</CODE> with any file you want to transmit.
 A suggestion is to video tape the audience with a smartphone, and
 transmit this file.
+
+Replace <CODE>failure_rate</CODE> with the failure rate that you want to impose.
+Although the digital fountain application is theoretically capable of handling
+up to a 50% loss rate, a 5-10% loss rate is reasonable and suggested.
 
 One can easily verify that the file was successfully received at the clients
 comparing the SHA1 hash of the files.
