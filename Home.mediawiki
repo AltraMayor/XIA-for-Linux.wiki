@@ -12,6 +12,12 @@ An overview of our work is available in the [http://youtu.be/3MFCJN9HWbc video].
 
 [[http://img.youtube.com/vi/3MFCJN9HWbc/0.jpg | link = http://youtu.be/3MFCJN9HWbc]]
 
+=Why bother?=
+
+You may be wondering why a new Internet architecture is needed. The Internet has had such a broad impact on our society that there is a constant pressure on computer networks to improve. In order to continually refine the Internet, we must have an Internet architecture that is amenable to improvements. For this reason, the study of network architectures is an exceptionally critical component to the continued success of the Internet, and consequently, to the advancement of society.
+
+With this in mind, we have designed Linux XIA to be an interoperable and evolvable architecture.
+
 =How can Linux XIA help me?=
 
 The answer to this question depends on your role. The following paragraphs give you some examples.
