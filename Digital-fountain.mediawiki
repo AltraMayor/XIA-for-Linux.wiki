@@ -37,14 +37,14 @@ The digital fountain is theoretically capable of handling a 50% loss of packets,
 
 ==Example==
 
-This example will demonstrate how to use the digital fountain across two hosts on the same LAN. The example below uses two Ubuntu 14.10 VMs running in an internal network using VirtualBox, but the digital fountain also works with Linux containers.
+This example will demonstrate how to use the digital fountain across two hosts on the same LAN. The example below uses two Ubuntu 14.10 VMs running in an internal network using VirtualBox, but the digital fountain also works with Linux containers ([https://github.com/AltraMayor/XIA-for-Linux/wiki/XIA-Linux-Containers-%28XLXC%29 XLXC]).
 
 On both machines, load the HID and XDP principals:
 
  # modprobe xia_ppal_hid
  # modprobe xia_ppal_xdp
 
-Also on both machines, create and add HIDs following the instructions of the [https://github.com/AltraMayor/XIA-for-Linux/wiki/How-to-set-up How to set up] page. For the purposes of this demonstration, say that the server machine's HID is hid-57ebfead7b1e82b31badf53d8526bdee7fd355e4 and the client machine's HID is hid-b8879d56b41e81c574f321162bce1d0675c03bcf. Then the server should have the following two address files (one for binding to a socket and one for sending to the client):
+Also on both machines, create and add HIDs following the instructions of the [https://github.com/AltraMayor/XIA-for-Linux/wiki/How-to-set-up How to set up] page. For the purposes of this demonstration, say that the server machine's HID is <tt>hid-57ebfead7b1e82b31badf53d8526bdee7fd355e4</tt> and the client machine's HID is <tt>hid-b8879d56b41e81c574f321162bce1d0675c03bcf</tt>. Then the server should have the following two address files (one for binding to a socket and one for sending to the client):
 
 '''server-bind-addr'''
  xdp-007f4e38904e83634acc7e1340ef7665e3f1f57a-0
@@ -53,7 +53,7 @@ Also on both machines, create and add HIDs following the instructions of the [ht
  hid-b8879d56b41e81c574f321162bce1d0675c03bcf-1:
  xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b-0
 
-(Note that if trying the digital fountain on a single host with XLXC, the destination file would instead just contain xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b-0).
+(Note that if trying the digital fountain on a single host with XLXC, the destination file would instead just contain <tt>xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b-0</tt>).
 
 The client should have the following address file (for binding to a socket):
 
