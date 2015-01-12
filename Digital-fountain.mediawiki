@@ -12,14 +12,14 @@ Then change directory to fountain:
 
 To install the fountain application, a few other tools are necessary to download:
 
- # apt-get install autoconf libtool ruby1.9.1
+ # apt-get install ruby1.9.1 libgf-complete1 libgf-complete-dev \
+   libjerasure2 libjerasure-dev
 
-Once these are installed, the application can be built and the libraries can be installed:
+Once these are installed, the application can be built:
 
- $ make all
- $ make install
+ $ make
 
-Note that this is a somewhat unconventional use of <code>make all</code> and <code>make install</code>, since only the libraries that implement Galois Field arithmetic and matrix operations are installed. Eventually, the digital fountain Ruby files will be replaced with executables that can also be installed.
+TODO: Add installation step.
 
 ==Using Fountain==
 
@@ -37,7 +37,7 @@ The digital fountain is theoretically capable of handling a 50% loss of packets,
 
 ==Example==
 
-This example will demonstrate how to use the digital fountain across two hosts on the same LAN. Currently the fountain application cannot work on XIA Linux containers (XLXC), but it can work on real hardware and using virtual machines. The example below uses two Ubuntu 14.04 VMs running in an internal network using VirtualBox.
+This example will demonstrate how to use the digital fountain across two hosts on the same LAN. The example below uses two Ubuntu 14.10 VMs running in an internal network using VirtualBox, but the digital fountain also works with Linux containers.
 
 On both machines, load the HID and XDP principals:
 
@@ -52,6 +52,8 @@ Also on both machines, create and add HIDs following the instructions of the [ht
 '''server-dst-addr'''
  hid-b8879d56b41e81c574f321162bce1d0675c03bcf-1:
  xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b-0
+
+(Note that if trying the digital fountain on a single host with XLXC, the destination file would instead just contain xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b-0).
 
 The client should have the following address file (for binding to a socket):
 
