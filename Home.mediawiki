@@ -66,7 +66,7 @@ Below is a list of features available in Linux XIA. This list does not intend to
 
 =About us=
 
-The XIA project is a collaboration between Carnegie Mellon University, Boston University, University of Wisconsin-Madison, and Duke University. Linux XIA, the native implementation of the architecture in the Linux kernel, is developed at Boston University under supervision of Prof. John W. Byers, one of the principal investigators of the XIA project.
+The XIA project is a collaboration between Carnegie Mellon University, Boston University, University of Wisconsin-Madison, and Duke University. Linux XIA is developed at Boston University under supervision of Prof. John W. Byers, one of the principal investigators of the XIA project.
 
 Michel Machado developed Linux XIA as part of his PhD thesis, and continues the development as a postdoc at Boston University (BU). The team at BU also includes the PhD students Cody Doucette and Qiaobin Fu, the Master student Alexander Breen, Computer Engineer Yuguang Li, and Senior high-school student Aaron Handleman.
 
