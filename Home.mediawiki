@@ -64,6 +64,12 @@ Below is a list of features available in Linux XIA. This list does not intend to
 * Support for RT NetLink socket to manage stack in userland. Applications can control the stack using Linux's interface of choice for that;
 * Wireshark extended to support Linux XIA's protocols. See page [[Debugging the Linux kernel]].
 
+=About us=
+
+The XIA project is a collaboration between Carnegie Mellon University, Boston University, University of Wisconsin-Madison, and Duke University. Linux XIA, the native implementation of the architecture in the Linux kernel, is developed at Boston University under supervision of Prof. John W. Byers, one of the principal investigators of the XIA project.
+
+Michel Machado developed Linux XIA as part of his PhD thesis, and continues the development as a postdoc at Boston University (BU). The team at BU also includes the PhD students Cody Doucette and Qiaobin Fu, the Master student Alexander Breen, Computer Engineer Yuguang Li, and Senior high-school student Aaron Handleman.
+
 =How do I get started?=
 
 The first two challenges you will find to get started on Linux XIA are
