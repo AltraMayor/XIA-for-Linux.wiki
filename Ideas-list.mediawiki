@@ -12,8 +12,8 @@ If you are interested in one of these projects, announce your interest in our ma
 
 [[XIA Linux Containers (XLXC)]] is a set of scripts written in Ruby that emulates networks in a single host.
 These scripts significantly lower the amount of effort required to test Linux XIA, what means less debugging time, an easier way to experiment with Linux XIA, and a valuable testing environment for a future control plane of Linux XIA.
-XLXC leverages Linux containers to virtualize network nodes (i.e. end-host and routers), and Linux bridges to connect these network nodes into a couple topologies.
-The goal of this project is to replace Linux bridges to Open vSwitch (OVS), and support arbitrary topologies.
+XLXC leverages [https://linuxcontainers.org/ Linux containers] to virtualize network nodes (i.e. end-host and routers), and Linux bridges to connect these network nodes into a couple topologies.
+The goal of this project is to replace Linux bridges to [http://openvswitch.org/ Open vSwitch (OVS)], and support arbitrary topologies.
 
 More specifically, this project would contemplate the following steps:
 
