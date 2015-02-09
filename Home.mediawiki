@@ -25,6 +25,8 @@ With this in mind, we have designed and implemented Linux XIA to be
 an interoperable and evolvable architecture so that
 it may change with the increasingly complex needs of diverse stakeholders in the Internet.
 
+''To improve is to change; to be perfect is to change often.''
+'''Winston Churchill'''
 
 =What's the vision?=
 
