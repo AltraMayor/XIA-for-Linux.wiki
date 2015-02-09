@@ -1,6 +1,6 @@
 As new people join the Linux XIA project, they often want to have a smallish project that gives them an entry point and time to learn XIA as they go.
 There are many ways to find this entry point.
-For example, you can grep the code for XXX tag, fix a bug you find while experimenting Linux XIA, write a new application, port an existing application, offer help to another developer already working in a project, among others you can come up with.
+For example, you can grep the code for the XXX tag, fix a bug you find while experimenting with Linux XIA, write a new application, port an existing application, offer help to another developer already working in a project, among others you can come up with.
 
 This page list projects that we have people willing to mentor you.
 These projects are of interest of the Linux XIA project, that is, we do want to use your code if you are successful.
