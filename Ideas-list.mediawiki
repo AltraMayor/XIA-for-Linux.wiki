@@ -40,7 +40,7 @@ Mininet is written in Python, and should be mostly readable for someone proficie
 Thus, studying the code of Mininet will likely uncover solutions for some of challenges of this project.
 
 
-=Implement perfect hashing for mapping XID types to principals loaded=
+=Implementing perfect hashing for mapping XID types to loaded principals=
 
 =Implementing LPM principal=
 
