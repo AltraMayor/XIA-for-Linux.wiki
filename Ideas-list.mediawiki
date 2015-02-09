@@ -8,10 +8,42 @@ As long as you have the background the project requires, we expect the work will
 
 If you are interested in one of these projects, announce your interest in our mailing list (see home of this wiki).
 
-=Extending XLXC to support arbitrary topologies=
+=Extending XLXC to support arbitrary network topologies=
+
+[[XIA Linux Containers (XLXC)]] is a set of scripts written in Ruby that emulates networks in a single host.
+These scripts significantly lower the amount of effort required to test Linux XIA, what means less debugging time, an easier way to experiment with Linux XIA, and a valuable testing environment for a future control plane of Linux XIA.
+XLXC leverages Linux containers to virtualize network nodes (i.e. end-host and routers), and Linux bridges to connect these network nodes into a couple topologies.
+The goal of this project is to replace Linux bridges to Open vSwitch (OVS), and support arbitrary topologies.
+
+More specifically, this project would contemplate the following steps:
+
+1. Defining a topology language. This language will be used to represent the topology and parameters of the nodes and links. Examples of parameters: HID XIDs of nodes, IP addresses of nodes, and capacity and loss rate of the links. Instead of dealing with the design of a new language, the suggested approach is to define a friendly library in Ruby that enables one to describe the topology using Ruby code.
+
+2. Replacing Linux bridges to OVS. Although this step is not strictly necessary in this project, it's here because adopting OVS in XLXC will help extending OVS to support XIA's headers; another project.
+
+3. Extending XLXC to support arbitrary topologies. This is where we'll use OVS.
+
+4. Exporting the topology files to yEd. Being able to visualize a topology in a graphical way will be important for debugging complex topologies. Not to mention that one can use the figures in presentations and publications.
+
+5. '''(Extra credits)''' Importing topologies from [http://research.cs.washington.edu/networking/rocketfuel/ RocketFuel]. The idea is to be able to read topologies from RocketFuel and generate them in the language of XLXC, so XLXC can emulate them.
+
+==Required background==
+
+Given that XLXC is written in Ruby, knowing how to code in Ruby is the most critical background.
+Knowing LXC and OVS certainly helps, but these two can be learned, and our mentor can answer your questions.
+[http://www.yworks.com/en/products/yfiles/yed/ yEd]'s files are XML files, so one can figure them out just generating a couple of files and reading them.
+
+==Reading material==
+
+The open source [https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#how Mininet] has a goal similar to XLXC, but for IP.
+Mininet is written in Python, and should be mostly readable for someone proficient in Ruby, but not in Python.
+Thus, studying the code of Mininet will likely uncover solutions for some of challenges of this project.
+
 
 =Implement perfect hashing for mapping XID types to principals loaded=
 
 =Implementing LPM principal=
 
 =Extending Open vSwitch (OVS) to support XIA's headers=
+
+1. Experience with OVS. MOC is going to base their network on OVS, so we better master OVS to leverage XIA. I expect that this experience will help us to later extend OVS to understand XIA's headers, to learn what kind of XIA services make sense to implement as OpenFlow rules, and to show how XIA can be deployed in MOC.
