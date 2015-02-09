@@ -1,0 +1,17 @@
+As new people join the Linux XIA project, they often want to have a smallish project that gives them an entry point and time to learn XIA as they go.
+There are many ways to find this entry point.
+For example, you can grep the code for XXX tag, fix a bug you find while experimenting Linux XIA, write a new application, port an existing application, offer help to another developer already working in a project, among others you can come up with.
+
+This page list projects that we have people willing to mentor you.
+These projects are of interest of the Linux XIA project, that is, we do want to use your code if you are successful.
+As long as you have the background the project requires, we expect the work will be a Summer-long worth.
+
+If you are interested in one of these projects, announce your interest in our mailing list (see home of this wiki).
+
+=Extending XLXC to support arbitrary topologies=
+
+=Implement perfect hashing for mapping XID types to principals loaded=
+
+=Implementing LPM principal=
+
+=Extending Open vSwitch (OVS) to support XIA's headers=
