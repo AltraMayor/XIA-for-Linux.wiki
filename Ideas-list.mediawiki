@@ -46,4 +46,9 @@ Thus, studying the code of Mininet will likely uncover solutions for some of cha
 
 =Extending Open vSwitch (OVS) to support XIA's headers=
 
-1. Experience with OVS. MOC is going to base their network on OVS, so we better master OVS to leverage XIA. I expect that this experience will help us to later extend OVS to understand XIA's headers, to learn what kind of XIA services make sense to implement as OpenFlow rules, and to show how XIA can be deployed in MOC.
+[http://openvswitch.org/ Open vSwitch (OVS)] has been slated for managing the network infrastructure of [http://www.bu.edu/hic/research/massachusetts-open-cloud/ Massachusetts Open Cloud (MOC)].
+Since OVS works at link layer, and Linux XIA leverages the network infrastructure of the Linux kernel, OVS and Linux XIA already interoperate.
+However, OVS is currently oblivious to the XIP header, the "network header" of XIA.
+So one cannot employ OpenFlow rules, which inspect headers above the link layer, over XIP packets.
+Given that we expect that MOC will afford Linux XIA its first large-scale deployment when it becomes operational, we want to make sure that Linux XIA can take full advantage of MOC's network infrastructure.
+Not to mention that OVS is largely used by others for similar goals, so this project will widen the deployability of Linux XIA.
