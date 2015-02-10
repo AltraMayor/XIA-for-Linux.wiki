@@ -42,7 +42,41 @@ Thus, studying the code of Mininet will likely uncover solutions for some of cha
 
 =Implementing perfect hashing for mapping XID types to loaded principals=
 
-=Implementing LPM principal=
+=Implementing the LPM principal=
+
+The Longest Prefix Matching (LPM) principal is a multiuse principal.
+One can populate IP routing information from routing protocols such as BGP, OSPF, and IS-IS into the LPM principal's routing table to build a fully routable XIA network reusing legacy routing infrastructure.
+Or, one can use LPM to emulate the routing of original Serval's ServiceID.
+Or yet, one can use LPM to dynamically manage the partitions of a [http://en.wikipedia.org/wiki/Memcached memcached] cluster in the network instead of relying on the applications to do this.
+The goal of this project is to implement the first version of this Swiss-army-knife principal.
+
+This project has two implementation paths that developers can choose from.
+The first one, figures out what data structure one should use to implement the LPM, whereas the second recognizes that LPM is so useful that having a simpler version implemented is better than having a perfect one on paper.
+Of course, each path requires a different set of skills, and the results of one path influences the other.
+
+The first path contemplates the following steps:
+
+1. Researching algorithmic candidates to implement the LPM principal.
+
+2. Implementing an evaluation environment for the chosen algorithms.
+
+3. Implementing the chosen algorithms to run in the evaluation environment.
+
+4. Evaluating all implemented algorithms.
+
+5. '''(Extra credits)'''Design and implement an algorithm better than all other already evaluated.
+
+The second path contemplates the following steps:
+
+1. Identifying a reasonable data structure to implement the LPM principal.
+
+2. Implementing the chosen data structure in the kernel.
+
+3. Stress testing the implemented data structure.
+
+4. Implementing the LPM principal.
+
+5. Extending the xip command to control the LPM principal.
 
 =Extending Open vSwitch (OVS) to support XIA's headers=
 
@@ -62,9 +96,9 @@ More specifically, this project contemplates the following steps:
 
 3. Extending OVS's tools (i.e. ovs-vsctl, ovs-ofctl, ovs-appctl, etc.) to support the extensions introduced by the previous steps.
 
-3. Implementing a demo that stress-tests, evaluates, and highlights the new functionality. If XLXC already supports OVS at this point, it would offer a valuable environment to build this demo. The demo could use OVS rules to load balancing connections between two Serval servers, filter packets according a given criterion, reroute an XID to another network switch, or show the LPM in action.
+4. Implementing a demo that stress-tests, evaluates, and highlights the new functionality. If XLXC already supports OVS at this point, it would offer a valuable environment to build this demo. The demo could use OVS rules to load balancing connections between two Serval servers, filter packets according a given criterion, reroute an XID to another network switch, or show the LPM in action.
 
-4. '''(Extra credits)''' If this project is successful, our mentor will work with you to submit your code upstream.
+5. '''(Extra credits)''' If this project is successful, our mentor will work with you to submit your code upstream.
 
 ==Required background==
 
