@@ -48,7 +48,7 @@ Thus, studying the code of Mininet will likely uncover solutions for some of cha
 
 [http://openvswitch.org/ Open vSwitch (OVS)] has been slated for managing the network infrastructure of [http://www.bu.edu/hic/research/massachusetts-open-cloud/ Massachusetts Open Cloud (MOC)].
 Since OVS works at link layer, and Linux XIA leverages the network infrastructure of the Linux kernel, OVS and Linux XIA already interoperate.
-However, OVS is currently oblivious to the XIP header, the "network header" of XIA.
+However, OVS is currently oblivious to XIA.
 So one cannot employ OpenFlow rules, which inspect headers above the link layer, over XIP packets.
 Given that we expect that MOC will afford Linux XIA its first large-scale deployment when it becomes operational, we want to make sure that Linux XIA can take full advantage of MOC's network infrastructure.
 Not to mention that OVS is largely used by others for similar goals.
@@ -56,10 +56,12 @@ So the goal of this project is to extend OVS to support the XIP header to widen 
 
 More specifically, this project contemplates the following steps:
 
-1. Extending OVS to support the XIP header.
+1. Extending OVS to support the XIP header. A good entry point for this step is [https://github.com/openvswitch/ovs/blob/master/FAQ.md#development section ''Development''] of OVS' FAQ.
 
-2. Extending OVS's tools (i.e. ovs-vsctl, ovs-ofctl, ovs-appctl, etc.) to support the XIP header.
+2. Extending OVS' OpenFlow to support the implementation of the LPM principal.
 
-3. Implementing a demo that stress-tests, evaluates, and highlights the new functionality. If XLXC already supports OVS at this point, it would offer a valuable environment to build this demo.
+3. Extending OVS's tools (i.e. ovs-vsctl, ovs-ofctl, ovs-appctl, etc.) to support the extensions introduced by the previous steps.
+
+3. Implementing a demo that stress-tests, evaluates, and highlights the new functionality. If XLXC already supports OVS at this point, it would offer a valuable environment to build this demo. The demo could use OVS rules to load balancing connections between two Serval servers, filter packets according a given criterion, reroute an XID to another network switch, or show the LPM in action.
 
 4. '''(Extra credits)''' If this project is successful, our mentor will work with you to submit your code upstream.
