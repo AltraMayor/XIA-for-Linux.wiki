@@ -60,6 +60,6 @@ More specifically, this project contemplates the following steps:
 
 2. Extending OVS's tools (i.e. ovs-vsctl, ovs-ofctl, ovs-appctl, etc.) to support the XIP header.
 
-3. Implementing a demo that stress-tests, evaluates, and highlights the new functionality.
+3. Implementing a demo that stress-tests, evaluates, and highlights the new functionality. If XLXC already supports OVS at this point, it would offer a valuable environment to build this demo.
 
 4. '''(Extra credits)''' If this project is successful, our mentor will work with you to submit your code upstream.
