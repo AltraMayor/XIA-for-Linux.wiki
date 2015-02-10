@@ -65,3 +65,15 @@ More specifically, this project contemplates the following steps:
 3. Implementing a demo that stress-tests, evaluates, and highlights the new functionality. If XLXC already supports OVS at this point, it would offer a valuable environment to build this demo. The demo could use OVS rules to load balancing connections between two Serval servers, filter packets according a given criterion, reroute an XID to another network switch, or show the LPM in action.
 
 4. '''(Extra credits)''' If this project is successful, our mentor will work with you to submit your code upstream.
+
+==Required background==
+
+This project requires a lot of kernel programming, so those still getting used to it, should skip this project; there will not be time to learn kernel programming and still finish the project.
+Having some experience with OVS is helpful, but given that there are abundant documentation online about it, the needed knowledge can be quickly picked up.
+Developers interested in this project must either know the internals of OVS in the kernel, or be willing to read large chunks of code to grasp it.
+While being familiar with XIA helps to understand the project, the necessary XIA knowledge for executing it is limited.
+
+==Reading material==
+
+Read as much as possible of how OVS works, and experiment with it as you learn; this will help you to read OVS' kernel code.
+Finally, dive into OVS' kernel code.
