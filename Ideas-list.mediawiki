@@ -48,7 +48,7 @@ The Longest Prefix Matching (LPM) principal is a multiuse principal.
 One can populate IP routing information from routing protocols such as BGP, OSPF, and IS-IS into the LPM principal's routing table to build a fully routable XIA network reusing legacy routing infrastructure.
 Or, one can use LPM to emulate the routing of original Serval's ServiceID.
 Or yet, one can use LPM to dynamically manage the partitions of a [http://en.wikipedia.org/wiki/Memcached memcached] cluster in the network instead of relying on the applications to do this.
-The goal of this project is to implement the first version of this Swiss-army-knife principal.
+The goal of this project is to implement this Swiss-army-knife principal.
 
 This project has two implementation paths that developers can choose from.
 The first one, figures out what data structure one should use to implement the LPM, whereas the second recognizes that LPM is so useful that having a simpler version implemented is better than having a perfect one on paper.
@@ -77,6 +77,24 @@ The second path contemplates the following steps:
 4. Implementing the LPM principal.
 
 5. Extending the xip command to control the LPM principal.
+
+==Required background and reading material==
+
+Both paths require a good understanding of XIA, especially how routing is performed, and how LPM is expected to work.
+Either the developer already know it, or she must get to know XIA well.
+This wiki and our mentor can guide this part of the reading.
+
+The first path has two critical challenges.
+One is to make sure the research literature is perused thoroughly, and the second is to design and implement a realistic evaluation environment.
+Failing on one of these two aspects compromises the outcome of the whole the project.
+Thus, a promising developer must focus in demonstrating how she will address these challenges.
+
+The second path is more focused on kernel programming.
+The developer must either know or get comfortable with [http://en.wikipedia.org/wiki/Read-copy-update RCU] since it is largely used in Linux XIA.
+Familiarizing yourself with XIA's internals, and having a mental image of implementing a principal takes are going to be important.
+The former demand is addressed reading the PhD thesis [https://drive.google.com/file/d/0B7rBS9DPmw4AWWZQOUJhV2xDV3M/edit?usp=sharing Linux XIA: An Interoperable Meta Network Architecture], and the source code of Linux XIA.
+Whereas the latter has been summarized on the page [[How to write a principal]].
+This project does not required a seasoned kernel programmer, but one will not have time learn everything from scratch.
 
 =Extending Open vSwitch (OVS) to support XIA's headers=
 
