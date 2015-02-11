@@ -44,8 +44,11 @@ Thus, studying the code of Mininet will likely uncover solutions for some of cha
 
 Linux XIA needs to hash an XID type to a unique bucket in a couple of places of its codebase.
 This mapping must be highly efficient because it affects the speed of routing packets, so if there is a guarantee that no two XID types hash to the same bucket, the code can make less memory accesses.
-This need is similar to the one IPv4 has with its ''protocol'' field; the equivalent field in IPv6 is the ''next header'' field.
-However, IP's problem is much simpler because its protocol field is only a byte long, whereas a XID type is four bytes long.
+This problem is called [http://en.wikipedia.org/wiki/Perfect_hash_function perfect hashing] in the literature.
+This need of Linux XIA is similar to the one IPv4 has with its ''protocol'' field; the equivalent field in IPv6 is the ''next header'' field.
+However, IP's problem is much simpler because its protocol field is only a byte long, whereas an XID type is four bytes long.
+The currently implemented solution in Linux XIA is limited and will become unwieldy as the number of principals grows.
+So the goal of this project is to investigate what is the best perfect hashing for mapping XID types, and implement it in Linux XIA.
 
 =Implementing the LPM principal=
 
