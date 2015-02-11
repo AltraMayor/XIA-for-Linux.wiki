@@ -42,6 +42,11 @@ Thus, studying the code of Mininet will likely uncover solutions for some of cha
 
 =Implementing perfect hashing for mapping XID types to loaded principals=
 
+Linux XIA needs to hash an XID type to a unique bucket in a couple of places of its codebase.
+This mapping must be highly efficient because it affects the speed of routing packets, so if there is a guarantee that no two XID types hash to the same bucket, the code can make less memory accesses.
+This need is similar to the one IPv4 has with its ''protocol'' field; the equivalent field in IPv6 is the ''next header'' field.
+However, IP's problem is much simpler because its protocol field is only a byte long, whereas a XID type is four bytes long.
+
 =Implementing the LPM principal=
 
 The Longest Prefix Matching (LPM) principal is a multiuse principal.
