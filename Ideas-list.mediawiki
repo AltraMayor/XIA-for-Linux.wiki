@@ -62,7 +62,7 @@ This project contemplates the following steps:
 
 5. '''(Research credits)''' Designing and implementing a perfect hashing better than all other already evaluated. If you get this extra item done, your mentor will evaluate if your algorithm is suitable for publication, and work with your to write the paper.
 
-6. Implementing the best algorithm into Linux XIA.
+6. Implementing the best algorithm into Linux XIA. Notice that the new algorithm may require a change of interface, what would trigger the need of patches for all implemented principals. But given that the interface is small, and will still be small, these patches should not be a burden. The current interface used by principals includes the following functions: <CODE>vxt_register_xidty()</CODE>, <CODE>vxt_unregister_xidty()</CODE>, <CODE>xt_to_vxt(),</CODE> and <CODE>xt_to_vxt_rcu()</CODE>.
 
 =Implementing the LPM principal=
 
