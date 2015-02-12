@@ -86,6 +86,8 @@ The second path contemplates the following steps:
 
 5. Extending the xip command to control the LPM principal.
 
+6. Documenting a simple demo of LPM principal using XLXC. An example is the [[zFilter principal]] page, which shows a simple demo of principal zFilter.
+
 ==Required background and reading material==
 
 Both paths require a good understanding of XIA, especially how routing is performed, and how LPM is expected to work.
