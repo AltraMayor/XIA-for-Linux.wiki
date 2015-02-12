@@ -73,6 +73,14 @@ In fact, this project is a good opportunity to someone that wants to learn kerne
 
 ''Having said all that, the developer must be proficient in C programming.''
 
+==Reading material==
+
+There is a lot literature about perfect hashing.
+This section only intends to get you started.
+An entry pointer for the literature is the PhD thesis [http://cmph.sourceforge.net/papers/thesis.pdf Near-Optimal Space Perfect Hashing Algorithms] of Fabiano Cupertino Botelho.
+
+There are two open source libraries of perfect hashing functions: [http://cmph.sourceforge.net/ CMPH - C Minimal Perfect Hashing Library] and [http://www.gnu.org/software/gperf/ GNU gperf]. Writing small test applications with both libraries is a good way to get your feet wet.
+
 
 =Implementing the LPM principal=
 
