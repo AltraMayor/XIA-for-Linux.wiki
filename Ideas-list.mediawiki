@@ -50,6 +50,20 @@ However, IP's problem is much simpler because its protocol field is only a byte 
 The currently implemented solution in Linux XIA is limited and will become unwieldy as the number of principals grows.
 So the goal of this project is to investigate what is the best perfect hashing for mapping XID types, and implement it in Linux XIA.
 
+This project contemplates the following steps:
+
+1. Researching perfect hashing algorithms to implement.
+
+2. Implementing an evaluation environment for the chosen algorithms.
+
+3. Implementing the chosen algorithms to run in the evaluation environment.
+
+4. Evaluating all implemented algorithms.
+
+5. '''(Research credits)''' Designing and implementing a perfect hashing better than all other already evaluated. If you get this extra item done, your mentor will evaluate if your algorithm is suitable for publication, and work with your to write the paper.
+
+6. Implementing the best algorithm into Linux XIA.
+
 =Implementing the LPM principal=
 
 The Longest Prefix Matching (LPM) principal is a multiuse principal.
@@ -64,7 +78,7 @@ Of course, each path requires a different set of skills, and the results of one 
 
 The first path contemplates the following steps:
 
-1. Researching algorithmic candidates to implement the LPM principal.
+1. Researching data structures to implement the LPM principal.
 
 2. Implementing an evaluation environment for the chosen algorithms.
 
