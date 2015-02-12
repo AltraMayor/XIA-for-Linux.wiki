@@ -72,7 +72,7 @@ The first path contemplates the following steps:
 
 4. Evaluating all implemented algorithms.
 
-5. '''(Extra credits)''' Designing and implementing an algorithm better than all other already evaluated.
+5. '''(Research credits)''' Designing and implementing an algorithm better than all other already evaluated. If you get this extra item done, your mentor will evaluate if your algorithm is suitable for publication, and work with your to write the paper.
 
 The second path contemplates the following steps:
 
