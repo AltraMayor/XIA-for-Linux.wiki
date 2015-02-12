@@ -64,6 +64,16 @@ This project contemplates the following steps:
 
 6. Implementing the best algorithm into Linux XIA. Notice that the new algorithm may require a change of interface, what would trigger the need of patches for all implemented principals. But given that the interface is small, and will still be small, these patches should not be a burden. The current interface used by principals includes the following functions: <CODE>vxt_register_xidty()</CODE>, <CODE>vxt_unregister_xidty()</CODE>, <CODE>xt_to_vxt(),</CODE> and <CODE>xt_to_vxt_rcu()</CODE>.
 
+==Required background==
+
+The developer of this project does not need previous knowledge of perfect hashing, or kernel programming.
+The developer does not need knowledge of perfect hashing because perusing the literature could only be skipped if you are an expert in the field.
+Although the last item of this project necessarily envolves kernel programming, the work is narrowly scoped to files [https://github.com/AltraMayor/XIA-for-Linux/blob/xia/include/net/xia_vxidty.h include/net/xia_vxidty.h] and [https://github.com/AltraMayor/XIA-for-Linux/blob/xia/net/xia/vxidty.c net/xia/vxidty.c], so you will not need to learn much to implement it in the kenel.
+In fact, this project is a good opportunity to someone that wants to learn kernel programming.
+
+''Having said all that, the developer must be proficient in C programming.''
+
+
 =Implementing the LPM principal=
 
 The Longest Prefix Matching (LPM) principal is a multiuse principal.
