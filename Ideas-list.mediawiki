@@ -49,15 +49,15 @@ Thus, studying the code of Mininet will likely uncover solutions for some of cha
 
 =Implementing perfect hashing for mapping XID types to loaded principals=
 
-Linux XIA needs to hash an XID type to a unique bucket in a couple of places of its codebase.
-This mapping must be highly efficient because it affects the speed of routing packets, so if there is a guarantee that no two XID types hash to the same bucket, the code can make less memory accesses.
+Linux XIA needs to hash XID types to unique buckets in a couple of places of its codebase.
+This mapping must be highly efficient because it affects the speed of routing packets, so if there is a guarantee that no two XID types hash to the same bucket, the code can make fewer memory accesses.
 This problem is called [http://en.wikipedia.org/wiki/Perfect_hash_function perfect hashing] in the literature.
 This need of Linux XIA is similar to the one IPv4 has with its ''protocol'' field; the equivalent field in IPv6 is the ''next header'' field.
 However, IP's problem is much simpler because its protocol field is only a byte long, whereas an XID type is four bytes long.
 The currently implemented solution in Linux XIA is limited and will become unwieldy as the number of principals grows.
 So the goal of this project is to investigate what is the best perfect hashing for mapping XID types, and implement it in Linux XIA.
 
-This project contemplates the following steps:
+This project comprises the following steps:
 
 1. Researching perfect hashing algorithms to implement.
 
@@ -67,16 +67,16 @@ This project contemplates the following steps:
 
 4. Evaluating all implemented algorithms.
 
-5. '''(Research credits)''' Designing and implementing a perfect hashing better than all other already evaluated. If you get this extra item done, your mentor will evaluate if your algorithm is suitable for publication, and work with your to write the paper.
+5. '''(Research credits)''' Designing and implementing a perfect hashing better than all others already evaluated. If you get this extra item done, your mentor will evaluate if your algorithm is suitable for publication, and work with you to write the paper.
 
-6. Implementing the best algorithm into Linux XIA. Notice that the new algorithm may require a change of interface, what would trigger the need of patches for all implemented principals. But given that the interface is small, and will still be small, these patches should not be a burden. The current interface used by principals includes the following functions: <CODE>vxt_register_xidty()</CODE>, <CODE>vxt_unregister_xidty()</CODE>, <CODE>xt_to_vxt(),</CODE> and <CODE>xt_to_vxt_rcu()</CODE>.
+6. Implementing the best algorithm into Linux XIA. Notice that the new algorithm may require a change of interface, which would trigger the need for patches for all implemented principals. But given that the interface is small, and will still be small, these patches should not be a burden. The current interface used by principals includes the following functions: <CODE>vxt_register_xidty()</CODE>, <CODE>vxt_unregister_xidty()</CODE>, <CODE>xt_to_vxt(),</CODE> and <CODE>xt_to_vxt_rcu()</CODE>.
 
 ==Required background==
 
-The developer of this project does not need previous knowledge of perfect hashing, or kernel programming.
+The developer of this project does not need previous knowledge of perfect hashing or kernel programming.
 The developer does not need knowledge of perfect hashing because perusing the literature could only be skipped if you are an expert in the field.
-Although the last item of this project necessarily envolves kernel programming, the work is narrowly scoped to files [https://github.com/AltraMayor/XIA-for-Linux/blob/xia/include/net/xia_vxidty.h include/net/xia_vxidty.h] and [https://github.com/AltraMayor/XIA-for-Linux/blob/xia/net/xia/vxidty.c net/xia/vxidty.c], so you will not need to learn much to implement it in the kenel.
-In fact, this project is a good opportunity to someone that wants to learn kernel programming.
+Although the last item of this project necessarily involves kernel programming, the work is narrowly scoped to files [https://github.com/AltraMayor/XIA-for-Linux/blob/xia/include/net/xia_vxidty.h include/net/xia_vxidty.h] and [https://github.com/AltraMayor/XIA-for-Linux/blob/xia/net/xia/vxidty.c net/xia/vxidty.c], so you will not need to learn much to implement it in the kernel.
+In fact, this project is a good opportunity for someone that wants to learn kernel programming.
 
 ''Having said all that, the developer must be proficient in C programming.''
 
@@ -93,15 +93,15 @@ There are two open source libraries of perfect hashing functions: [http://cmph.s
 
 The Longest Prefix Matching (LPM) principal is a multiuse principal.
 One can populate IP routing information from routing protocols such as BGP, OSPF, and IS-IS into the LPM principal's routing table to build a fully routable XIA network reusing legacy routing infrastructure.
-Or, one can use LPM to emulate the routing of original Serval's ServiceID.
+Or, one can use LPM to emulate the routing of the original Serval's ServiceID.
 Or yet, one can use LPM to dynamically manage the partitions of a [http://en.wikipedia.org/wiki/Memcached memcached] cluster in the network instead of relying on the applications to do this.
 The goal of this project is to implement this Swiss-army-knife principal.
 
 This project has two implementation paths that developers can choose from.
-The first one, figures out what data structure one should use to implement the LPM, whereas the second recognizes that LPM is so useful that having a simpler version implemented is better than having a perfect one on paper.
+The first one figures out what data structure one should use to implement the LPM, whereas the second recognizes that LPM is so useful that having a simpler version implemented is better than having a perfect one on paper.
 Of course, each path requires a different set of skills, and the results of one path influences the other.
 
-The first path contemplates the following steps:
+The first path comprises the following steps:
 
 1. Researching data structures to implement the LPM principal.
 
@@ -111,9 +111,9 @@ The first path contemplates the following steps:
 
 4. Evaluating all implemented algorithms.
 
-5. '''(Research credits)''' Designing and implementing an algorithm better than all other already evaluated. If you get this extra item done, your mentor will evaluate if your algorithm is suitable for publication, and work with your to write the paper.
+5. '''(Research credits)''' Designing and implementing an algorithm better than all others already evaluated. If you get this extra item done, your mentor will evaluate if your algorithm is suitable for publication, and work with you to write the paper.
 
-The second path contemplates the following steps:
+The second path comprises the following steps:
 
 1. Identifying a reasonable data structure to implement the LPM principal.
 
@@ -130,32 +130,32 @@ The second path contemplates the following steps:
 ==Required background and reading material==
 
 Both paths require a good understanding of XIA, especially how routing is performed, and how LPM is expected to work.
-Either the developer already know it, or she must get to know XIA well.
+Either the developer already knows it, or she must get to know XIA well.
 This wiki and our mentor can guide this part of the reading.
 
 The first path has two critical challenges.
 One is to make sure the research literature is perused thoroughly, and the second is to design and implement a realistic evaluation environment.
 Failing on one of these two aspects compromises the outcome of the whole project.
-Thus, a promising developer must focus in demonstrating how she will address these challenges.
+Thus, a promising developer must focus on demonstrating how she will address these challenges.
 
 The second path is more focused on kernel programming.
 The developer must either know or get comfortable with [http://en.wikipedia.org/wiki/Read-copy-update RCU] since it is largely used in Linux XIA.
-Familiarizing yourself with XIA's internals, and having a mental image of implementing a principal takes are going to be important.
+Familiarizing yourself with XIA's internals, and having a mental image of what implementing a principal takes are going to be important.
 The former demand is addressed reading the PhD thesis [https://drive.google.com/file/d/0B7rBS9DPmw4AWWZQOUJhV2xDV3M/edit?usp=sharing Linux XIA: An Interoperable Meta Network Architecture], and the source code of Linux XIA.
-Whereas the latter has been summarized on the page [[How to write a principal]].
+The latter has been summarized on the page [[How to write a principal]].
 This project does not required a seasoned kernel programmer, but one will not have time learn everything from scratch.
 
 =Extending Open vSwitch (OVS) to support XIA's headers=
 
 [http://openvswitch.org/ Open vSwitch (OVS)] has been slated for managing the network infrastructure of [http://www.bu.edu/hic/research/massachusetts-open-cloud/ Massachusetts Open Cloud (MOC)].
-Since OVS works at link layer, and Linux XIA leverages the network infrastructure of the Linux kernel, OVS and Linux XIA already interoperate.
+Since OVS works at the link layer, and Linux XIA leverages the network infrastructure of the Linux kernel, OVS and Linux XIA already interoperate.
 However, OVS is currently oblivious to XIA.
 So one cannot employ OpenFlow rules, which inspect headers above the link layer, over XIP packets.
 Given that we expect that MOC will afford Linux XIA its first large-scale deployment when it becomes operational, we want to make sure that Linux XIA can take full advantage of MOC's network infrastructure.
 Not to mention that OVS is largely used by others for similar goals.
 So the goal of this project is to extend OVS to support the XIP header to widen the deployability of Linux XIA.
 
-More specifically, this project contemplates the following steps:
+More specifically, this project comprises the following steps:
 
 1. Extending OVS to support the XIP header. A good entry point for this step is [https://github.com/openvswitch/ovs/blob/master/FAQ.md#development section ''Development''] of OVS' FAQ.
 
@@ -163,14 +163,14 @@ More specifically, this project contemplates the following steps:
 
 3. Extending OVS's tools (i.e. ovs-vsctl, ovs-ofctl, ovs-appctl, etc.) to support the extensions introduced by the previous steps.
 
-4. Implementing a demo that stress-tests, evaluates, and highlights the new functionality. If XLXC already supports OVS at this point, it would offer a valuable environment to build this demo. The demo could use OVS rules to load balancing connections between two Serval servers, filter packets according a given criterion, reroute an XID to another network switch, or show the LPM in action.
+4. Implementing a demo that stress-tests, evaluates, and highlights the new functionality. If XLXC already supports OVS at this point, it would offer a valuable environment to build this demo. The demo could use OVS rules to load balance connections between two Serval servers, filter packets according a given criterion, reroute an XID to another network switch, or show the LPM in action.
 
 5. '''(Extra credits)''' If this project is successful, our mentor will work with you to submit your code upstream.
 
 ==Required background==
 
-This project requires a lot of kernel programming, so those still getting used to it, should skip this project; there will not be time to learn kernel programming and still finish the project.
-Having some experience with OVS is helpful, but given that there are abundant documentation online about it, the needed knowledge can be quickly picked up.
+This project requires a lot of kernel programming, so those still getting used to it should skip this project; there will not be time to learn kernel programming and still finish the project.
+Having some experience with OVS is helpful, but given that there is abundant documentation online about it, the needed knowledge can be quickly picked up.
 Developers interested in this project must either know the internals of OVS in the kernel, or be willing to read large chunks of code to grasp it.
 While being familiar with XIA helps to understand the project, the necessary XIA knowledge for executing it is limited.
 
