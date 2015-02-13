@@ -1,27 +1,34 @@
 As new people join the Linux XIA project, they often want to have a smallish project that gives them an entry point and time to learn XIA as they go.
 There are many ways to find this entry point.
-For example, you can grep the code for the XXX tag, fix a bug you find while experimenting with Linux XIA, write a new application, port an existing application, offer help to another developer already working in a project, among others you can come up with.
+For example, you can:
 
-This page list projects that we have people willing to mentor you.
-These projects are of interest of the Linux XIA project, that is, we do want to use your code if you are successful.
-As long as you have the background the project requires, we expect the work will be a Summer-long worth.
+ * grep (search) the code for the XXX tag, which identifies where improvements can be made.
+ * fix a bug you find while experimenting with Linux XIA.
+ * write a new application.
+ * port an existing application.
+ * offer help to another developer already working on a project.
+ * devise a new project of your own creation.
 
-If you are interested in one of these projects, announce your interest in our mailing list (see home of this wiki).
+This page lists projects for which we have project members available to mentor you.
+These projects are of interest to the Linux XIA project; that is, we will want to use your code if you are successful.
+As long as you have the background the project requires, we expect the work can be completed within one summer.
+
+If you are interested in one of these projects, announce your interest in our mailing list (see the home page of this wiki for more information).
 
 =Extending XLXC to support arbitrary network topologies=
 
 [[XIA Linux Containers (XLXC)]] is a set of scripts written in Ruby that emulates networks in a single host.
-These scripts significantly lower the amount of effort required to test Linux XIA, what means less debugging time, an easier way to experiment with Linux XIA, and a valuable testing environment for a future control plane of Linux XIA.
-XLXC leverages [https://linuxcontainers.org/ Linux containers] to virtualize network nodes (i.e. end-host and routers), and Linux bridges to connect these network nodes into a couple topologies.
-The goal of this project is to replace Linux bridges to [http://openvswitch.org/ Open vSwitch (OVS)], and support arbitrary topologies.
+These scripts significantly lower the amount of effort required to test Linux XIA, which means less debugging time, an easy way to experiment with Linux XIA, and a valuable testing environment for a future control plane of Linux XIA.
+XLXC leverages [https://linuxcontainers.org/ Linux containers] to virtualize network nodes (i.e. end-hosts and routers), and Linux bridges to connect these network nodes into a couple topologies.
+The goal of this project is to replace the Linux bridges with [http://openvswitch.org/ Open vSwitch (OVS)] and support arbitrary topologies.
 
-More specifically, this project contemplates the following steps:
+More specifically, this project comprises the following steps:
 
 1. Defining a topology language. This language will be used to represent the topology and parameters of the nodes and links. Examples of parameters: HID XIDs of nodes, IP addresses of nodes, and capacity and loss rate of the links. Instead of dealing with the design of a new language, the suggested approach is to define a friendly library in Ruby that enables one to describe the topology using Ruby code.
 
-2. Replacing Linux bridges to OVS. Although this step is not strictly necessary in this project, it's here because adopting OVS in XLXC will help extending OVS to support XIA's headers; another project.
+2. Replacing Linux bridges with OVS. Although this step is not strictly necessary in this project, it's here because adopting OVS in XLXC will help extending OVS to support XIA's headers; another project.
 
-3. Extending XLXC to support arbitrary topologies. This is where we'll use OVS.
+3. Extending XLXC to support arbitrary topologies. Currently, XLXC only supports complete and star topologies, but more complicated network configurations would be useful for experiments. This is where we'll use OVS.
 
 4. Exporting the topology files to yEd. Being able to visualize a topology in a graphical way will be important for debugging complex topologies. Not to mention that one can use the figures in presentations and publications.
 
@@ -35,7 +42,7 @@ Knowing LXC and OVS certainly helps, but these two can be learned, and our mento
 
 ==Reading material==
 
-The open source [https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#how Mininet] has a goal similar to XLXC, but for IP.
+The open source project [https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#how Mininet] has a goal similar to XLXC, but for IP.
 Mininet is written in Python, and should be mostly readable for someone proficient in Ruby, but not in Python.
 Thus, studying the code of Mininet will likely uncover solutions for some of challenges of this project.
 
