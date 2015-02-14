@@ -34,6 +34,8 @@ More specifically, this project comprises the following steps:
 
 5. '''(Extra credits)''' Importing topologies from [http://research.cs.washington.edu/networking/rocketfuel/ RocketFuel]. The idea is to be able to read topologies from RocketFuel and generate them in the language of XLXC, so XLXC can emulate them.
 
+'''Potential mentors''': Cody Doucette, Yuguang Li.
+
 ==Required background==
 
 Given that XLXC is written in Ruby, knowing how to code in Ruby is the most critical background.
@@ -70,6 +72,8 @@ This project comprises the following steps:
 5. '''(Research credits)''' Designing and implementing a perfect hashing better than all others already evaluated. If you get this extra item done, your mentor will evaluate if your algorithm is suitable for publication, and work with you to write the paper.
 
 6. Implementing the best algorithm into Linux XIA. Notice that the new algorithm may require a change of interface, which would trigger the need for patches for all implemented principals. But given that the interface is small, and will still be small, these patches should not be a burden. The current interface used by principals includes the following functions: <CODE>vxt_register_xidty()</CODE>, <CODE>vxt_unregister_xidty()</CODE>, <CODE>xt_to_vxt(),</CODE> and <CODE>xt_to_vxt_rcu()</CODE>.
+
+'''Potential mentors''': Michel Machado, Qiaobin Fu.
 
 ==Required background==
 
@@ -127,6 +131,8 @@ The second path comprises the following steps:
 
 6. Documenting a simple demo of LPM principal using XLXC. An example is the [[zFilter principal]] page, which shows a simple demo of principal zFilter.
 
+'''Potential mentors''': Cody Doucette, Qiaobin Fu, Michel Machado.
+
 ==Required background and reading material==
 
 Both paths require a good understanding of XIA, especially how routing is performed, and how LPM is expected to work.
@@ -144,6 +150,7 @@ Familiarizing yourself with XIA's internals, and having a mental image of what i
 The former demand is addressed reading the PhD thesis [https://drive.google.com/file/d/0B7rBS9DPmw4AWWZQOUJhV2xDV3M/edit?usp=sharing Linux XIA: An Interoperable Meta Network Architecture], and the source code of Linux XIA.
 The latter has been summarized on the page [[How to write a principal]].
 This project does not required a seasoned kernel programmer, but one will not have time learn everything from scratch.
+
 
 =Extending Open vSwitch (OVS) to support XIA's headers=
 
@@ -166,6 +173,8 @@ More specifically, this project comprises the following steps:
 4. Implementing a demo that stress-tests, evaluates, and highlights the new functionality. If XLXC already supports OVS at this point, it would offer a valuable environment to build this demo. The demo could use OVS rules to load balance connections between two Serval servers, filter packets according a given criterion, reroute an XID to another network switch, or show the LPM in action.
 
 5. '''(Extra credits)''' If this project is successful, our mentor will work with you to submit your code upstream.
+
+'''Potential mentors''': Michel Machado, Cody Doucette.
 
 ==Required background==
 
