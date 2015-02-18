@@ -1,4 +1,4 @@
-This page centralizes the list of projects being worked on, ideas for future projects, list of implemented projects, and projects and ideas that have failed due to some unknown reason at the they were conceived.
+This page centralizes the list of projects being worked on, ideas for future projects, list of implemented projects, and projects and ideas that have failed due to some unknown reason at the time they were conceived.
 
 The intent of this roadmap is to guide our community to better allocate our efforts. In addition, this roadmap should give newcomers an opportunity to understand where Linux XIA is, how our efforts are organized, and what you can do to help.
 
@@ -6,33 +6,44 @@ If you are looking for something to work on, and find this roadmap too rough, ch
 
 =Claimed projects=
 
-==Implementing a video application for XIA==
+==Making into Linus' source tree==
+Depend on: reaching enough code maturity
+Developer: Michel Machado
+
 Status: started
 
-The application will take advantage of zFilter principal to multicast a live-video transmission, and erasure codes to make the transmission reliable.
+Linux XIA is not yet mature enough for production, but we do think that broader exposure will help us to move forward faster, and get more in tune with the interested community. This project will figure out how we can submit our code upstream, do all required work, and, hopefully, go mainline.
 
 
 ==Ether Principal==
 Depends on: no dependencies
+Developer: Michel Machado
 
 Status: Not started
 
-This principal will highlight Linux XIA as a layerless network stack, and enable the creation of a simpler, powerful control plane.
+This principal will highlight Linux XIA as a layerless network stack, and enable a cleaner implementation of NWP in userland.
 
 
 ==Patching open source applications (OSSAPP)==
 Depends on: TCP-like transport
+Developer: Alexander Breen
 
 Status: started
 
-Bringing iperf, nginx, and Firefox to XIA allows one to test a lot of things.
+Bringing iperf, nginx, and Firefox to XIA allows one to test and demo a lot of things.
 
 
-==Making into Linus' source tree==
-Depend on: All items above this one
+=Not claimed projects=
+
+The following projects implement good-to-have features that we are not working on right now, but we'll come back to them at an opportune time. If you choose to work on one of them, please announce it on our mailing list.
+
+
+==Retrofitting OSPF for XIA==
+Depends on: Local HIDs be bound to network interfaces
 
 Status: Not started
 
+Providing intra-domain routing is fundamental to allow users to build testbeds comprised of more than a few machines. Quagga (http://www.quagga.net/) offers a good starting point to avoid developing from scratch.
 
 ==Fleshing NWP out==
 Depends on: Local HIDs be bound to network interfaces, and intrinsic security for SID principal
@@ -50,20 +61,6 @@ A very simple version of NWP is implemented inside of HID's kernel module, but t
 The last item would eliminate the need for DHCP, and can be seem is just an extension of what NDP does in IPv6.
 
 Moreover, given the great complexity a full implementation of NWP would show, it should be fleshed out in userland. Thus, the current NWP in the kernel should be removed, and all communication with the kernel to maintain the neighbor table must go through Netlink.
-
-
-==Retrofitting OSPF for XIA==
-Depends on: Local HIDs be bound to network interfaces
-
-Status: Not started
-
-Providing intra-domain routing is fundamental to allow users to build testbeds comprised of more than a few machines. Quagga (http://www.quagga.net/) offers a good starting point to avoid developing from scratch.
-
-
-=Not claimed projects=
-
-The following projects implement good-to-have features that we are not working on right now, but we'll come back to them at an opportune time. If you choose to work on one of them, please announce it on our mailing list.
-
 
 ==Link-layer header cache in HIDs==
 Depends on: HID
@@ -156,10 +153,15 @@ If a congestion control solution could be implemented just above XIP and below a
 
 =Implemented projects=
 
+==Implementing a video application for XIA==
+Status: Done
+
+The application will take advantage of zFilter principal to multicast videos, and erasure codes to make the transmission reliable. Read about the [[Digital fountain]].
+
 ==XIP Foundation==
 Depends on: none
 
-Status: DONE
+Status: Done
 
 Here is the list of implemented items necessary for the foundation of XIP:
 # XIP routing tables. It was implemented with a sophisticated lock mechanism that supports concurrent writes, lockless reads, and on-demand expansion.
@@ -173,7 +175,7 @@ Here is the list of implemented items necessary for the foundation of XIP:
 ==HID principal==
 Depends on: Foundation
 
-Status: DONE
+Status: Done
 
 HID principal integrates with XIP's routing table, application <tt>xip</tt>, and packet forwarding. HID also implements a very simple version of Neighbor Watch Protocol (NWP) that fills in a role similar to ARP's one in IPv4.
 
@@ -181,7 +183,7 @@ HID principal integrates with XIP's routing table, application <tt>xip</tt>, and
 ==AD principal==
 Depends on: Foundation
 
-Status: DONE
+Status: Done
 
 AD principal integrates with XIP's routing table, application xip, and packet forwarding.
 
