@@ -130,9 +130,11 @@ Raw sockets have to be redesigned to be a way of first testing ideas for princip
 
 The following projects explore less understood aspects of XIA. Their outcomes can lead to discoveries and publications, or painful failures. If you dare work on one of them, the general recommendation is as follows:
 
-# Start researching the literature. [https://scholar.google.com.br/ Google scholar] is a really good starting point. Read as many related papers as you can find. Write a "related work" page that summarizes the paper you read.
+# Start researching the literature. [https://scholar.google.com.br/ Google scholar] is a really good starting point. Read as many related papers as you can find. Write a "related work" page that summarizes the papers you read.
 # If you decide to keep going, announce your project on our mailing list.
-# Present the most relevant papers in our group meetings. Remember to announce the link to your related work page. You may get good feedback, more references from our group, and someone may even want to join your effort.
+# Present the most relevant papers you found in our group meetings. Remember to include the link to your related-work page when you request meeting slots to present the papers. You may get good feedback and more references from our group, and someone may even join your effort.
+
+Make the journey your destination. Research is in general rewarding, but it can also be painful. Do not give up on your project because you may not have the qualifications at beginning, or the challenges may seem daunting, or after the first failures. While persistence is going to be key to overcome the difficulties, keep your eyes open to opportunities that you may find during the project. This last point is well captured by Nobel prize-winning biochemist Albert Szent-Györgyi: "A discovery is said to be an accident meeting a prepared mind."
 
 ==Global Congestion control==
 Depends on: TCP-like transport<BR>
