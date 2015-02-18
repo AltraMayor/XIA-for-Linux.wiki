@@ -48,7 +48,7 @@ The following projects implement good-to-have features that we are not working o
 Depends on: LPM principal<BR>
 Status: Not started
 
-Providing intra-domain routing is fundamental to allow users to build testbeds comprised of more than a few machines. [http://bird.network.cz/ Bird] or [http://www.quagga.net/ Quagga] are good starting points to avoid developing from scratch.
+Providing intra-domain routing is fundamental to allow users to build testbeds comprised of more than a few machines. Retrofitting BGP/OSPF to XIA would provide XIA users with a "simple" way to build large XIA networks. [http://bird.network.cz/ Bird] or [http://www.quagga.net/ Quagga] are good starting points to avoid developing from scratch.
 
 ==Macro XIP Addresses==
 Status: Not started
