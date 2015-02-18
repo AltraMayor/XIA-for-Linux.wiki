@@ -62,9 +62,15 @@ Status: Not started
 
 The idea is to have a name resolution for XIA. A new resource record type is needed for XIP addresses.
 
+==TCP as a principal==
+Depends on: none<BR>
+Status: Not started
+
+Finding a way to reuse TCP's code in the Linux kernel such that TCP can be a principal in Linux XIA. This would simplify porting applications, offer a reliable transport for XIA applications, and benefit XIA from all the long-accumulated experience that Linux's implementation of TCP has.
+
 ==Fleshing NWP out==
 Depends on: Local HIDs be bound to network interfaces, and intrinsic security for SID principal<BR>
-Status: Not started<BR>
+Status: Not started
 
 A very simple version of NWP is implemented inside of HID's kernel module, but this protocol has a lot of potential to grow, for example:
 
