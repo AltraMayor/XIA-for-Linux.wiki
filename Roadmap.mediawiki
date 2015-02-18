@@ -22,7 +22,7 @@ Status: Not started
 This principal will highlight Linux XIA as a layerless network stack, and enable a cleaner implementation of NWP in userland.
 
 
-==Porting open source web applications (OSSAPP)==
+==Porting web applications==
 Depends on: TCP-like transport<BR>
 Developer: Alexander Breen<BR>
 Status: started
