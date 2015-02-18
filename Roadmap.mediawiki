@@ -1,6 +1,8 @@
 This page centralizes the list of projects being worked on, ideas for future projects, list of implemented projects, and projects and ideas that have failed due to some unknown reason at the they were conceived.
 
-The intent of this roadmap is to guide our community to better allocate our efforts. In addition, this roadmap should also give newcomers an opportunity to understand where Linux XIA is, how we are organized, and what they can do to help.
+The intent of this roadmap is to guide our community to better allocate our efforts. In addition, this roadmap should give newcomers an opportunity to understand where Linux XIA is, how our efforts are organized, and what you can do to help.
+
+If you are looking for something to work on, and find this roadmap too rough, check out our [[Ideas list]].
 
 =Claimed projects=
 
