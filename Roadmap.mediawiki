@@ -52,6 +52,16 @@ Status: Not started
 
 Simplify the work that applications have to do to create XIP addresses.
 
+==I4ID, X4ID Principals==
+Status: Not started
+
+These principals offer a gradual migration plan from IPv4 to pure XIA networks.
+
+==Port BIND to XIA==
+Status: Not started
+
+The idea is to have a name resolution for XIA. A new resource record type is needed for XIP addresses.
+
 ==Fleshing NWP out==
 Depends on: Local HIDs be bound to network interfaces, and intrinsic security for SID principal<BR>
 Status: Not started<BR>
@@ -112,16 +122,6 @@ Although raw sockets are hardly going to be useful at beginning, they are easier
 
 Raw sockets have to be redesigned to be a way of first testing ideas for principals in userland.
 
-==I4ID, X4ID Principals==
-Status: Not started
-
-These principals offer a gradual migration plan from IPv4 to pure XIA networks.
-
-==Port BIND to XIA==
-Status: Not started
-
-The idea is to have a name resolution for XIA. A new resource record type is needed for XIP addresses.
-
 
 =Research projects=
 
@@ -132,8 +132,7 @@ The following projects explore less understood aspects of XIA. Their outcomes ca
 # Present the most relevant papers in our group meetings. Remember to announce the link to your related work page. You may get good feedback, more references from our group, and someone may even want to join your effort.
 
 ==Global Congestion control==
-Depends on: TCP-like transport
-
+Depends on: TCP-like transport<BR>
 Status: Not started
 
 If a congestion control solution could be implemented just above XIP and below all principals, it would automatically make everything congestion control aware. There are plenty of challenges here, TCP/IP offers no example, and there is little literature about this. TCP/IP, for example, does not enforce congestion control, which is left to protocol as a measure of good citizenship. Moreover, any congestion control protocol should be friendly to TCP's congestion control in order to avoid disrupting most of the Internet traffic.
