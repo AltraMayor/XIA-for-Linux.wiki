@@ -1,6 +1,6 @@
 The implementation steps of Linux XIA stack are described below. The roadmap presented here is a working in progress, it evolves as new information become available.
 
-=To be done=
+=Claimed projects=
 
 ==Implementing a video application for XIA==
 Status: started
@@ -56,84 +56,9 @@ Status: Not started
 Providing intra-domain routing is fundamental to allow users to build testbeds comprised of more than a few machines. Quagga (http://www.quagga.net/) offers a good starting point to avoid developing from scratch.
 
 
-=DONE=
+=Not claimed projects=
 
-==XIP Foundation==
-Depends on: none
-
-Status: DONE
-
-Here is the list of implemented items necessary for the foundation of XIP:
-# XIP routing tables. It was implemented with a sophisticated lock mechanism that supports concurrent writes, lockless reads, and on-demand expansion.
-# Support for RTNetlink API. RTNetlink API allows one to write routing daemons in userland, and applications to manage the XIP stack. Notice that RTNetlink API is the same API daemons like Quagga (http://www.quagga.net/) use to manage IP's routing tables.
-# Applications to manage configuration (package xiaconf). Package xiaconf is a analogue of iproute2 for XIA, that is, xiaconf is a collection of utilities for controlling an XIA stack.
-# Principals as independent kernel modules. Not only does it make developing new principals easier, it also bounds the complexity of the whole code since all principals are independent.
-# Support for LXC (http://lxc.sourceforge.net/). LXC is relevant for two reasons, it simplifies sophisticate testing/debugging, and is a cutting-edge virtualization mechanism supported in Linux that makes it important to push XIA for cloud providers/users. Although LXC is not trivial to understand, it turned out that supporting LXC took little coding effort and helped to organize the code.
-# Forwarding API for principals with support for fast path (Linux DST subsystem) and positive dependency. Positive dependency is important to avoid flushing routing cache whenever an modification in the routing table is made; otherwise the performance could be even worse than slow path, and would produce traffic hiccups in busy routers.
-
-
-==HID principal==
-Depends on: Foundation
-
-Status: DONE
-
-HID principal integrates with XIP's routing table, application <tt>xip</tt>, and packet forwarding. HID also implements a very simple version of Neighbor Watch Protocol (NWP) that fills in a role similar to ARP's one in IPv4.
-
-
-==AD principal==
-Depends on: Foundation
-
-Status: DONE
-
-AD principal integrates with XIP's routing table, application xip, and packet forwarding.
-
-==eXpressive Datagram Principal (XDP)==
-Depends on: XIPNIC
-
-Status: Done
-
-XDP implements a UDP-like protocol, but it's header less. XDP doesn't add checksum, and since XIP doesn't support fragmentation, neither does XDP.
-
-
-==Negative dependency bookkeeping for XIP DST tables==
-Depends on: Foundation and principals AD, HID, and XDP
-
-Status: Done
-
-XIP DST entries must be invalidated when they rely on the non-existence of either a principal (i.e. the principal isn't loaded into the kernel), or an XID of a known principal; a principal becomes known when it's loaded in the kernel. Negative dependency is essential in XIP because routing cache will end up making wrong decisions without it.
-
-
-==TCP-like transport (SID principal)==
-Depends on: UDP-like transport
-
-Status: Done
-
-The idea here is to have connection state, reliable delivery, flow control, and optional ordered delivery. We ported Serval to XIA; Serval offers all these features and more.
-
-
-==U4ID and United4ID Principals==
-Status: Done
-
-These principals allow Linux XIA to interoperate with IPv4 networks, and Click XIA's variation of U4ID.
-
-==zFilter Principal==
-Status: Done
-
-It is multicast principal that does not keep state per multicast group, but router's neighbors.
-
-
-=Not Priority=
-
-The following items are good-to-have features that we are not working on right now, but we'll come back to them at an opportune time.
-
-==Global Congestion control==
-Depends on: TCP-like transport
-
-Status: Not started
-
-At this stage one can have a testbed to experiment congestion control algorithms. If the congestion control solution could be implemented as a header just above XIP and below all others, it would automatically make everything congestion control aware! The code must also discover the Path MTU.
-
-Serval implements TCP-like congestion control, and the idea of having a global congestion control is being postponed to when we have a better idea how to implement it.
+The following projects implement good-to-have features that we are not working on right now, but we'll come back to them at an opportune time. If you choose to work on one of them, please announce it on our mailing list.
 
 
 ==Link-layer header cache in HIDs==
@@ -208,6 +133,87 @@ Simplify the work that applications have to do to create XIP addresses.
 Status: Not started
 
 The idea is to have a name resolution for XIA. A new resource record type is needed for XIP addresses.
+
+
+=Research projects=
+
+The following projects explore less understood aspects of XIA. Their outcomes can lead to discoveries and publications, or painful failures. If you dare work on one of them, the general recommendation is as follows:
+
+# Start researching the literature. [https://scholar.google.com.br/ Google scholar] is a really good starting point. Read as many related papers as you can find. Write a "related work" page that summarizes the paper you read.
+# If you decide to keep going, announce your project on our mailing list.
+# Present the most relevant papers in our group meetings. Remember to announce the link to your related work page. You may get good feedback, more references from our group, and someone may even want to join your effort.
+
+==Global Congestion control==
+Depends on: TCP-like transport
+
+Status: Not started
+
+If a congestion control solution could be implemented just above XIP and below all principals, it would automatically make everything congestion control aware. There are plenty of challenges here, TCP/IP offers no example, and there is little literature about this. TCP/IP, for example, does not enforce congestion control, which is left to protocol as a measure of good citizenship. Moreover, any congestion control protocol should be friendly to TCP's congestion control in order to avoid disrupting most of the Internet traffic.
+
+=Implemented projects=
+
+==XIP Foundation==
+Depends on: none
+
+Status: DONE
+
+Here is the list of implemented items necessary for the foundation of XIP:
+# XIP routing tables. It was implemented with a sophisticated lock mechanism that supports concurrent writes, lockless reads, and on-demand expansion.
+# Support for RTNetlink API. RTNetlink API allows one to write routing daemons in userland, and applications to manage the XIP stack. Notice that RTNetlink API is the same API daemons like Quagga (http://www.quagga.net/) use to manage IP's routing tables.
+# Applications to manage configuration (package xiaconf). Package xiaconf is a analogue of iproute2 for XIA, that is, xiaconf is a collection of utilities for controlling an XIA stack.
+# Principals as independent kernel modules. Not only does it make developing new principals easier, it also bounds the complexity of the whole code since all principals are independent.
+# Support for LXC (http://lxc.sourceforge.net/). LXC is relevant for two reasons, it simplifies sophisticate testing/debugging, and is a cutting-edge virtualization mechanism supported in Linux that makes it important to push XIA for cloud providers/users. Although LXC is not trivial to understand, it turned out that supporting LXC took little coding effort and helped to organize the code.
+# Forwarding API for principals with support for fast path (Linux DST subsystem) and positive dependency. Positive dependency is important to avoid flushing routing cache whenever an modification in the routing table is made; otherwise the performance could be even worse than slow path, and would produce traffic hiccups in busy routers.
+
+
+==HID principal==
+Depends on: Foundation
+
+Status: DONE
+
+HID principal integrates with XIP's routing table, application <tt>xip</tt>, and packet forwarding. HID also implements a very simple version of Neighbor Watch Protocol (NWP) that fills in a role similar to ARP's one in IPv4.
+
+
+==AD principal==
+Depends on: Foundation
+
+Status: DONE
+
+AD principal integrates with XIP's routing table, application xip, and packet forwarding.
+
+==eXpressive Datagram Principal (XDP)==
+Depends on: XIPNIC
+
+Status: Done
+
+XDP implements a UDP-like protocol, but it's header less. XDP doesn't add checksum, and since XIP doesn't support fragmentation, neither does XDP.
+
+
+==Negative dependency bookkeeping for XIP DST tables==
+Depends on: Foundation and principals AD, HID, and XDP
+
+Status: Done
+
+XIP DST entries must be invalidated when they rely on the non-existence of either a principal (i.e. the principal isn't loaded into the kernel), or an XID of a known principal; a principal becomes known when it's loaded in the kernel. Negative dependency is essential in XIP because routing cache will end up making wrong decisions without it.
+
+
+==TCP-like transport (SID principal)==
+Depends on: UDP-like transport
+
+Status: Done
+
+The idea here is to have connection state, reliable delivery, flow control, and optional ordered delivery. We ported Serval to XIA; Serval offers all these features and more.
+
+
+==U4ID and United4ID Principals==
+Status: Done
+
+These principals allow Linux XIA to interoperate with IPv4 networks, and Click XIA's variation of U4ID.
+
+==zFilter Principal==
+Status: Done
+
+It is multicast principal that does not keep state per multicast group, but router's neighbors.
 
 
 =OUT OF ROADMAP=
