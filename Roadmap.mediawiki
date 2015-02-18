@@ -7,35 +7,31 @@ If you are looking for something to work on, and find this roadmap too rough, ch
 =Claimed projects=
 
 ==Making into Linus' source tree==
-Depend on: reaching enough code maturity
-Developer: Michel Machado
-
+Depend on: reaching enough code maturity<BR>
+Developer: Michel Machado<BR>
 Status: started
 
 Linux XIA is not yet mature enough for production, but we do think that broader exposure will help us to move forward faster, and get more in tune with the interested community. This project will figure out how we can submit our code upstream, do all required work, and, hopefully, go mainline.
 
 
 ==Ether Principal==
-Depends on: no dependencies
-Developer: Michel Machado
-
+Depends on: no dependencies<BR>
+Developer: Michel Machado<BR>
 Status: Not started
 
 This principal will highlight Linux XIA as a layerless network stack, and enable a cleaner implementation of NWP in userland.
 
 
 ==Porting open source web applications (OSSAPP)==
-Depends on: TCP-like transport
-Developer: Alexander Breen
-
+Depends on: TCP-like transport<BR>
+Developer: Alexander Breen<BR>
 Status: started
 
 Bringing iperf, nginx, and Firefox to XIA allows one to test and demo a lot of things.
 
 ==Porting VLC and Live555==
-Depends on: UDP- and TCP-like transports
-Developer: Yuguang Li
-
+Depends on: UDP- and TCP-like transports<BR>
+Developer: Yuguang Li<BR>
 Status: started
 
 VLC and Live555 are client and server video applications. Their port to XIA will enhance our demos, and allow one to explore principals that can improve video transmissions. The importance of this effort comes from the large fraction of the total Internet traffic that is nowadays dedicated to video.
@@ -45,18 +41,20 @@ VLC and Live555 are client and server video applications. Their port to XIA will
 
 The following projects implement good-to-have features that we are not working on right now, but we'll come back to them at an opportune time. If you choose to work on one of them, please announce it on our mailing list.
 
-
-==Retrofitting OSPF for XIA==
-Depends on: Local HIDs be bound to network interfaces
-
+==Retrofitting BGP/OSPF for XIA==
+Depends on: LPM principal<BR>
 Status: Not started
 
-Providing intra-domain routing is fundamental to allow users to build testbeds comprised of more than a few machines. Quagga (http://www.quagga.net/) offers a good starting point to avoid developing from scratch.
+Providing intra-domain routing is fundamental to allow users to build testbeds comprised of more than a few machines. [http://bird.network.cz/ Bird] or [http://www.quagga.net/ Quagga] are good starting points to avoid developing from scratch.
+
+==Macro XIP Addresses==
+Status: Not started
+
+Simplify the work that applications have to do to create XIP addresses.
 
 ==Fleshing NWP out==
-Depends on: Local HIDs be bound to network interfaces, and intrinsic security for SID principal
-
-Status: Not started
+Depends on: Local HIDs be bound to network interfaces, and intrinsic security for SID principal<BR>
+Status: Not started<BR>
 
 A very simple version of NWP is implemented inside of HID's kernel module, but this protocol has a lot of potential to grow, for example:
 
@@ -71,8 +69,7 @@ The last item would eliminate the need for DHCP, and can be seem is just an exte
 Moreover, given the great complexity a full implementation of NWP would show, it should be fleshed out in userland. Thus, the current NWP in the kernel should be removed, and all communication with the kernel to maintain the neighbor table must go through Netlink.
 
 ==Link-layer header cache in HIDs==
-Depends on: HID
-
+Depends on: HID<BR>
 Status: Not started
 
 Since Linux's "neighbour" (British spelling) subsystem, which links network devices to network protocols, is built under the assumption of an ARP-like protocol being used, HID does not support this subsystem. This requires that HID principal fills in a notoriously gap: link-layer header cache.
@@ -81,62 +78,44 @@ In order to cache L2 headers, HID principal must support MAC-address changes lik
 
  ip link set eth0 lladrr 01:02:03:04:05:06
 
-
 ==Local HIDs be bound to network interfaces==
-Depends on: HID principal and Fast path's dependency bookkeeping
-
+Depends on: HID principal and Fast path's dependency bookkeeping<BR>
 Status: Not started
 
 Currently, an HID is bound to a machine and thus available on all network interfaces, however, this makes testing forwarding harder, and limits network administrators' control on the topology of their networks. The solution is to bound HIDs to one or more network interfaces in a similiar way to IPv6, in which an IPv6 is bound to a machine, but scoped to network interfaces.
 
-
 ==Fleshing intrinsic security out for SID principal==
-Depends on: Congestion control, TCP-like transport, and Fast-path
-
+Depends on: Congestion control, TCP-like transport, and Fast-path<BR>
 Status: Not started
 
 Linux kernel doesn't include an RSA implementation because its maintainers have found that all current demands can be properly handled in userland. There's an on-going work being done by Dmitry Kasatkin <dmitry.kasatkin@intel.com> that focuses on a mobile devices demand, and will, as a side-effect, bring an efficient RSA implementation into the kernel when it passes the mainterners' requirements. Once this is clear, all algorithms to implement intrinsic security will be available in the kernel.
 
 Having intrinsic security for SIDs will serve as a template for all other principals.
 
-
 ==CID principal==
-Depends on: Fast-path
-
+Depends on: Fast-path<BR>
 Status: Not started
 
 Implementing CID principal for Linux XIA.
 
-
 ==Scion routing==
-Depends on: TCP-like transport
-
+Depends on: TCP-like transport<BR>
 Status: Not started
 
 Setting up a huge testbed without Scion requires too many routing tables to define.
 
-
 ==Raw sockets==
-Depends on: Foundation
-
+Depends on: Foundation<BR>
 Status: Not started
 
 Although raw sockets are hardly going to be useful at beginning, they are easier to implement, and having them working first gives the whole code a good structure to build on.
 
 Raw sockets have to be redesigned to be a way of first testing ideas for principals in userland.
 
-
-==I4ID, X4ID, LPM Principals==
+==I4ID, X4ID Principals==
 Status: Not started
 
-These principals offer a gradual migration plan from IPv4 to pure XIA networks. They are not needed at this point. Given that LPM has other uses, it has higher changes of being implemented before the others.
-
-
-==Macro XIP Addresses==
-Status: Not started
-
-Simplify the work that applications have to do to create XIP addresses.
-
+These principals offer a gradual migration plan from IPv4 to pure XIA networks.
 
 ==Port BIND to XIA==
 Status: Not started
