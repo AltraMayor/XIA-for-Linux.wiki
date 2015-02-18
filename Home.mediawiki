@@ -47,7 +47,7 @@ The answer to this question depends on your role. The following paragraphs give 
 
 '''Network researchers.''' If you have designed a network architecture, you may be now facing questions related to how to implement and test this new architecture, how to incrementally deploy it, and how to interoperate with TCP/IP. Linux XIA offers you the chance of implementing only the components that make your architecture unique and saving time by reusing components already implemented by others such as inter- and intra-networking forwarding, reliable transport, and interoperability with TCP/IP.
 
-'''Linux kernel developers.''' Have you ever wondered what would be the equivalent to Linux's virtual file system (VFS) interface in networks? We have built this interface. If you map file systems to principals, the VFS interface would be XIP, the protocol that binds all principals together in XIA. Imagine what one can do with this new flexibility, and help us to move faster toward a world in which having a new network functionality that doesn't need and can't live with IP doesn't require starting a new network stack from scratch.
+'''Linux kernel developers.''' Have you ever wondered what would be the equivalent to Linux's virtual file system (VFS) interface in networks? We have built this interface. If you map file systems to principals, the VFS interface would be XIP, the protocol that binds all principals together in XIA. Imagine what one can do with this new flexibility, and help us to move faster toward a world in which having a new network functionality that doesn't need and can't live with IP doesn't require starting a new network stack from scratch. Check our [[Roadmap]] out.
 
 '''General hackers.''' If you're looking for interesting projects to work on, browse our code, check our [[Ideas list]], or ask for things to do on our mailing list. Linux XIA is a young project full of small things that can get you started, and has plenty of opportunities to explore what computer networks can really be.
 
@@ -55,7 +55,7 @@ The answer to this question depends on your role. The following paragraphs give 
 
 =What can Linux XIA already do?=
 
-Below is a list of features available in Linux XIA. This list does not intend to be exhaustive nor suggest that Linux XIA is production ready, but to give a sense of maturity of the codebase to newcomers. A network stack is a large piece of software, and Linux XIA is still a young project. A short-term [[Roadmap]] is available as well.
+Below is a list of features available in Linux XIA. This list does not intend to be exhaustive nor suggest that Linux XIA is production ready, but to give a sense of maturity of the codebase to newcomers. A network stack is a large piece of software, and Linux XIA is still a young project. A [[Roadmap]] is available as well.
 
 * Fully independent network stack. If it were practical to compile a Linux kernel without TCP/IP, XIA would still work;
 * Loading/unloading of principals on-the-fly. This simplifies deployment, testing, and debugging of principals;
