@@ -21,6 +21,9 @@ Status: Not started
 
 This principal will highlight Linux XIA as a layerless network stack, and enable a cleaner implementation of NWP in userland.
 
+Ether principal should follow the example of Linux's "neighbour" (British spelling) subsystem, which links network devices to network protocols, and cache link-layer headers. In order to cache L2 headers, HID principal must support MAC-address changes like the one shown in this example:
+
+ ip link set eth0 lladrr 01:02:03:04:05:06
 
 ==Porting web applications==
 Depends on: TCP-like transport<BR>
