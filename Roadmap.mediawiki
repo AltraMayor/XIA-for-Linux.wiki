@@ -24,13 +24,21 @@ Status: Not started
 This principal will highlight Linux XIA as a layerless network stack, and enable a cleaner implementation of NWP in userland.
 
 
-==Patching open source applications (OSSAPP)==
+==Porting open source web applications (OSSAPP)==
 Depends on: TCP-like transport
 Developer: Alexander Breen
 
 Status: started
 
 Bringing iperf, nginx, and Firefox to XIA allows one to test and demo a lot of things.
+
+==Porting VLC and Live555==
+Depends on: UDP- and TCP-like transports
+Developer: Yuguang Li
+
+Status: started
+
+VLC and Live555 are client and server video applications. Their port to XIA will enhance our demos, and allow one to explore principals that can improve video transmissions. The importance of this effort comes from the large fraction of the total Internet traffic that is nowadays dedicated to video.
 
 
 =Not claimed projects=
