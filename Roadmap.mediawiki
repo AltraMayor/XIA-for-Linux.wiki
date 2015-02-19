@@ -42,13 +42,13 @@ VLC and Live555 are client and server video applications. Their port to XIA will
 
 =Not claimed projects=
 
-The following projects implement good-to-have features that we are not working on right now, but we'll come back to them at an opportune time. If you choose to work on one of them, please announce it on our mailing list.
+The following projects describe ideas we want implemented, but nobody is working on. We'll come back to them at an opportune time. If you choose to work on one of them, please announce it on our mailing list.
 
 ==Retrofitting BGP/OSPF for XIA==
 Depends on: LPM principal<BR>
 Status: Not started
 
-Providing intra-domain routing is fundamental to allow users to build testbeds comprised of more than a few machines. Retrofitting BGP/OSPF to XIA would provide XIA users with a "simple" way to build large XIA networks. [http://bird.network.cz/ Bird] or [http://www.quagga.net/ Quagga] are good starting points to avoid developing from scratch.
+Providing inter- and intra-domain routing is fundamental to allow users to build testbeds comprised of more than a few machines. Retrofitting BGP/OSPF to XIA would provide XIA users with a "simple" way to build large XIA networks. [http://bird.network.cz/ Bird] or [http://www.quagga.net/ Quagga] are good starting points to avoid developing from scratch.
 
 ==Macro XIP Addresses==
 Status: Not started
@@ -110,7 +110,7 @@ Status: Not started
 Having Linux XIA on Raspberry Pi would open the door to have Linux XIA on embedded solutions. For example, home and car networks. An idea to showcase this port is to send videos and pictures captured with a Pi camera using the [[Digital fountain]].
 
 ==CID principal==
-Depends on: Fast-path<BR>
+Depends on: None<BR>
 Status: Not started
 
 Implementing CID principal for Linux XIA.
