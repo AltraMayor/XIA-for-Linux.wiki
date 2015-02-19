@@ -25,7 +25,15 @@ This example can be found on the page [[An exemplifying demo]], which includes a
 
 ===Shouldn't the source address DAG always be the inverse of the destination address DAG?===
 
+In some cases, the source address DAG is the inverse of the destination address DAG, but this is not necessarily true. To new users of XIA, it is perhaps tempting to think of the DAGs as path specifications through the network, so it would only be natural to follow the reverse path back to the source. However, the DAG does not specify a path. The DAG is used to express an intent to the network, and typically the destination intent cannot be expressed in the same way as the source intent.
+
+In a simple example, consider a client that wants to send a request to a server, and uses a destination DAG that looks like AD_1->HID_1->XDP_1 to do so. AD_1 identifies the server's administrative domain, HID_1 identifies the server, and XDP_1 identifies a socket listening on the server. When the server receives the request and goes to respond to it, notice that it would not make sense to send data back to the client through the reverse DAG, XDP_1->HID_1->AD_1, since none of this information is related to the cilent!
+
 ===Why is the XID field 160 bits (20 bytes) long?===
+
+The original reasoning behind having such a large identifier space was two-fold. First, having a large address space would reduce the possibility of address space depletion. Since XIA must be able to address very large sets of entities, such as identifying globally-unique pieces of content, the address space must also be large. Second, XIDs typically are cryptographically secure identifiers, and a longer identifier is more secure than a shorter identifier.
+
+It has also been discovered that XIDs can serve as data structures. For example, the zFilter principal uses the XID field as a Bloom filter. It has proven beneficial to have ample space to store information for these kinds of principals.
 
 ===How are XIA addresses generated?===
 
