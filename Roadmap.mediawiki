@@ -117,14 +117,6 @@ Status: Not started
 
 Setting up a huge testbed without Scion requires too many routing tables to define.
 
-==Raw sockets==
-Depends on: Foundation<BR>
-Status: Not started
-
-Although raw sockets are hardly going to be useful at beginning, they are easier to implement, and having them working first gives the whole code a good structure to build on.
-
-Raw sockets have to be redesigned to be a way of first testing ideas for principals in userland.
-
 
 =Research projects=
 
@@ -217,10 +209,14 @@ It is multicast principal that does not keep state per multicast group, but rout
 
 XIP addresses are not going to be associated to network devices like IP addresses are. XIP addresses do not have the same semantic of an IP address. Even XIDs are not assigned to interfaces, for example, an HID is associated to a machine, not an interface.
 
-Supporting implementing principals in userland is not on the roadmap anymore because it turned out that each principal makes use of different kernel APIs to work, and restricting userland principals to a set of kernel APIs would limit userland principals' scope. Moreover, Linux prototype has successfully been able to componentize principals as kernel modules.
-
 ==Designing an ICMP-like protocol==
 
 This new protocol must support dynamic extensions in order to allow unforseen principals to use it for unforseen messages.
 
 It turned out that to support evolution, each principal must implement its own messages when need, and that a principal dedicated to diagnosis is the way to fill the remaining gaps of not having an ICMP-like protocol.
+
+==Raw sockets==
+Depends on: Foundation<BR>
+Status: Not started
+
+Raw sockets was thought as a way of first testing ideas for principals in userland. However, Implementing principals in userland is not on the roadmap anymore because it turned out that each principal makes use of different kernel APIs to work, and restricting userland principals to a set of kernel APIs would limit userland principals' scope. Moreover, Linux prototype has successfully been able to componentize principals as kernel modules.
