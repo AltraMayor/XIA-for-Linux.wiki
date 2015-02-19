@@ -101,7 +101,7 @@ Instead of dropping HID principal entirely, one should implement a new HID princ
 Depends on: TCP-like transport<BR>
 Status: Not started
 
-Linux kernel does not include a full RSA implementation because its maintainers believe that all current demands can be properly handled in userland. [http://elinux.org/Support_asymetric_RSA_in_Crypto_API This page] holds some links about this issue. The current implementation only supports signature verification. Without RSA, implementing intrinsic security is daunting.
+Linux kernel does not include a full RSA implementation because its maintainers believe that all current demands can be properly handled in userland. [http://elinux.org/Support_asymetric_RSA_in_Crypto_API This page] holds some links about this issue. [https://github.com/AltraMayor/XIA-for-Linux/blob/xia/crypto/asymmetric_keys/rsa.c The current implementation] only supports signature verification. Without RSA, implementing intrinsic security is daunting.
 
 ==CID principal==
 Depends on: Fast-path<BR>
