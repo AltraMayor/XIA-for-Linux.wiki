@@ -111,12 +111,6 @@ Status: Not started
 
 Implementing CID principal for Linux XIA.
 
-==Scion routing==
-Depends on: TCP-like transport<BR>
-Status: Not started
-
-Setting up a huge testbed without Scion requires too many routing tables to define.
-
 
 =Research projects=
 
