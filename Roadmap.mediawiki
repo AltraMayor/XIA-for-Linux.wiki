@@ -97,13 +97,11 @@ Once NWP is in userland and flesh out, the current HID principal will lose meani
 
 Instead of dropping HID principal entirely, one should implement a new HID principal that simply redirects to Ether principal in order to keep compatibility with Click XIA.
 
-==Fleshing intrinsic security out for SID principal==
-Depends on: Congestion control, TCP-like transport, and Fast-path<BR>
+==Fleshing intrinsic security out==
+Depends on: TCP-like transport<BR>
 Status: Not started
 
-Linux kernel doesn't include an RSA implementation because its maintainers have found that all current demands can be properly handled in userland. There's an on-going work being done by Dmitry Kasatkin <dmitry.kasatkin@intel.com> that focuses on a mobile devices demand, and will, as a side-effect, bring an efficient RSA implementation into the kernel when it passes the mainterners' requirements. Once this is clear, all algorithms to implement intrinsic security will be available in the kernel.
-
-Having intrinsic security for SIDs will serve as a template for all other principals.
+Linux kernel does not include a full RSA implementation because its maintainers believe that all current demands can be properly handled in userland. [http://elinux.org/Support_asymetric_RSA_in_Crypto_API This page] holds some links about this issue. The current implementation only supports signature verification. Without RSA, implementing intrinsic security is daunting.
 
 ==CID principal==
 Depends on: Fast-path<BR>
