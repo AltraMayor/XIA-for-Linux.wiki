@@ -140,8 +140,7 @@ Status: Done
 The application will take advantage of zFilter principal to multicast videos, and erasure codes to make the transmission reliable. Read about the [[Digital fountain]].
 
 ==XIP Foundation==
-Depends on: none
-
+Depends on: None<BR>
 Status: Done
 
 Here is the list of implemented items necessary for the foundation of XIP:
@@ -152,45 +151,35 @@ Here is the list of implemented items necessary for the foundation of XIP:
 # Support for LXC (http://lxc.sourceforge.net/). LXC is relevant for two reasons, it simplifies sophisticate testing/debugging, and is a cutting-edge virtualization mechanism supported in Linux that makes it important to push XIA for cloud providers/users. Although LXC is not trivial to understand, it turned out that supporting LXC took little coding effort and helped to organize the code.
 # Forwarding API for principals with support for fast path (Linux DST subsystem) and positive dependency. Positive dependency is important to avoid flushing routing cache whenever an modification in the routing table is made; otherwise the performance could be even worse than slow path, and would produce traffic hiccups in busy routers.
 
-
 ==HID principal==
-Depends on: Foundation
-
+Depends on: Foundation<BR>
 Status: Done
 
 HID principal integrates with XIP's routing table, application <tt>xip</tt>, and packet forwarding. HID also implements a very simple version of Neighbor Watch Protocol (NWP) that fills in a role similar to ARP's one in IPv4.
 
-
 ==AD principal==
-Depends on: Foundation
-
+Depends on: Foundation<BR>
 Status: Done
 
 AD principal integrates with XIP's routing table, application xip, and packet forwarding.
 
 ==eXpressive Datagram Principal (XDP)==
-Depends on: XIPNIC
-
+Depends on: XIPNIC<BR>
 Status: Done
 
 XDP implements a UDP-like protocol, but it's header less. XDP doesn't add checksum, and since XIP doesn't support fragmentation, neither does XDP.
 
-
 ==Negative dependency bookkeeping for XIP DST tables==
-Depends on: Foundation and principals AD, HID, and XDP
-
+Depends on: Foundation and principals AD, HID, and XDP<BR>
 Status: Done
 
 XIP DST entries must be invalidated when they rely on the non-existence of either a principal (i.e. the principal isn't loaded into the kernel), or an XID of a known principal; a principal becomes known when it's loaded in the kernel. Negative dependency is essential in XIP because routing cache will end up making wrong decisions without it.
 
-
 ==TCP-like transport (SID principal)==
-Depends on: UDP-like transport
-
+Depends on: UDP-like transport<BR>
 Status: Done
 
 The idea here is to have connection state, reliable delivery, flow control, and optional ordered delivery. We ported Serval to XIA; Serval offers all these features and more.
-
 
 ==U4ID and United4ID Principals==
 Status: Done
