@@ -1,6 +1,6 @@
-==Wireshark's XIA extension==
+==XIP addresses and Wireshark's XIA extension==
 
-===Why does Wireshark show most of destination DAGs with an '!' at the front, and '*' at the edges?===
+===Why does Wireshark show most destination DAGs with an '!' at the front, and '*' at the edges?===
 
 The string format to print out DAGs is documented at [[Human readable XIP address format]]. From that page, one reads the following: ''The prefix "!" indicates that the address is invalid. Any index greater than 35 (i.e. 'z') is represented by '+', and an empty edge by '*'.''
 
@@ -10,3 +10,19 @@ is in topological order, etc.
 This function assumes that addresses come from userland, so they cannot have chosen edges, and that is the reason most destination addresses in packets on a wire will be invalid. One may want to have a special version of this function for Wireshark, but nobody has worked on it yet.
 
 Once an address is deemed invalid, all edges are printed out, including empty edges, in order to help with debugging cases like "-2**9", that is, an edge after an empty edge.
+
+===Why do some edges in XIP addresses refer back to node 0 of the DAG? Is this a cycle?===
+
+===Shouldn't the source address DAG always be the inverse of the destination address DAG?===
+
+===Why is the XID field 160 bits (20 bytes) long?===
+
+===How are XIA addresses generated?===
+
+==Linux XIA==
+
+===When the routing table is updated, how does the routing cache (the DST table) stay synchronized?===
+
+===Is there any documentation I can read?===
+
+===What's the best way to start working with Linux XIA?===
