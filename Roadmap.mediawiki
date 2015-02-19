@@ -126,7 +126,15 @@ The following projects explore less understood aspects of XIA. Their outcomes ca
 
 Make the journey your destination. Research is in general rewarding, but it can also be painful. Do not give up on your project because you may not have the qualifications at beginning, or the challenges may seem daunting, or after the first failures. While persistence is going to be key to overcome the difficulties, keep your eyes open to opportunities that you may find during the project. This last point is well captured by Nobel prize-winning biochemist Albert Szent-Györgyi: "A discovery is said to be an accident meeting a prepared mind."
 
-==Global Congestion control==
+==End Denial of Service==
+Depends on: lots of courage<BR>
+Status: Not started
+
+Denial of Service (DoS) can grow out of control and well threaten the Internet as we know it. A complete solution for this problem is not known yet. This project intends to explore the design space to figure out if one can create a set of principals that can be widely deployed, implement some form of robust communication between clients and servers, and impose a high cost to those executing DoSes. The solution may not allow communication between clients, for example.
+
+If successful, this project could well be the reason people would take to embrace XIA in production.
+
+==Global congestion control==
 Depends on: TCP-like transport<BR>
 Status: Not started
 
