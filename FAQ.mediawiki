@@ -2,7 +2,7 @@
 
 ===Why does Wireshark show most destination DAGs with an '!' at the front, and '*' at the edges?===
 
-The string format to print out DAGs is documented at [[Human readable XIP address format]]. From that page, one reads the following: ''The prefix "!" indicates that the address is invalid. Any index greater than 35 (i.e. 'z') is represented by '+', and an empty edge by '*'.''
+The string format used to print out DAGs is documented at [[Human readable XIP address format]]. From that page, one reads the following: ''The prefix "!" indicates that the address is invalid. Any index greater than 35 (i.e. 'z') is represented by '+', and an empty edge by '*'.''
 
 The function that tests if an address is valid or not checks many things as one can verify in the source code, for example, that the DAG is a single component, that there is no edge after an empty edge, the DAG
 is in topological order, etc.
@@ -19,15 +19,15 @@ This question can arise when considering addresses like the following:
  zf-0110000000000000000000000000000000000000-2:
  xdp-007f4e38904e83634acc7e1340ef7665e3f1f57b-210
 
-It appears as if the edges coming out of the last node of the DAG (the XDP) are directed toward the previous nodes, such as 0 (the U4ID), 1 (the zF), or 2 (the XDP itself). However, the last node of the DAG is a sink, meaning that it does not have any outgoing edges. The edges of the sink represent the edges of entry node.
+It appears as if the edges coming out of the last node of the DAG (the XDP) are directed toward the previous nodes, such as 0 (the U4ID), 1 (the zF), or 2 (the XDP itself). However, the last node of a DAG is always a sink, so the last node does not have any outgoing edges. The edges of the last node represent the edges of the entry node.
 
-This example can be found on the page [[An exemplifying demo]], which includes a image of the DAG that may help you to understand what the textual representation above is trying to show. More information about the address grammar can be found on the page [[Human readable XIP address format]].
+This example can be found on the page [[An exemplifying demo]], which includes an image of the DAG that may help you to understand what the textual representation above is trying to show. More information about the address grammar can be found on the page [[Human readable XIP address format]].
 
 ===Shouldn't the source address DAG always be the inverse of the destination address DAG?===
 
 In some cases, the source address DAG is the inverse of the destination address DAG, but this is not necessarily true. To new users of XIA, it is perhaps tempting to think of the DAGs as path specifications through the network, so it would only be natural to follow the reverse path back to the source. However, the DAG does not specify a path. The DAG is used to express an intent to the network, and typically the destination intent cannot be expressed in the same way as the source intent.
 
-In a simple example, consider a client that wants to send a request to a server, and uses a destination DAG that looks like AD_1->HID_1->XDP_1 to do so. AD_1 identifies the server's administrative domain, HID_1 identifies the server, and XDP_1 identifies a socket listening on the server. When the server receives the request and goes to respond to it, notice that it would not make sense to send data back to the client through the reverse DAG, XDP_1->HID_1->AD_1, since none of this information is related to the cilent!
+In a simple example, consider a client that wants to send a request to a server, and uses a destination DAG that looks like AD_1->HID_1->XDP_1 to do so. AD_1 identifies the server's administrative domain, HID_1 identifies the server, and XDP_1 identifies a socket listening on the server. When the server receives the request and goes to respond to it, notice that it would not make sense to send data back to the client through the reverse DAG, XDP_1->HID_1->AD_1, since none of this information is related to the client.
 
 ===Why is the XID field 160 bits (20 bytes) long?===
 
