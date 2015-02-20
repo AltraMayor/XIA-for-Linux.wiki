@@ -31,7 +31,7 @@ Consider this simple example, a client wants to send a request to a server, and 
 
 ===Why is the XID field 160 bits (20 bytes) long?===
 
-The original reasoning behind having such a large identifier space was two-fold. First, having a large address space would reduce the possibility of address space depletion. Since XIA must be able to address very large sets of entities, such as identifying globally-unique pieces of content, the address space must also be large. Second, XIDs typically are cryptographically secure identifiers, and a longer identifier is more secure than a shorter identifier.
+The original reasoning behind having such a large identifier space was two-fold. First, having a large address space would reduce the possibility of address space depletion. Since XIA must be able to address very large sets of entities, such as identifying globally-unique pieces of content, the address space must be quite large. Second, XIDs typically are cryptographically secure identifiers, and a longer identifier is more secure than a shorter identifier.
 
 It has also been discovered that XIDs can serve as data structures. For example, the zFilter principal uses the XID field as a Bloom filter. It has proven beneficial to have ample space to store information for these kinds of principals.
 
