@@ -18,6 +18,8 @@ We're going to have a Google Hangout for our next group meetings, so you can par
 
 In case you have a personal question that you don't feel comfortable posting in our mailing list, e-mail me: michel at digirati dot com dot br. Please use your discretion and don't e-mail me directly if your question can be read by others.
 
+-- ''Michel Machado'', on behalf of the Linux XIA team at Boston University.
+
 =What's (Linux) XIA?=
 
 eXpressive Internet Architecture (XIA) is a (meta) network architecture that supports evolution of all components of its network stack, and promotes interoperability among these components. The [[XIA 101]] page presents a short introduction to XIA, whereas the PhD thesis [https://drive.google.com/file/d/0B7rBS9DPmw4AWWZQOUJhV2xDV3M/edit?usp=sharing Linux XIA: An Interoperable Meta Network Architecture] should satisfy those interested in diving deep into Linux XIA. Our technical report [http://www.cs.bu.edu/techreports/pdf/2015-001-linux-xia.pdf BUCS-TR-2015-001] offers a midpoint between these two entry pointers since it includes the page [[XIA 101]], summarizes the PhD thesis, and highlights the motivation of our work.
