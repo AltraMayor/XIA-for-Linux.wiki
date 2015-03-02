@@ -14,6 +14,8 @@ First things first, thank you for your interest in our project.
 
 This first page of our wiki will guide you on how to get started, so read it thoroughly. Make sure you join our [http://groups.google.com/group/linux-xia mailing list], and read our [[Ideas list]] as well.
 
+We're going to have a Google Hangout for our next group meetings, so you can participate remotely.  We meet every Monday at 9:45am EST. Especially during March meetings on 9th, 16th, and 23rd, we'll have a section to discuss your project, and answer your questions about XIA. So come with questions!
+
 In case you have a personal question that you don't feel comfortable posting in our mailing list, e-mail me: michel at digirati dot com dot br. Please use your discretion and don't e-mail me directly if your question can be read by others.
 
 =What's (Linux) XIA?=
