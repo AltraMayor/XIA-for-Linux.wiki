@@ -140,6 +140,73 @@ Status: Not started
 
 If a congestion control solution could be implemented just above XIP and below all principals, it would automatically make everything congestion control aware. There are plenty of challenges here, TCP/IP offers no example, and there is little literature about this. TCP/IP, for example, does not enforce congestion control, which is left to protocol as a measure of good citizenship. Moreover, any congestion control protocol should be friendly to TCP's congestion control in order to avoid disrupting most of the Internet traffic.
 
+==Port and evaluate ICN methods in Linux XIA==
+
+This project seeks to compare, implement, and evaluate various information-centric networking models in Linux XIA.
+
+===Background===
+
+Information-centric networking is a general approach for an Internet architecture that elevates content to be a first-class entity. It enables efficient and secure content transport through caching, chunking, closest-copy routing, replication, etc. ICN also provides better scalability in the face of an Internet that is increasingly focused on large-scale data distribution.
+
+Linux XIA does not currently support ICN, but this approach has been modeled in XIA as the CID (content identifier) principal. The CID principal has been implemented in the XIA prototype in the Click Modular Router (with caching and chunking modules included) [2].
+
+There are several prominent ICN projects ongoing in the United States and abroad. Content-Centric Networking (CCN) [3] and Named Data Networking (NDN) [4] are two closely-related projects that take the ICN general concept and apply a more specific architecture principles.
+
+Other approaches from European groups, such as COMET [5], would simplify content access by acting as a content-wrapper over the current Internet, mapping content mechanisms (naming, addressing, resolution) to network resources over existing infrastructure. CONVERGENCE [6] proposes to establish a content-centric model based on a common container for all kinds of digital content, called a Versatile Digital Item (VDI). GreenICN [7] addresses how ICN networks and devices can operate in highly-scalable and energy-efficient ways, such as in disaster-aftermath or video-delivery environments. PURSUIT [8], NetInf [9], and various other projects take slightly different approaches as well.
+
+Finally, there are significant economic considerations to take into account when designing a content-centric Internet. Two PhD dissertations [10] [11] have modeled the economic considerations and proposed protocol design for ICNs.
+
+# "XIA: Efficient Support for Evolvable Internetworking." Han et al. NSDI '12.
+# https://github.com/XIA-Project/xia-core/wiki/XIA-Prototype-Overview
+# http://www.ccnx.org/
+# http://named-data.net/
+# http://www.comet-project.org/
+# http://www.ict-convergence.eu/
+# http://www.greenicn.org/
+# www.fp7-pursuit.eu/
+# http://www.netinf.org/
+# "Modeling and Optimizing Content-Oriented Networking." Chong Wang, PhD Dissertation, Boston University, December 2012.
+# "Economic Incentives in Content-Centric Networking: Implications for Protocol Design and Pubic Policy." Patrick Ayapong, PhD Dissertation, Carnegie Mellon University, May 2013. 
+
+===Project Outline===
+
+# Develop a better understanding of current ICN designs and consider economic models of content. Compare and contrast the approaches and pick three diverse models to implement in Linux XIA.
+# Design mappings for how to port the chosen approaches to Linux XIA principals. Think of ways in which these principals may be used or compose with other principals.
+# Implement these principals in Linux XIA.
+# Evaluate the ported ICN principals in terms of the ease with which they were ported, their performance, how well they address various environments and applications, etc.
+# Apply the implemented ICN approaches to environments aligned with the FIA Next Phase, such as video delivery.
+
+===Research Questions===
+
+* What are the strengths and weaknesses of the various ICN approaches? Can they be evaluated along common performance metrics?
+* Is Linux XIA an effective platform for experimentation and evaluation, as previously claimed? How easy (or difficult) are the ports -- does Linux XIA lower the deployment barrier?
+* How do ICN approaches mesh with the evolvability model of XIA?
+* How can Linux XIA compose different models of content in DAGs? What kinds of applications could benefit from these compositions? Could new applications be created?
+
+===Possible Related Projects or Dependencies===
+
+* Control plane mechanisms (globally? Or per-principal?).
+* Cryptographically-secure identifiers.
+
+===Desired Outcomes and Deliverables===
+
+* Experience with various future Internet architecture designs and ICN principles.
+* A content principal (or series of principals) in Linux XIA that would be useful to a broader array of users.
+* An example of Linux XIA as a platform for evaluation of similar approaches, which is currently claimed but perhaps not yet supported.
+* Further evidence of evolvability and interoperability of XIA, and more measurements of how easy/difficult it is to port architectures to Linux XIA.
+* Research and applications that are relevant to video delivery environments, in line with the desired outcomes of the FIA NP grant.
+* A paper that evaluates the architectural and performance features of porting ICN models to XIA, perhaps well-suited for a SIGCOMM ICN workshop or the 3rd ACM-ICN.
+
+===Proposed Timeline===
+
+# May 1, 2015: research and comparison phase. If there are no interesting research angles to this project, it could be redirected or scrapped.
+# June 1, 2015: port design phase completed, possibly reconsidering which models to port.
+# August 1, 2015: port of at least one of the models -- perhaps the most useful one first (NDN?). If interest dwindles past this point, this architecture could at least be used for CIDs.
+# November 1, 2015: port of the second model. Re-evaluate whether to port a third model, or to evaluate two ported models.
+# January 1, 2016: port of the third model, or evaluation of ported architectures.
+# March 1, 2016: evaluation of the ported architectures complete.
+# June 1, 2016: application of results to various environments, such as video-delivery, disaster-recovery, etc.
+
 =Implemented projects=
 
 ==Implementing a video application for XIA==
