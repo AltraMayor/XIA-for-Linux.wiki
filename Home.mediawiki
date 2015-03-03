@@ -4,7 +4,7 @@ This wiki is about the native implementation of XIA in the Linux kernel, Linux X
 
 =Latest news=
 
-March, 2nd, 2015. We are participating of Google Summer of Code 2015.
+March, 2nd, 2015. We are participating of [https://www.google-melange.com/gsoc/homepage/google/gsoc2015 Google Summer of Code 2015]. Our mentoring organization page is [https://www.google-melange.com/gsoc/org2/google/gsoc2015/bu_xia here].
 
 =Students of Google Summer of Code, please read this section first=
 
@@ -16,7 +16,7 @@ This first page of our wiki will guide you on how to get started, so read it tho
 
 We're going to have a Google Hangout for our next group meetings, so you can participate remotely.  We meet every Monday at 9:45am EST. Especially during March meetings on 9th, 16th, and 23rd, we'll have a section to discuss your project, and answer your questions about XIA. So come with questions!
 
-In case you have a personal question that you don't feel comfortable posting in our mailing list, e-mail me: michel at digirati dot com dot br. Please use your discretion and don't e-mail me directly if your question can be read by others.
+In case you have a personal question that you don't feel comfortable posting in our mailing list, e-mail me: michel dot machado at gmail dot com. Please use your discretion and don't e-mail me directly if your question can be read by others.
 
 -- ''Michel Machado'', on behalf of the Linux XIA team at Boston University.
 
