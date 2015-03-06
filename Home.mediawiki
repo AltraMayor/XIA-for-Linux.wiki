@@ -12,7 +12,7 @@ Howdy!
 
 First things first, thank you for your interest in our project.
 
-This first page of our wiki will guide you on how to get started, so read it thoroughly. Make sure you join our [http://groups.google.com/group/linux-xia mailing list], and read our [[Ideas list]] as well.
+This first page of our wiki will guide you on how to get started, so read it thoroughly. Make sure you join our [http://groups.google.com/group/linux-xia mailing list], and read our [[Ideas list]] as well. Don't miss the [[GSoC proposal advice]] page; it's intended to help you to write a great proposal.
 
 We're going to have a Google Hangout for our next group meetings, so you can participate remotely.  We meet every Monday at 9:45am EST. Especially during March meetings on 9th, 16th, and 23rd, we'll have a section to discuss your project, and answer your questions about XIA. So come with questions!
 
