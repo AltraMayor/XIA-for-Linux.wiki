@@ -1,0 +1,50 @@
+This page is intended to give tips to Google Summer of Code aspirants looking to submit a proposal to work on a Linux XIA project.
+
+The main point of information for students is the GSOC [http://en.flossmanuals.net/GSoCStudentGuide Student Guide]; this manual describes how to approach an organization, find a project that's a good fit for you, and write a proposal. However, we would like to emphasize that students interested in Linux XIA should adhere to the following suggestions to increase the likelihood that their proposal is accepted.
+
+If you have any questions at all, please feel free to ask our [http://groups.google.com/group/linux-xia mailing list]. We would be happy to help, and hope that this can be a mutually beneficial experience for our organization and all students involved. Thank you for your interest!
+
+=Project Ideas=
+
+The project ideas that we have decided are appropriate for new students are listed on the [[Ideas list]] page. Please start your search here, since these projects are ones that we feel can be accomplished within the scope of a summer.
+
+For the GSOC 2015, it appears that there is much interest in the [[Ideas list#Extending XLXC to support arbitrary network topologies|Extending XLXC to support arbitrary network topologies]] and [[Ideas list#Implementing perfect hashing for mapping XID types to loaded principals|Implementing perfect hashing for mapping XID types to loaded principals]] projects, but not (yet) much interest in the 
+other projects listed. We want to accommodate as many students as we can -- and do not want to reject students while there are unclaimed projects -- so please consider all of the projects, including ones that would push you to the limits of your comfort zone. This does not mean that you should apply for a project for which you do not have the requisite background. However, you should select a project that will challenge you and force you to open your mind to new concepts. This is how you will learn the most!
+
+It is possible to propose a new project that we did not describe in the [[Ideas list]]. This is more difficult to do, since you must first develop an understanding of what would be relevant to Linux XIA and then expand upon that idea to create a full proposal. If you choose to do this, the new project that you propose should be:
+
+* relevant to Linux XIA, systems programming, networking, cloud computing, or kernel programming, etc.
+* appropriate for your background and skillset, but also challenging for you.
+* able to be completed within one summer.
+* interesting and useful to the organization.
+* able to be mentored by one of our available mentors.
+
+If you would like to develop a new project idea, it is appropriate to consult our [http://groups.google.com/group/linux-xia mailing list], especially in order to find a mentor who could oversee your project. A good starting point for designing a new project is our [[Roadmap]], which has more open-ended ideas for projects.
+
+=Background Information=
+In your proposal, please submit more background information than is suggested by the student manual. In particular, be sure to mention:
+
+* the university you attend.
+* your year of study.
+* any relevant courses that you have taken.
+* any relevant projects that you have participated in.
+* any relevant work in industry.
+* your technical strengths and weaknesses.
+* examples of your work that we can view (your GitHub ID, for example).
+* any scholarships, awards, or accolades that you have obtained.
+
+Please note that it is OK if you do not have scholarships, awards, or accolades listed in your application. It will not necessarily hurt your chances of your proposal being accepted. We realize that excellent work can sometimes go unrecognized.
+
+=Time Constraints/Contact Information=
+In order to gather a clear view of your time constraints for the summer, please be sure to include:
+
+* an estimate of how many hours per week you will work on your project.
+* which time zone you are located in.
+* whether you will have any other commitments over the summer, such as jobs, classes, or other projects, and an estimate of how much time you will spend on those other commitments.
+* whether you will take a vacation during the summer, and if so: when? For how long? How can we contact you while you are away, if necessary?
+
+In addition, submit the following contact information:
+
+* which instant messaging clients you use, and your IDs for those clients (Google+, Skype, etc).
+* your phone number.
+* contact information for another person who could serve as a "backup" contact in case we cannot reach you. Please include an email address and phone number for this person, and describe your relationship to him or her.
