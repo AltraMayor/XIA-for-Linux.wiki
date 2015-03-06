@@ -20,6 +20,10 @@ It is possible to propose a new project that we did not describe in the [[Ideas 
 
 If you would like to develop a new project idea, it is appropriate to consult our [http://groups.google.com/group/linux-xia mailing list], especially in order to find a mentor who could oversee your project. A good starting point for designing a new project is our [[Roadmap]], which has more open-ended ideas for projects.
 
+<br>
+'''Note for GSOC 2015:'''
+For the summer of 2015, it appears that there is much interest in the [[Ideas list#Extending XLXC to support arbitrary network topologies|Extending XLXC to support arbitrary network topologies]] and [[Ideas list#Implementing perfect hashing for mapping XID types to loaded principals|Implementing perfect hashing for mapping XID types to loaded principals]] projects, but not (yet) much interest in the other projects listed on the [[Ideas list]]. With the above motivation about selecting challenging projects in mind, please consider these other projects if they match your abilities and interests.
+
 =Background Information=
 In your proposal, please submit more background information than is suggested by the student manual. In particular, be sure to mention:
 
