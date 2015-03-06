@@ -1,6 +1,6 @@
 This page is intended to give tips to Google Summer of Code aspirants looking to submit a proposal to work on a Linux XIA project.
 
-The main point of information for students is the GSOC [http://en.flossmanuals.net/GSoCStudentGuide Student Guide]; this manual describes how to approach an organization, find a project that's a good fit for you, and write a proposal. However, we would like to emphasize that students interested in Linux XIA should adhere to the following suggestions to increase the likelihood that their proposal is accepted.
+The main point of information for students is the GSoC [http://en.flossmanuals.net/GSoCStudentGuide Student Guide]; this manual describes how to approach an organization, find a project that's a good fit for you, and write a proposal. However, we would like to emphasize that students interested in Linux XIA should adhere to the following suggestions to increase the likelihood that their proposal is accepted.
 
 If you have any questions at all, please feel free to ask our [http://groups.google.com/group/linux-xia mailing list]. We would be happy to help, and hope that this can be a mutually beneficial experience for our organization and all students involved. Thank you for your interest!
 
@@ -21,7 +21,7 @@ It is possible to propose a new project that we did not describe in the [[Ideas 
 If you would like to develop a new project idea, it is appropriate to consult our [http://groups.google.com/group/linux-xia mailing list], especially in order to find a mentor who could oversee your project. A good starting point for designing a new project is our [[Roadmap]], which has more open-ended ideas for projects.
 
 <br>
-'''Note for GSOC 2015:'''
+'''Note for GSoC 2015:'''
 For the summer of 2015, it appears that there is much interest in the [[Ideas list#Extending XLXC to support arbitrary network topologies|Extending XLXC to support arbitrary network topologies]] and [[Ideas list#Implementing perfect hashing for mapping XID types to loaded principals|Implementing perfect hashing for mapping XID types to loaded principals]] projects, but not (yet) much interest in the other projects listed on the [[Ideas list]]. With the above motivation about selecting challenging projects in mind, please consider these other projects if they match your abilities and interests.
 
 =Background Information=
