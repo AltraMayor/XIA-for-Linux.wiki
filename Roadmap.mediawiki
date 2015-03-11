@@ -65,11 +65,11 @@ Status: Not started
 
 The idea is to have a name resolution for XIA. A new resource record type is needed for XIP addresses.
 
-==TCP as a principal==
+==TCP or SCTP as a principal==
 Depends on: none<BR>
 Status: Not started
 
-Finding a way to reuse TCP's code in the Linux kernel such that TCP can be a principal in Linux XIA. This would simplify porting applications, offer a reliable transport for XIA applications, and benefit XIA from all the long-accumulated experience that Linux's implementation of TCP has.
+Finding a way to reuse the implementation of TCP or [http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol SCTP] present in the Linux kernel such that one of them can be a principal in Linux XIA. This would simplify porting applications, offer a reliable transport for XIA applications, and benefit XIA from all the long-accumulated experience that Linux's implementation of these protocols has.
 
 ==Fleshing NWP out in userland==
 Depends on: Ether principal<BR>
