@@ -27,7 +27,7 @@ This hasn't been done, so we don't know if this would improve Ceph's performance
 
 As in the first days of TCP/IP, we barely have any application available. They'll only come when Linux XIA becomes mature. Having said that, we have some members looking on ways to port TCP/IP applications, but it's early to describe their work.
 
-===One can experiment with new protocols just fine in X===
+===One can experiment with new protocols just fine in X, Y, and Z===
 
 While network evolution is a driving force throughout our work, one thing that became clearer as we made progress is the possibility of interoperating the designs integrated in XIA. This capability is so unique that we are not aware of another meta architecture that supports this feature. Section 1.4 of the PhD thesis [https://drive.google.com/file/d/0B7rBS9DPmw4AWWZQOUJhV2xDV3M/edit?usp=sharing Linux XIA: An Interoperable Meta Network Architecture] adds to this statement, and page [[An exemplifying demo]] highlights interoperability in action.
 
