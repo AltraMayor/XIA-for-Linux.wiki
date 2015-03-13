@@ -14,7 +14,7 @@ This community would be an alternative to the slow, open cycle: the researcher c
 
 Finally, if all that Linux XIA ever accomplishes is to bring the community together to explore the future Internet that we all want, it would easily be our most important contribution.
 
-===Could you give less abstract examples of what makes XIA unique?===
+===Could you give less abstract examples of what Linux XIA can do?===
 
 A group of researchers, not linked to the XIA project, has designed a service-centric architecture called Serval that, among other use cases, enables one to move the partitioning knowledge of [http://memcached.org/ memcached] from the client applications to the network. See section 6.2 of [https://www.usenix.org/system/files/conference/nsdi12/nsdi12-final33.pdf their paper] for details.
 
@@ -23,9 +23,22 @@ The example above shows how the network can leverage knowledge that once was onl
 Like the Serval example, one could conceive moving Ceph's CRUSH into the network.
 This hasn't been done, so we don't know if this would improve Ceph's performance, or be that useful at all. But it could well make CRUSH useful for other applications.
 
+===In the absence of applications for XIA, how does XIA help?===
+
+As in the first days of TCP/IP, we barely have any application available. They'll only come when Linux XIA becomes mature. Having said that, we have some members looking on ways to port TCP/IP applications, but it's early to describe their work.
+
+===One can experiment with new protocols just fine in X===
+
+While network evolution is a driving force throughout our work, one thing that became clearer as we made progress is the possibility of interoperating the designs integrated in XIA. This capability is so unique that we are not aware of another meta architecture that supports this feature. Section 1.4 of the PhD thesis [https://drive.google.com/file/d/0B7rBS9DPmw4AWWZQOUJhV2xDV3M/edit?usp=sharing Linux XIA: An Interoperable Meta Network Architecture] adds to this statement, and page [[An exemplifying demo]] highlights interoperability in action.
+
+===All that componentization looks slow===
+
+Linux XIA's codebase is very young and we haven't had the chance to work on the performance front as much as we want. Nevertheless, Chapter 5 of the PhD thesis [https://drive.google.com/file/d/0B7rBS9DPmw4AWWZQOUJhV2xDV3M/edit?usp=sharing Linux XIA: An Interoperable Meta Network Architecture] shows that the current performance is good enough for experimentation. Once new principals and applications are developed, we expect that usage patterns will become clear, and we' will be able to fit faster data structures. If you're looking for a faster protocol stack, TCP/IP may be your best option.
+
 ===Who will maintain Linux XIA if you guys disappear?===
 
 If [http://en.wikipedia.org/wiki/Bus_factor a bus hits we all] and the community around Linux XIA is not strong enough to survive the hit then, we expect and will work to keep it true as much as possible that dropping Linux XIA of the Linux kernel will require a little or no more than removing folder <CODE>net/xia</CODE> and headers files <CODE>include/net/xia_*.h</CODE> from the kernel's tree.
+
 
 ==XIP addresses and Wireshark's XIA extension==
 
