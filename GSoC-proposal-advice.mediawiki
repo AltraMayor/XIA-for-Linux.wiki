@@ -1,6 +1,8 @@
 This page is intended to give tips to Google Summer of Code aspirants looking to submit a proposal to work on a Linux XIA project.
 
-The main point of information for students is the GSoC [http://en.flossmanuals.net/GSoCStudentGuide Student Guide]; this manual describes how to approach an organization, find a project that's a good fit for you, and write a proposal. However, we would like to emphasize that students interested in Linux XIA should adhere to the following suggestions to increase the likelihood that their proposal is accepted.
+The main point of information for students is the GSoC [http://en.flossmanuals.net/GSoCStudentGuide Student Guide]; this manual describes how to approach an organization, find a project that's a good fit for you, and write a proposal. Another useful source of information is [http://www.google-melange.com/gsoc/document/show/gsoc_program/google/gsoc2015/help_page Google Summer of Code 2015 Frequently Asked Questions]. However, we would like to emphasize that students interested in Linux XIA should adhere to the following suggestions to increase the likelihood that their proposal is accepted.
+
+'''IMPORTANT.''' As Google stated [http://www.google-melange.com/gsoc/document/show/gsoc_program/google/gsoc2015/help_page#14._Should_students_send_proposals here], "all proposals should be submitted to the mentoring organization using the 2015 program site. Proposals submitted outside of the 2015 program site will not be considered for Google Summer of Code."
 
 If you have any questions at all, please feel free to ask our [http://groups.google.com/group/linux-xia mailing list]. We would be happy to help, and hope that this can be a mutually beneficial experience for our organization and all students involved. Thank you for your interest!
 
