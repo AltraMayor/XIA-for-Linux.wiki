@@ -14,6 +14,19 @@ This community would be an alternative to the slow, open cycle: the researcher c
 
 Finally, if all that Linux XIA ever accomplishes is to bring the community together to explore the future Internet that we all want, it would easily be our most important contribution.
 
+===Could you give less abstract examples of what makes XIA unique?===
+
+A group of researchers, not linked to the XIA project, has designed a service-centric architecture called Serval that, among other use cases, enables one to move the partitioning knowledge of [http://memcached.org/ memcached] from the client applications to the network. See section 6.2 of [https://www.usenix.org/system/files/conference/nsdi12/nsdi12-final33.pdf their paper] for details.
+
+The example above shows how the network can leverage knowledge that once was only available in the applications. Moreover, it points out that application developers should be able to explore network architectures that best fit their applications rather than being always forced to fit their applications to IP.
+
+Like the Serval example, one could conceive moving Ceph's CRUSH into the network.
+This hasn't been done, so we don't know if this would improve Ceph's performance, or be that useful at all. But it could well make CRUSH useful for other applications.
+
+===Who will maintain Linux XIA if you guys disappear?===
+
+If [http://en.wikipedia.org/wiki/Bus_factor a bus hits we all] and the community around Linux XIA is not strong enough to survive the hit then, we expect and will work to keep it true as much as possible that dropping Linux XIA of the Linux kernel will require a little or no more than removing folder <CODE>net/xia</CODE> and headers files <CODE>include/net/xia_*.h</CODE> from the kernel's tree.
+
 ==XIP addresses and Wireshark's XIA extension==
 
 ===Why does Wireshark show most destination DAGs with an '!' at the front, and '*' at the edges?===
