@@ -46,11 +46,11 @@ The [[Home]] page of this wiki provides a thorough overview of the project and h
 
 ==Comparisons==
 
-===How does Linux XIA compare to [http://www.freebsd.org/cgi/man.cgi?query=netgraph&sektion=4 FreeBSD's netgraph] and [http://www.read.cs.ucla.edu/click/ Click Modular Router]?===
+===How does Linux XIA compare to FreeBSD's netgraph and Click Modular Router?===
 
 There are two complementary approaches to answer this question: going through a pointwise comparison of the designs, and observing what the designs ultimately accomplish from a bird's-eye view. The former approach only requires an understanding of the designs, whereas the latter also requires a higher level of abstraction to see the forest for the trees.
 
-A salient difference between XIA and netgraph, or XIA and Click, is when the connections among their components is established. The components of XIA are principals, and principals are arranged together in each network address. That is, each network packet can require a different arrangement of principals. The components of netgraph are nodes and they are arranged in order to process streams of packets; typically done during the initialization of a system. Click works similarly to netgraph, but calls its components elements. One can find other differences exploring other features of the designs.
+A salient difference between XIA and [http://www.freebsd.org/cgi/man.cgi?query=netgraph&sektion=4 FreeBSD's netgraph], or XIA and [http://www.read.cs.ucla.edu/click/ Click Modular Router], is when the connections among their components is established. The components of XIA are principals, and principals are arranged together in each network address. That is, each network packet can require a different arrangement of principals. The components of netgraph are nodes and they are arranged in order to process streams of packets; typically done during the initialization of a system. Click works similarly to netgraph, but calls its components elements. One can find other differences exploring other features of the designs.
 
 In order to reach a bird's-eye view of the designs, we evoke the definitions present in Section 1.1 of the PhD thesis [https://drive.google.com/file/d/0B7rBS9DPmw4AWWZQOUJhV2xDV3M/edit?usp=sharing Linux XIA: An Interoperable Meta Network Architecture] as well as the taxonomy of meta architectures present in Section 1.4 of the same PhD thesis. From this vantage point, netgraph and Click are slicing meta architectures, so once multiple network architectures are instantiated in them, applications are solely responsible for all the necessary work to leverage the implemented architectures. On the other hand, XIA, as explained in Section 1.4, is an interoperable meta architecture.
 
@@ -58,9 +58,9 @@ In order to reach a bird's-eye view of the designs, we evoke the definitions pre
 
 No, Linux XIA is not about userspace networking. Principals are implemented as kernel modules.
 
-===How does Linux XIA compare to [http://lwn.net/Articles/169961/ VJ netchannels]?===
+===How does Linux XIA compare to Van Jacobson's netchannels?===
 
-Van Jacobson presented netchannels as a way to reorganize network code to improve performance. Thus, one could pursue [http://lwn.net/Articles/192767/ an implementation of TCP/IP] or XIA using netchannels. In other words, netchannel is orthogonal to Linux XIA.
+Van Jacobson presented [http://lwn.net/Articles/169961/ netchannels] as a way to reorganize network code to improve performance. Thus, one could pursue [http://lwn.net/Articles/192767/ an implementation of TCP/IP] or XIA using netchannels. In other words, netchannel is orthogonal to Linux XIA.
 
 
 ==Linux XIA's internals==
