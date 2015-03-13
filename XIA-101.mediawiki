@@ -1,6 +1,6 @@
 XIA's central goal is an evolvable and secure Internet architecture.
 By evolvable, XIA means having an explicit, well defined,
-incremental path to introduce changes to its network layer,
+incremental path to introduce changes to its network protocol,
 which is called the eXpressive Internet Protocol (XIP).
 These changes are introduced and removed in units;
 each of these units is a principal.
