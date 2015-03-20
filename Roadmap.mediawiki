@@ -113,7 +113,9 @@ Having Linux XIA on Raspberry Pi would open the door to have Linux XIA on embedd
 Depends on: None<BR>
 Status: Not started
 
-Implementing CID principal for Linux XIA.
+Implementing the CID principal, the content principal, for Linux XIA. An interesting first version of this principal would be to reshape [http://en.wikipedia.org/wiki/TUX_web_server the TUX web server], a simple web server for static content implemented as a kernel module, as the CID principal. More on the TUX web server is available [http://www.fenrus.demon.nl/ here], and a short description of how it accesses the file system [http://www.fenrus.demon.nl/kernel.html here].
+
+This first version of CID would have some challenges to overcome, most notably that there won't be a reliable transport to use. Given that we don't need HTTP compatibility, the HTTP header could become binary like in HTTP/2, and have fields to work without a reliable transport underneath it.
 
 
 =Research projects=
