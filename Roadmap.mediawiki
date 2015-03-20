@@ -117,6 +117,14 @@ Implementing the CID principal, the content principal, for Linux XIA. An interes
 
 This first version of CID would have some challenges to overcome, most notably that there won't be a reliable transport to use. Given that we don't need HTTP compatibility, the HTTP header could become binary like in HTTP/2, and have fields to work without a reliable transport underneath it.
 
+==Review code of <CODE>xip</CODE> tool==
+Depends on: None<BR>
+Status: Not started
+
+The tool <CODE>xip</CODE>, Linux XIA's tool to manage the XIA stack, has been growing with each principal added to the stack, but its code hasn't been carefully designed to avoid duplicate code. In order to prepare <CODE>xip</CODE> for the future principals, the following improvements would help:
+# Refactoring <CODE>xip</CODE> to keep the code clean as the number of principals. Does it make sense to push the code for each principal into a dynamic object? Shouldn't there be an internal library to homogenize the code of each principal?
+# Dropping the current Route Netlink code in favor of adopting the library [http://www.netfilter.org/projects/libmnl/ libmnl]. The current Route Netlink code is borrowed from <CODE>ip</CODE> tool, and it does more than what <CODE>xip</CODE> needs. Library libmnl is simple, clean, and has been successufully used in [https://github.com/AltraMayor/net-eval net-eval].
+# Shouldn't <CODE>xip</CODE> be smart enough to load the kernel module of requested principals?
 
 =Research projects=
 
