@@ -4,7 +4,7 @@ This wiki is about the native implementation of XIA in the Linux kernel, Linux X
 
 =Latest news=
 
-March 9th, 2015. Our paper ''Linux XIA: An Interoperable Meta Network Architecture to Crowdsource the Future Internet'' was accepted to be presented at [http://www.ancsconf.org/ ANCS'15], which will be held on May 7-8 at Oakland, CA, USA.
+March 9th, 2015. Our paper ''Linux XIA: An Interoperable Meta Network Architecture to Crowdsource the Future Internet'' was accepted to be presented at [http://www.ancsconf.org/ ANCS'15], which will be held on May 7-8 in Oakland, CA, USA.
 
 March 2nd, 2015. We are participating of [https://www.google-melange.com/gsoc/homepage/google/gsoc2015 Google Summer of Code 2015]. Our mentoring organization page is [https://www.google-melange.com/gsoc/org2/google/gsoc2015/bu_xia here].
 
