@@ -56,11 +56,21 @@ Status: Not started
 Simplify the work that applications have to do to create XIP addresses.
 
 ==I4ID, X4ID Principals==
+Depends on: none<BR>
 Status: Not started
 
 These principals offer a gradual migration plan from IPv4 to pure XIA networks.
 
+Besides the implementation of I4ID and X4ID principals, this project should document demos to be posted on this wiki.
+
+==U6ID Principal==
+
+The U4ID principal has proven to be a useful principal to promote interoperability between XIA and TCP/IP. The U6ID principal should be the analog of U4ID for IPv6 networks. The code of U6ID should follow the code of U4ID closely to keep general behavior, and simplify implementation.
+
+Besides the implementation of the U6ID, this project should document a demo to be posted on this wiki.
+
 ==Porting BIND to XIA==
+Depends on: none<BR>
 Status: Not started
 
 The idea is to have a name resolution for XIA. A new resource record type is needed for XIP addresses.
