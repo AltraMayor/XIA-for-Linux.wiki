@@ -117,6 +117,8 @@ Implementing the CID principal, the content principal, for Linux XIA. An interes
 
 This first version of CID would have some challenges to overcome, most notably that there won't be a reliable transport to use. Given that we don't need HTTP compatibility, the HTTP header could become binary like in HTTP/2, and have fields to work without a reliable transport underneath it.
 
+Instead of defining its XIDs as a simple hash of the content they represent, the CID principal could define its XIDs as being the root of a [http://en.wikipedia.org/wiki/Merkle_tree Merkle tree] over the content they represent. This alternative approach allows a cheaper verification to take place when not all parts of a large content is available. The reliable transmission mechanism could potentially take advantage of the Merkle tree to operate as well.
+
 ==Reviewing code of <CODE>xip</CODE> tool==
 Depends on: None<BR>
 Status: Not started
