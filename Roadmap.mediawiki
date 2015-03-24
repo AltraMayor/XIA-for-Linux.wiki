@@ -128,6 +128,16 @@ The tool <CODE>xip</CODE>, Linux XIA's tool to manage the XIA stack, has been gr
 # Dropping the current Route Netlink code in favor of adopting the library [http://www.netfilter.org/projects/libmnl/ libmnl]. The current Route Netlink code is borrowed from <CODE>ip</CODE> tool, and it does more than what <CODE>xip</CODE> needs. Library libmnl is simple, clean, and has been successufully used in [https://github.com/AltraMayor/net-eval net-eval].
 # Shouldn't <CODE>xip</CODE> be smart enough to load the kernel module of requested principals?
 
+==Evaluating adoption of rhashtable in Linux XIA==
+Depends on: None<BR>
+Status: Not started
+
+Rhashtable is resizable, scalable, concurrent hash table introduced in the kernel in August 2014. One should evaluate if rhashtable can replace the hash table implemented at <CODE>struct fib_xid_table</CODE>, which has similar properties, and adopt rhashtable if possible.
+
+If one can adopt rhashtable in <CODE>struct fib_xid_table</CODE>, Linux XIA codebase will become smaller, and support shrinking its routing tables; a feature not yet implemented in Linux XIA.
+
+It's worth pointing out that Linux XIA hash table and rhashtable were independently developed. Michel Machado designed and implemented <CODE>struct fib_xid_table</CODE> in 2011.
+
 =Research projects=
 
 The following projects explore less understood aspects of XIA. Their outcomes can lead to discoveries and publications, or painful failures. If you dare work on one of them, the general recommendation is as follows:
