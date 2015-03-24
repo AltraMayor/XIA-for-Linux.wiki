@@ -60,7 +60,7 @@ Status: Not started
 
 These principals offer a gradual migration plan from IPv4 to pure XIA networks.
 
-==Port BIND to XIA==
+==Porting BIND to XIA==
 Status: Not started
 
 The idea is to have a name resolution for XIA. A new resource record type is needed for XIP addresses.
@@ -89,7 +89,7 @@ Once NWP is in userland, the current NWP in the kernel should be removed, and al
 
 Currently, HIDs are bound to a machine and thus available on all network interfaces, however, this makes testing forwarding harder, and limits network administrators' control on the topology of their networks. The solution is to scope HIDs to one or more network interfaces in a similar way to IPv6, in which an IPv6 is bound to a machine, but scoped to network interfaces. The new incarnation of NWP should scope HIDs.
 
-==Deprecate HID principal==
+==Deprecating HID principal==
 Depends on: Userland NWP<BR>
 Status: Not started
 
@@ -103,7 +103,7 @@ Status: Not started
 
 Linux kernel does not include a full RSA implementation because its maintainers believe that all current demands can be properly handled in userland. [http://elinux.org/Support_asymetric_RSA_in_Crypto_API This page] holds some links about this issue. [https://github.com/AltraMayor/XIA-for-Linux/blob/xia/crypto/asymmetric_keys/rsa.c The current implementation] only supports signature verification. Without RSA, implementing intrinsic security is daunting.
 
-==Find out how to cross compile Linux XIA to Raspberry Pi==
+==Finding out how to cross compile Linux XIA to Raspberry Pi==
 Depends on: None<BR>
 Status: Not started
 
@@ -117,7 +117,7 @@ Implementing the CID principal, the content principal, for Linux XIA. An interes
 
 This first version of CID would have some challenges to overcome, most notably that there won't be a reliable transport to use. Given that we don't need HTTP compatibility, the HTTP header could become binary like in HTTP/2, and have fields to work without a reliable transport underneath it.
 
-==Review code of <CODE>xip</CODE> tool==
+==Reviewing code of <CODE>xip</CODE> tool==
 Depends on: None<BR>
 Status: Not started
 
@@ -136,7 +136,7 @@ The following projects explore less understood aspects of XIA. Their outcomes ca
 
 Make the journey your destination. Research is in general rewarding, but it can also be painful. Do not give up on your project because you may not have the qualifications at beginning, or the challenges may seem daunting, or after the first failures. While persistence is going to be key to overcome the difficulties, keep your eyes open to opportunities that you may find during the project. This last point is well captured by Nobel prize-winning biochemist Albert Szent-Györgyi: "A discovery is said to be an accident meeting a prepared mind."
 
-==End Denial of Service==
+==Ending Denial of Service==
 Depends on: lots of courage<BR>
 Status: Not started
 
@@ -150,7 +150,7 @@ Status: Not started
 
 If a congestion control solution could be implemented just above XIP and below all principals, it would automatically make everything congestion control aware. There are plenty of challenges here, TCP/IP offers no example, and there is little literature about this. TCP/IP, for example, does not enforce congestion control, which is left to protocol as a measure of good citizenship. Moreover, any congestion control protocol should be friendly to TCP's congestion control in order to avoid disrupting most of the Internet traffic.
 
-==Port and evaluate ICN methods in Linux XIA==
+==Porting and evaluating ICN methods in Linux XIA==
 
 This project seeks to compare, implement, and evaluate various information-centric networking models in Linux XIA.
 
