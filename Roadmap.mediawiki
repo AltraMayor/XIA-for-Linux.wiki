@@ -138,6 +138,20 @@ The tool <CODE>xip</CODE>, Linux XIA's tool to manage the XIA stack, has been gr
 # Dropping the current Route Netlink code in favor of adopting the library [http://www.netfilter.org/projects/libmnl/ libmnl]. The current Route Netlink code is borrowed from <CODE>ip</CODE> tool, and it does more than what <CODE>xip</CODE> needs. Library libmnl is simple, clean, and has been successufully used in [https://github.com/AltraMayor/net-eval net-eval].
 # Shouldn't <CODE>xip</CODE> be smart enough to load the kernel module of requested principals?
 
+==Rewriting Linux XIA's routing dependency algorithm==
+Depends on: None<BR>
+Status: Not started
+
+In order to keep XIA's DST table synchronized with the routing table, Linux XIA implements a routing dependency algorithm. We wrote this algorithm at a very early stage of the development, and didn't know all the relevant use cases back then. Our understanding of the importance of this algorithm has also improved, and now it'd be a good time to rewrite this algorithm to reflect all the current knowledge.
+
+The current implementation limits the number of redirects to one due to the complexity related to managing locks for two or more levels of redirections. In practice this force principals to have a hard time to implement default routes since it would add at least one more redirecting level. Researching how locks are managed over trees and DAGs should help us to reach a solution that would remove this restriction.
+ 
+An interesting use case that emerged during the development of XDP was the following: XDP principal needs to pre-route XIP addresses per sockets. While doing it, XDP may have to hold a set of DST entries for each address. If any of these DST entries becomes invalid, the whole address must be rerouted. The current code only watches for the last DST entry.
+
+Another use cases not properly handled is the case in which a principal needs to fork a routing redirect, that is, the principal needs to return more than one XID to XIP. The canonical example of this case is the zFilter principal. The current implementation postpone the fork up to the forwarding call. This need is also found by other principals, for example, when a principals wants to load balance over a set of XIDs.
+
+Finally, a use case that only became aparent while profiling the implementation with [https://github.com/AltraMayor/net-eval net-eval] was the heavy anchors. A few anchors may become the root anchors of virtually all DST entries. The issue that emerges in this scenario is the lock contention to add dependencies to these heavy anchors.
+
 ==Evaluating adoption of rhashtable in Linux XIA==
 Depends on: None<BR>
 Status: Not started
