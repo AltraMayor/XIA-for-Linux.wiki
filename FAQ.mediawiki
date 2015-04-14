@@ -35,6 +35,16 @@ If [http://en.wikipedia.org/wiki/Bus_factor a bus hits we all] and the community
 
 The [[Home]] page of this wiki provides a thorough overview of the project and how to get involved. We suggest starting there.
 
+===Is the format of TCP/IP packets a problem for the evolution of the Internet architecture?===
+
+The format of TCP/IP packets is not a problem per se, but the fact that every packet must have the IP header. If you have reproduced or studied the [[zFilter principal]] experiment, you will notice that one can construct addresses with no XIDs of principals analog to IP. The point here is that evolution is not only about adding new features, but also being able to deprecate features as well.
+
+===You state in the previous answer that the evolution problem of TCP/IP is that the IP header is always present in TCP/IP packets, but isn't it also the case for XIP header in XIA packets?===
+
+The key difference between IP and XIP is that XIP does not define any class of identifiers. The XIA principals define the classes of identifiers that can go into an XIP address, whereas IP only defines IP addresses. In order to highlight this difference, consider that someone tells you that a router is about to route an IP packet. Even if you are not told anything else, you can still have a good idea of how the router will proceed. If, instead, you were told that a router is about to route an XIP packet, you would need to know the XIP address of that packet to know what the router could do; or another equivalent information such as the set of principals the router supports.
+
+The difference cited above as well as its side effects are deeper than it may look like at first. Further reflection on these details and their interrelations led us to the definitions of network factors, network architectures, and meta network architectures. See Section 1.1 of the PhD thesis [https://drive.google.com/file/d/0B7rBS9DPmw4AWWZQOUJhV2xDV3M/edit?usp=sharing Linux XIA: An Interoperable Meta Network Architecture] for those definitions, examples, and the reasoning behind them.
+
 
 ==Comparisons==
 
