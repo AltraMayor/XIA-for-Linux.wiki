@@ -36,7 +36,9 @@ More specifically, this project comprises the following steps:
 5. '''(Extra credits)''' Importing topologies from [http://research.cs.washington.edu/networking/rocketfuel/ RocketFuel]. The idea is to be able to read topologies from RocketFuel and generate them in the language of XLXC, so XLXC can emulate them.
 
 '''Potential mentors''': Cody Doucette, Yuguang Li.
+
 '''Allocated mentor''': Rahul Kumar.
+
 '''GSoC student''': Aryaman Gupta.
 
 ==Required background==
