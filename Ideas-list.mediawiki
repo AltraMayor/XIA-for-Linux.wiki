@@ -79,7 +79,9 @@ This project comprises the following steps:
 6. Implementing the best algorithm into Linux XIA. Notice that the new algorithm may require a change of interface, which would trigger the need for patches for all implemented principals. But given that the interface is small, and will still be small, these patches should not be a burden. The current interface used by principals includes the following functions: <CODE>vxt_register_xidty()</CODE>, <CODE>vxt_unregister_xidty()</CODE>, <CODE>xt_to_vxt(),</CODE> and <CODE>xt_to_vxt_rcu()</CODE>.
 
 '''Potential mentors''': Michel Machado, Qiaobin Fu.
+
 '''Allocated mentor''': Qiaobin Fu.
+
 '''GSoC student''': Pranav Goswami.
 
 ==Required background==
@@ -139,10 +141,14 @@ The second path comprises the following steps:
 6. Documenting a simple demo of LPM principal using XLXC. An example is the [[zFilter principal]] page, which shows a simple demo of principal zFilter.
 
 '''Potential mentors''': Cody Doucette, Qiaobin Fu, Michel Machado.
-'''Allocated mentor for first path''': Cody Doucette.
-'''GSoC student''': André Ferreira Eleuterio.
-'''Allocated mentor for second path''': Michel Machado.
-'''Student''': Garnaik Sumeet.
+
+'''Allocated mentor for first path''': Michel Machado.
+
+'''Student for first path''': Garnaik Sumeet.
+
+'''Allocated mentor for second path''': Cody Doucette.
+
+'''GSoC student for second path''': André Ferreira Eleuterio.
 
 ==Required background and reading material==
 
@@ -186,6 +192,7 @@ More specifically, this project comprises the following steps:
 5. '''(Extra credits)''' If this project is successful, our mentor will work with you to submit your code upstream.
 
 '''Potential mentors''': Michel Machado, Cody Doucette.
+
 '''This project has not been allocated.'''
 
 ==Required background==
