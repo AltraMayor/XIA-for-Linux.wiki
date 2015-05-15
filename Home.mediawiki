@@ -4,7 +4,7 @@ This wiki is about the native implementation of XIA in the Linux kernel, Linux X
 
 =Latest news=
 
-May 15th, 2015. Kauê Linden and Gustavo Guanabara interviewed Michel Machado last April for a podcast about the future of the Internet to be published at [http://www.hostcast.com.br/ Hostcast]. Hostcast is a website of podcasts about web hosting and related topics. Hostcast released the [http://www.hostcast.com.br/terceira-temporada/3-01-o-futuro-da-internet/ interview] today.
+May 15th, 2015. Kauê Linden and Gustavo Guanabara interviewed Michel Machado last April for a podcast about the future of the Internet to be published at [http://www.hostcast.com.br/ Hostcast]. Hostcast is a Brazilian website that publishes podcasts about web hosting and related topics. Hostcast released the [http://www.hostcast.com.br/terceira-temporada/3-01-o-futuro-da-internet/ interview] (in Portuguese) today.
 
 May 11th, 2015. We were fortunate enough to extend our trip to the east coast for a few more days, and giving a talk for the network architecture (NetArch) group at Google, Mountain View, CA. Thank you, Anees Shaikh, for hosting us. Our slides are available [https://docs.google.com/presentation/d/100Oyar_J40HzNeZC9E4C6lCSWs9D8ptcSXfe6Waoy8c/edit?usp=sharing here].
 
