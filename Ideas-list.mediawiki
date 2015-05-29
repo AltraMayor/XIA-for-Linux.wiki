@@ -84,6 +84,8 @@ This project comprises the following steps:
 
 '''GSoC student''': Pranav Goswami.
 
+'''Student''': Kritik Bhimani.
+
 ==Required background==
 
 The developer of this project does not need previous knowledge of perfect hashing or kernel programming.
