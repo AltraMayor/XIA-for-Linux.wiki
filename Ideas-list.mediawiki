@@ -150,7 +150,7 @@ The second path comprises the following steps:
 
 '''Allocated mentor for second path''': Cody Doucette.
 
-'''GSoC student for second path''': André Ferreira Eleuterio.
+'''GSoC student for second path''': André Ferreira Eleuterio ([https://eleuterioxia.wordpress.com/ blog]).
 
 ==Required background and reading material==
 
