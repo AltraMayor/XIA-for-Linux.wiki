@@ -146,7 +146,7 @@ The second path comprises the following steps:
 
 '''Allocated mentor for first path''': Michel Machado.
 
-'''Student for first path''': Garnaik Sumeet.
+'''Student for first path''': Garnaik Sumeet ([https://researchgarnaik.wordpress.com/tag/lpm/ blog]).
 
 '''Allocated mentor for second path''': Cody Doucette.
 
