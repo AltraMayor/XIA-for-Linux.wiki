@@ -25,8 +25,7 @@ The constant below was identified as unassigned by IANA, but we should register 
 
 * 143 - XIP header after IP header (IPv4's protocol field)
 
-Protocol numbers assigned by IANA
-http://www.iana.org/assignments/protocol-numbers/protocol-numbers.xml
+[http://www.iana.org/assignments/protocol-numbers/protocol-numbers.xml Protocol numbers assigned by IANA]
 
 
 =Principal Types=
