@@ -16,11 +16,11 @@ As long as you have the background the project requires, we expect the work can 
 
 If you are interested in one of these projects, announce your interest in our mailing list (see the home page of this wiki for more information).
 
-=2016 projects=
+=2016=
 
 We are going to document projects for next Summer here during the Fall. If you have a suggestion, send it to our mailing list.
 
-=2015 projects=
+=2015=
 
 ==Extending XLXC to support arbitrary network topologies==
 
