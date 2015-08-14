@@ -16,7 +16,9 @@ As long as you have the background the project requires, we expect the work can 
 
 If you are interested in one of these projects, announce your interest in our mailing list (see the home page of this wiki for more information).
 
-=Extending XLXC to support arbitrary network topologies=
+=2015 projects=
+
+==Extending XLXC to support arbitrary network topologies==
 
 [[XIA Linux Containers (XLXC)]] is a set of scripts written in Ruby that emulates networks in a single host.
 These scripts significantly lower the amount of effort required to test Linux XIA, which means less debugging time, an easy way to experiment with Linux XIA, and a valuable testing environment for a future control plane of Linux XIA.
@@ -41,20 +43,20 @@ More specifically, this project comprises the following steps:
 
 '''GSoC student''': Aryaman Gupta.
 
-==Required background==
+===Required background===
 
 Given that XLXC is written in Ruby, knowing how to code in Ruby is the most critical background.
 Knowing LXC and OVS certainly helps, but these two can be learned, and our mentor can answer your questions.
 [http://www.yworks.com/en/products/yfiles/yed/ yEd]'s files are XML files, so one can figure them out just generating a couple of files and reading them.
 
-==Reading material==
+===Reading material===
 
 The open source project [https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#how Mininet] has a goal similar to XLXC, but for IP.
 Mininet is written in Python, and should be mostly readable for someone proficient in Ruby, but not in Python.
 Thus, studying the code of Mininet will likely uncover solutions for some of challenges of this project.
 
 
-=Implementing perfect hashing for mapping XID types to loaded principals=
+==Implementing perfect hashing for mapping XID types to loaded principals==
 
 Linux XIA needs to hash XID types to unique buckets in a couple of places of its codebase.
 This mapping must be highly efficient because it affects the speed of routing packets, so if there is a guarantee that no two XID types hash to the same bucket, the code can make fewer memory accesses.
@@ -86,7 +88,7 @@ This project comprises the following steps:
 
 '''Student''': Kritik Bhimani.
 
-==Required background==
+===Required background===
 
 The developer of this project does not need previous knowledge of perfect hashing or kernel programming.
 The developer does not need knowledge of perfect hashing because perusing the literature could only be skipped if you are an expert in the field.
@@ -95,7 +97,7 @@ In fact, this project is a good opportunity for someone that wants to learn kern
 
 ''Having said all that, the developer must be proficient in C programming.''
 
-==Reading material==
+===Reading material===
 
 There is a lot literature about perfect hashing.
 This section only intends to get you started.
@@ -104,7 +106,7 @@ An entry pointer for the literature is the PhD thesis [http://cmph.sourceforge.n
 There are two open source libraries of perfect hashing functions: [http://cmph.sourceforge.net/ CMPH - C Minimal Perfect Hashing Library] and [http://www.gnu.org/software/gperf/ GNU gperf]. Writing small test applications with both libraries is a good way to get your feet wet.
 
 
-=Implementing the LPM principal=
+==Implementing the LPM principal==
 
 The Longest Prefix Matching (LPM) principal is a multiuse principal.
 One can populate IP routing information from routing protocols such as BGP, OSPF, and IS-IS into the LPM principal's routing table to build a fully routable XIA network reusing legacy routing infrastructure.
@@ -152,7 +154,7 @@ The second path comprises the following steps:
 
 '''GSoC student for second path''': André Ferreira Eleuterio ([https://eleuterioxia.wordpress.com/ blog]).
 
-==Required background and reading material==
+===Required background and reading material===
 
 Both paths require a good understanding of XIA, especially how routing is performed, and how LPM is expected to work.
 Either the developer already knows it, or she must get to know XIA well.
@@ -171,7 +173,7 @@ The latter has been summarized on the page [[How to write a principal]].
 This project does not required a seasoned kernel programmer, but one will not have time learn everything from scratch.
 
 
-=Extending Open vSwitch (OVS) to support XIA's headers=
+==Extending Open vSwitch (OVS) to support XIA's headers==
 
 [http://openvswitch.org/ Open vSwitch (OVS)] has been slated for managing the network infrastructure of [http://www.bu.edu/hic/research/massachusetts-open-cloud/ Massachusetts Open Cloud (MOC)].
 Since OVS works at the link layer, and Linux XIA leverages the network infrastructure of the Linux kernel, OVS and Linux XIA already interoperate.
@@ -197,14 +199,14 @@ More specifically, this project comprises the following steps:
 
 '''This project has not been allocated.'''
 
-==Required background==
+===Required background===
 
 This project requires a lot of kernel programming, so those still getting used to it should skip this project; there will not be time to learn kernel programming and still finish the project.
 Having some experience with OVS is helpful, but given that there is abundant documentation online about it, the needed knowledge can be quickly picked up.
 Developers interested in this project must either know the internals of OVS in the kernel, or be willing to read large chunks of code to grasp it.
 While being familiar with XIA helps to understand the project, the necessary XIA knowledge for executing it is limited.
 
-==Reading material==
+===Reading material===
 
 Read as much as possible of how OVS works, and experiment with it as you learn; this will help you to read OVS' kernel code.
 Finally, dive into OVS' kernel code.
