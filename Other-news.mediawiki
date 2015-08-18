@@ -8,7 +8,7 @@ May 11th, 2015. We were fortunate enough to extend our trip to the east coast fo
 
 May 8th, 2015. We presented our [https://github.com/AltraMayor/XIA-for-Linux/wiki/papers/ancs15-linux-xia.pdf paper] ''Linux XIA: An Interoperable Meta Network Architecture to Crowdsource the Future Internet'' at [http://www.ancsconf.org/ ANCS'15]. Our slides are available [https://docs.google.com/presentation/d/1YgAjtM24NWjPL5QNnKMH5jpLqH-VZ5cksNnamV_n1AU/edit?usp=sharing here].
 
-April 27th, 2015. Our Google Summer of Code organization, Boston University / XIA, received 34 proposals from over 12 countries, of which two proposals were withdrawn by the students, and Google allocated us three slots. Each proposal was evaluated by two of our mentors, and the top proposals received a third mentor evaluation. We are very happy to announce our mentees, congratulations to André Ferreira Eleuterio (Brazil), Aryaman Gupta (India), Pranav Goswami (India).
+April 27th, 2015. Our Google Summer of Code organization, Boston University / XIA, received 34 proposals from over 12 countries (there were a few proposals we could not identify the country), of which two proposals were withdrawn by the students. Google allocated three slots to our organization. Each proposal was evaluated by two of our mentors, and the top proposals received a third mentor evaluation. We are very happy to announce our mentees, congratulations to André Ferreira Eleuterio (Brazil), Aryaman Gupta (India), Pranav Goswami (India).
 
 March 9th, 2015. Our paper ''Linux XIA: An Interoperable Meta Network Architecture to Crowdsource the Future Internet'' was accepted to be presented at [http://www.ancsconf.org/ ANCS'15], which will be held on May 7-8 in Oakland, CA, USA.
 
