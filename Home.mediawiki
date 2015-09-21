@@ -131,14 +131,9 @@ to stay in sync with the project, ask questions, and discuss your ideas.
 If you live in Boston, consider attending our weekly meetings at the
 [http://www.bu.edu/hic/directions/ Hariri Institute] on Mondays at 10am to get involved.
 We meet most weeks, but not all, so you can check when the next meeting is and
-agenda for that day by reading our mailing list cited above, or checking out our [https://www.google.com/calendar/embed?src=g19q8pvlinm5dv5h1p80a591p8%40group.calendar.google.com&ctz=America/New_York calendar].
+the agenda for that day by reading our mailing list cited above, or checking out our [https://www.google.com/calendar/embed?src=g19q8pvlinm5dv5h1p80a591p8%40group.calendar.google.com&ctz=America/New_York calendar].
 Please announce yourself on the mailing list before you come
-so we can grant you access to the institute.
-
-In case there is demand, we can have a Google Hangout for our meetings.
-But please notice that this adds a burden on our side, so we are only going
-to do it, and keep it, if there is consistent participation on the Hangout.
-If you are interested in that, send an e-mail to the mailing list.
+so we can grant you access to the institute. In case you do not live in Boston, you can join our meetings through Google Hangout. You must request access to these Hangouts on the mailing list since they are not public.
 
 While you are getting started in Linux XIA, write down your questions,
 ideas, and suggestions.
