@@ -4,6 +4,8 @@ This wiki is about the native implementation of XIA in the Linux kernel, Linux X
 
 =Latest news=
 
+September 25th, 2015. Google featured our experience with Google Summer of Code 2015 on their open source blog. You can read the article [http://google-opensource.blogspot.com/2015/09/google-summer-of-code-wrap-up-linux-xia.html here].
+
 September 4th, 2015. Support for XIA Serval, a connection-oriented transport, has been [https://code.wireshark.org/review/#/c/10315 merged] into Wireshark. This is the second Wireshark patch that Cody Doucette gets merged. He is working on one more patch to have Linux XIA fully supported by Wireshark.
 
 July 9th, 2015. Support for the eXpressive Internet Protocol (XIP), the network protocol of XIA, has been [https://code.wireshark.org/review/#/c/8881/ merged] into Wireshark. Congratulations, Cody Doucette.
