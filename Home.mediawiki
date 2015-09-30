@@ -4,13 +4,12 @@ This wiki is about the native implementation of XIA in the Linux kernel, Linux X
 
 =Latest news=
 
+September 30th, 2015. Support for Neighborhood Watch Protocol, an XIA protocol for resolving network
+addresses to link-layer addresses, has been [https://code.wireshark.org/review/#/c/10316 merged] into Wireshark. This patch guarantees that all packets Linux XIA writes can be analysed in Wireshark 2.0. Wireshark 2.0 is next stable release of Wireshark and it's expected to be release by 2016. A big thanks to Cody Doucette for this contribution.
+
 September 25th, 2015. Google featured our experience with Google Summer of Code 2015 on their open source blog. You can read the article [http://google-opensource.blogspot.com/2015/09/google-summer-of-code-wrap-up-linux-xia.html here].
 
 September 4th, 2015. Support for XIA Serval, a connection-oriented transport, has been [https://code.wireshark.org/review/#/c/10315 merged] into Wireshark. This is the second Wireshark patch that Cody Doucette gets merged. He is working on one more patch to have Linux XIA fully supported by Wireshark.
-
-July 9th, 2015. Support for the eXpressive Internet Protocol (XIP), the network protocol of XIA, has been [https://code.wireshark.org/review/#/c/8881/ merged] into Wireshark. Congratulations, Cody Doucette.
-
-June 1st and 2nd, 2015. We attended the [http://www.eventbrite.com/e/fia-project-meetings-mit-june-1-2-2015-registration-16604552664 FIA project meeting] at MIT. Michel Machado presented our ANCS'15 [https://github.com/AltraMayor/XIA-for-Linux/wiki/papers/ancs15-linux-xia.pdf paper] ''Linux XIA: An Interoperable Meta Network Architecture to Crowdsource the Future Internet'', Cody Doucette presented the [https://github.com/AltraMayor/XIA-for-Linux/wiki/posters/Cody-fia-student-poster-06-02.pdf poster] ''Exploring New Principals and Use-Cases in Linux XIA'', and Qiaobin Fu presented the [https://github.com/AltraMayor/XIA-for-Linux/wiki/posters/Qiaobin-fia-student-poster-06-02.pdf poster] ''Worldwide Mentorship on Linux XIA via Google Summer of Code''.
 
 More news are available on page [[Other news]].
 
