@@ -4,6 +4,8 @@ This wiki is about the native implementation of XIA in the Linux kernel, Linux X
 
 =Latest news=
 
+November 18th, 2015. Wireshark 2.0, which includes all XIA extensions, was [https://www.wireshark.org/lists/wireshark-announce/201511/msg00001.html released].
+
 September 30th, 2015. Full support to Linux XIA has been added to Wireshark 2.0. The last missing protocol, Neighborhood Watch Protocol, was [https://code.wireshark.org/review/#/c/10316 merged] into Wireshark today. Wireshark 2.0 is next stable release of Wireshark; it's expected to be released by January 2016. A big thanks to Cody Doucette for this contribution.
 
 September 25th, 2015. Google featured our experience with Google Summer of Code 2015 on their open source blog. You can read the article [http://google-opensource.blogspot.com/2015/09/google-summer-of-code-wrap-up-linux-xia.html here].
