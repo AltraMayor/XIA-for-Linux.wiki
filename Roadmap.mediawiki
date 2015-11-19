@@ -162,7 +162,7 @@ If one can adopt rhashtable in <CODE>struct fib_xid_table</CODE>, Linux XIA code
 
 It's worth pointing out that Linux XIA hash table and rhashtable were independently developed. Michel Machado designed and implemented <CODE>struct fib_xid_table</CODE> in 2011.
 
-One can find the interface of rhashtable in the file [[https://github.com/AltraMayor/XIA-for-Linux/blob/xia/include/linux/rhashtable.h rhashtable.h], and a description of the design in the paper [[https://www.usenix.org/legacy/event/atc11/tech/final_files/Triplett.pdf Resizable, Scalable, Concurrent Hash Tables via Relativistic Programming]].
+One can find the interface of rhashtable in the file [https://github.com/AltraMayor/XIA-for-Linux/blob/xia/include/linux/rhashtable.h rhashtable.h], and a description of the design in the paper [https://www.usenix.org/legacy/event/atc11/tech/final_files/Triplett.pdf Resizable, Scalable, Concurrent Hash Tables via Relativistic Programming].
 
 =Research projects=
 
