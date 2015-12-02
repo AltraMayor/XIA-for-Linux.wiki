@@ -152,18 +152,6 @@ Another use cases not properly handled is the case in which a principal needs to
 
 Finally, a use case that only became aparent while profiling the implementation with [https://github.com/AltraMayor/net-eval net-eval] was the heavy anchors. A few anchors may become the root anchors of virtually all DST entries. The issue that emerges in this scenario is the lock contention to add dependencies to these heavy anchors.
 
-==Evaluating adoption of rhashtable in Linux XIA==
-Depends on: None<BR>
-Status: Not started
-
-Rhashtable is resizable, scalable, concurrent hash table introduced in the kernel in August 2014. One should evaluate if rhashtable can replace the hash table implemented at <CODE>struct fib_xid_table</CODE>, which has similar properties, and adopt rhashtable if possible.
-
-If one can adopt rhashtable in <CODE>struct fib_xid_table</CODE>, Linux XIA codebase will become smaller, and support shrinking its routing tables; a feature not yet implemented in Linux XIA.
-
-It's worth pointing out that Linux XIA hash table and rhashtable were independently developed. Michel Machado designed and implemented <CODE>struct fib_xid_table</CODE> in 2011.
-
-One can find the interface of rhashtable in the file [https://github.com/AltraMayor/XIA-for-Linux/blob/xia/include/linux/rhashtable.h rhashtable.h], and a description of the design in the paper [https://www.usenix.org/legacy/event/atc11/tech/final_files/Triplett.pdf Resizable, Scalable, Concurrent Hash Tables via Relativistic Programming].
-
 =Research projects=
 
 The following projects explore less understood aspects of XIA. Their outcomes can lead to discoveries and publications, or painful failures. If you dare work on one of them, the general recommendation is as follows:
