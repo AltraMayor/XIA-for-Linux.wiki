@@ -30,7 +30,9 @@ This project comprises the following steps:
 
 4. Comparing the performance of the new LPM principal against the old one. One can do this comparison patching [https://github.com/AltraMayor/net-eval net-eval]. This step should produce a graphic that highlights the impressive improvement accomplished.
 
-5. Summarize your work in up five slides. These slides will be merged into our presentation of your work during the 2016 GSoC mentor summit.
+5. Having you code merged into Linux XIA. This will require you to go through a careful code review, but once you meet our standards, your code will be part of Linux XIA, and will evolve with it.
+
+6. Summarizing your work in up five slides. These slides will be merged into our presentation of your work during the 2016 GSoC mentor summit.
 
 '''Potential mentors''': Cody Doucette.
 
