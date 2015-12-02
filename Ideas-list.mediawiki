@@ -34,7 +34,7 @@ This project comprises the following steps:
 
 6. Summarizing your work in up five slides. These slides will be merged into our presentation of your work during the 2016 GSoC mentor summit.
 
-'''Potential mentors''': Cody Doucette.
+'''Potential mentor''': Cody Doucette.
 
 ===Required background===
 
@@ -64,7 +64,7 @@ More specifically, this project comprises the following steps:
 
 6. Summarizing your work in up five slides. These slides will be merged into our presentation of your work during the 2016 GSoC mentor summit.
 
-'''Potential mentors''': Qiaobin Fu.
+'''Potential mentor''': Qiaobin Fu.
 
 ===Required background===
 
