@@ -16,7 +16,31 @@ As long as you have the background the project requires, we expect the work can 
 
 =2016=
 
-We are going to document projects for next Summer here during the Fall. If you have a suggestion, send it to our mailing list.
+==Accelerating the forwarding speed of the LPM principal with poptrie==
+
+The Longest Prefix Matching (LPM) principal enables Linux XIA to leverage IP routing infrastructure to build a fully routable XIA network. The student André Eleuterio worked with mentor Cody Doucette to implement the LPM principal during Google Summer of Code 2015. The goal of this project is to retool André’s contribution with poptrie, a recent data structure that employs a number of features available in modern general-purpose processors to look up the longest prefix lightning fast.
+
+This project comprises the following steps:
+
+1. Adapting poptrie’s [https://github.com/pixos/poptrie code] to XIDs. Poptrie’s code is tuned to 32-bit IPv4 addresses, where XIA’s XIDs are 160 bits long. Moreover, poptrie’s code uses a dedicated buddy memory allocator, which is not needed in the kernel. Therefore, one has to add support for XIDs, and replace the buddy allocator with malloc(3).
+
+2. Testing the correctness of the XIA poptrie. One can reuse Garnaik Sumeet’s [https://github.com/sumefsp/LPM-Algorithms-Linux-XIA evaluation framework] to test the XIA poptrie against the other algorithms supported in his framework with a number of different FIBs. This test will ensure that the XIA poptrie is dependable.
+
+3. Integrating the XIA poptrie into the LPM principal. Besides adjusts that will emerge during the integration, we expect that you will adapt the XIA poptrie to support [http://en.wikipedia.org/wiki/Read-copy-update RCU] in order to enable Linux XIA to forward on LPM XIDs without aquiring locks.
+
+4. Comparing the performance of the new LPM principal against the old one. One can do this comparison patching [https://github.com/AltraMayor/net-eval net-eval]. This step should produce a graphic that highlights the impressive improvement accomplished.
+
+5. Summarize your work in up five slides. These slides will be merged into our presentation of your work during the 2016 GSoC mentor summit.
+
+'''Potential mentors''': Cody Doucette.
+
+===Required background===
+
+Being proficient in C programming, and comfortable with non-trivial data structures is an essential requirement for this project. While one does not need a large background in kernel developing for this project, your proposal should show that you can deal with it.
+
+===Reading material===
+
+The essential items to learn before starting this project is [http://conferences.sigcomm.org/sigcomm/2015/pdf/papers/p57.pdf poptrie], poptrie’s [https://github.com/pixos/poptrie code], [http://en.wikipedia.org/wiki/Read-copy-update RCU], and [https://github.com/AltraMayor/XIA-for-Linux/wiki/Ideas-list#implementing-the-lpm-principal the LPM principal]. Besides that, you should be able to compile the Linux XIA kernel, and execute one of the experiments described on this wiki.
 
 =2015=
 
