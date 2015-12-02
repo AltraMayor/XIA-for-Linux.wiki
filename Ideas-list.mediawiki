@@ -30,7 +30,7 @@ This project comprises the following steps:
 
 4. Comparing the performance of the new LPM principal against the old one. One can do this comparison patching [https://github.com/AltraMayor/net-eval net-eval]. This step should produce a graphic that highlights the impressive improvement accomplished.
 
-5. Having you code merged into Linux XIA. This will require you to go through a careful code review, but once you meet our standards, your code will be part of Linux XIA, and will evolve with it.
+5. Having your code merged into Linux XIA. This will require you to go through a careful code review, but once you meet our standards, your code will be part of Linux XIA, and will evolve with it.
 
 6. Summarizing your work in up five slides. These slides will be merged into our presentation of your work during the 2016 GSoC mentor summit.
 
@@ -43,6 +43,36 @@ Being proficient in C programming, and comfortable with non-trivial data structu
 ===Reading material===
 
 The essential items to learn before starting this project is [http://conferences.sigcomm.org/sigcomm/2015/pdf/papers/p57.pdf poptrie], poptrie’s [https://github.com/pixos/poptrie code], [http://en.wikipedia.org/wiki/Read-copy-update RCU], and [https://github.com/AltraMayor/XIA-for-Linux/wiki/Ideas-list#implementing-the-lpm-principal the LPM principal]. Besides that, you should be able to compile the Linux XIA kernel, and execute one of the experiments described on this wiki.
+
+==Upgrading the FIB hash table of principals to the relativistic hash table==
+
+Principals that have flat XIDs, such as AD and HID principals, use the default hash table available in Linux XIA to implement their forwarding information base (FIB). This hash table supports concurrent writers per buckets, lockless readers, and automatically grows its bucket array. Michel Machado designed and implemented this hash table for Linux XIA, which is represented in <CODE>struct fib_xid_table</CODE>, in 2011.
+
+Kernel developers implemented the relativistic hash table in the kernel in 2014. This hash table, also known as rhashtable, includes all features of the one available in Linux XIA plus it can shrink its bucket array, and requires less memory per item in the table. Thus, the goal of this project is to replace the original FIB hash table of Linux XIA with rhashtable. Besides the obvious benefits of this upgrade, it will reduce the codebase of Linux XIA. Reducing the codebase has the two positive side effects: less code to maintain, and less code to review during an eventual merge of Linux XIA into the mainline kernel.
+
+More specifically, this project comprises the following steps:
+
+1. Integrating rhashtable into Linux XIA using the generic FIB API of XIA. Cody Doucette designed and implemented the generic FIB API of XIA to enable principals to use any data structure to implement their FIBs. The first principal to take advantage of this API was the LPM principal, so the code of the LPM principal is a good starting example. The idea in this step is to create a new principal copying the code of AD principal, and replace the default hash table with the rhashtable.
+
+2. Comparing the performance of the alternative AD principal with the original AD principal. One can do this comparison patching [https://github.com/AltraMayor/net-eval net-eval]. This step should produce a graphic that ensures us that adopting rhashtable will not be a performance regression as well as test the correctness of the new code.
+
+3. Integrating the rhashtable FIB in the XIA kernel module. The alternative AD principal is a good way to start implementing and testing the rhashtable, but once it proves to be a fruitful path, one has to move the rhashtable integration into the XIA kernel module, so all principals that use the default hash table are upgraded.
+
+4. Checking that the final integration did not break Linux XIA. The idea is to rerun the comparison using the original AD principal that now should be using rhashtable. The performance should match the one obtained by the alternative AD principal in the previous comparison, and no bugs should be found.
+
+5. Having your code merged into Linux XIA. This will require you to go through a careful code review, but once you meet our standards, your code will be part of Linux XIA, and will evolve with it.
+
+6. Summarizing your work in up five slides. These slides will be merged into our presentation of your work during the 2016 GSoC mentor summit.
+
+'''Potential mentors''': Qiaobin Fu.
+
+===Required background===
+
+Being proficient in C programming, and comfortable with non-trivial data structures is an essential requirement for this project. While one does not need a large background in kernel developing for this project, your proposal should show that you can deal with it.
+
+===Reading material===
+
+The essential items to learn before starting this project is rhashtable, [http://en.wikipedia.org/wiki/Read-copy-update RCU], and the [https://github.com/AltraMayor/XIA-for-Linux/blob/xia/net/xia/fib.c code] of the original FIB hash table of Linux XIA. One can learn more about rhashtable reading the paper [https://www.usenix.org/legacy/event/atc11/tech/final_files/Triplett.pdf Resizable, Scalable, Concurrent Hash Tables via Relativistic Programming], and its code in the kernel. The entry to point to the kernel code of rhashtable is its header file [https://github.com/AltraMayor/XIA-for-Linux/blob/xia/include/linux/rhashtable.h rhashtable.h]. Besides that, you should be able to compile the Linux XIA kernel, and execute one of the experiments described on this wiki.
 
 =2015=
 
