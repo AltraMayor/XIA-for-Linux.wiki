@@ -9,4 +9,10 @@ A portion of the NSF awards listed below has been used to fund the development o
 
 =Google Summer of Code=
 
+The [https://en.wikipedia.org/wiki/Google_Summer_of_Code Google Summer of Code] (GSoC) is an international annual program in which Google awards stipends to all students who successfully complete a requested free and open-source software coding project during the summer.
+
+The participation of Linux XIA in GSoC is summarized below.
+
 ==2015==
+
+Our Google Summer of Code organization, [[https://www.google-melange.com/gsoc/org2/google/gsoc2015/bu_xia Boston University / XIA], received 34 proposals from over 12 countries (there were a few proposals we could not identify the country), of which two proposals were withdrawn by the students. Google allocated three slots to our organization. Each proposal was evaluated by two of our mentors, and the top proposals received a third mentor evaluation. Our selected mentees were André Ferreira Eleuterio (Brazil), Aryaman Gupta (India), and Pranav Goswami (India). Google featured our experience with [https://www.google-melange.com/gsoc/homepage/google/gsoc2015 Google Summer of Code 2015] on their open source blog. You can read the article [http://google-opensource.blogspot.com/2015/09/google-summer-of-code-wrap-up-linux-xia.html here].
