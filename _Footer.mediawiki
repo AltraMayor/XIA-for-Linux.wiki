@@ -1,1 +1,1 @@
-Linux XIA has been supported in part by the National Science Foundation under awards CNS-1040800, CNS-1345307, and CNS-1347525. Linux XIA participated in Google Summer of Code 2015.
+All grants that have generously supported the development of Linux XIA are listed on our [[Funding]] page.
