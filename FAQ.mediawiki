@@ -4,6 +4,10 @@
 
 XIA is a (meta) network architecture whose the central goal is an evolvable and secure Internet architecture. By evolvable, XIA means having an explicit, well defined, incremental path to introduce changes to its network protocol, which is called the eXpressive Internet Protocol (XIP). These changes are introduced and removed in units; each of these units is a principal. By secure, XIA means providing the capabilities to deliver security guarantees to applications. XIA's main vehicles to carry evolution and enable security guarantees are, its expressive network addresses and the intrinsic security found at its network identifiers, respectively. A short presentation of XIA is available on [[XIA 101]] page.
 
+===Do I need to know TCP/IP to understand XIA?===
+
+You do not need to know TCP/IP to understand XIA per se. But given that TCP/IP is pervasive, examples and analogies are often given using TCP/IP. Thus, knowing TCP/IP is an implicit requirement to read much of the current texts about computer networking. Our wiki is not intended to teach someone the foundation of computer networking; one can find this content in networking textbooks.
+
 ===What do you really mean by ''enabling a crowdsourced future Internet''? Does Linux XIA only target network researchers?===
 
 The efforts to explore what the future Internet will look like is mostly restricted to the research community nowadays. Thus, one may perceive Linux XIA as just helping the research community, but the truth is that if a broad community of kernel developers, researchers, application developers, users, entrepreneurs, and who else is interested get together on a single platform to explore new network architectures, implement code to address applications' needs, report bugs and suggestions, and make a business over this exploratory network, we believe that we all will make progress faster, and current siloed knowledge will circulate openly.
