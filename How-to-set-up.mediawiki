@@ -4,6 +4,8 @@ Not all operations below require administrative rights, but for simplicity, the 
 
 Notice that for each principal there two routing tables: local and main. Table local holds all XIDs that are hosted on the machine, whereas table main holds all other XIDs.
 
+'''Important'''. the XIA stack is often compiled as kernel modules, so, before you evoke a principal, make sure that you have the principal loaded. See section [https://github.com/AltraMayor/XIA-for-Linux/wiki/How-to-install#installing Installing] to see how to load principals, and how to automatically load them during the boot. Forgetting to do this, will lead to errors such as ''RTNETLINK answers : Unknown error 134''.
+
 ==XIP's DST Table==
 
 XIP's DST Table, or simply DST for short, is a routing cache table that maps all four edges of the last node of an address to methods that can route that address. DST is how Linux XIA implements fast-path routing since a DST entry has all information necessary to fully forward a packet.
