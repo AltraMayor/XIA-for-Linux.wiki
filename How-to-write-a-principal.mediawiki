@@ -154,7 +154,7 @@ xiaconf is a collection of utilities for controlling an XIA stack. You should ag
 
 In the section above about defining routing table utility functions, we implemented the kernel-side routing table functionality in the principal's module. Now we are going to define the userspace functionality that invokes those routines in the kernel to allow users to interact with the routing table.
 
-===Editing Makefile Targets and Header Files===
+===Editing Makefile Targets, Header Files, and Configuration Files===
 
 ''Note: The steps taken in this subsection should likely at a minimum be adapted for most principals.''
 
@@ -176,6 +176,8 @@ To add an additional command to <tt>xip</tt>, you need to add references to your
 
  /* From xipXXX.c */
  int do_XXX(int argc, char **argv);
+
+* An entry in etc-production/xia/principals containing the name and number of your principal (in numerical order by XID type).
 
 ===Defining Usage and Help Functions===
 
