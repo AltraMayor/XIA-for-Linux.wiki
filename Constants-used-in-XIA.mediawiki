@@ -42,5 +42,6 @@ The constant below was identified as unassigned by IANA, but we should register 
 * xdp - 0x17 - eXpressive Datagram Protocol
 * srvcid - 0x18 - Serval's serviceID
 * flowid - 0x19 - Serval's flowID
+* 0x1a--0x1f - FREE, PLEASE DON'T USE 0x22 UNTIL THESE IDs ARE GONE.
 * zf - 0x20 - zFilter (multicast)
 * lpm - 0x21 - Longest Prefix Matching
