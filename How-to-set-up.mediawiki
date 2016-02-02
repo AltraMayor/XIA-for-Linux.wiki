@@ -216,6 +216,68 @@ The following sequence of commands shows how to remove a neighbor:
  flags []
 
 
+==LPM Principal==
+
+===Managing LPM local routing table===
+
+The LPM principal allows users to add prefixes to the routing table using either hexadecimal format or IPv4 address format.
+
+In order to add LPM ffffff830b595ed20e706088301b516de8c8cf15 with a prefix length of all 160 bits as a local LPM, issue the following command (note the "0x" must be prepended to the identifier):
+
+ # xip lpm addlocal 0xffffff830b595ed20e706088301b516de8c8cf15 160
+
+To make only some of these bits part of the prefix length, change the last parameter. For example, to make the prefix length 50, issue this command:
+
+ # xip lpm addlocal 0xffffff830b595ed20e706088301b516de8c8cf15 50
+
+If the identifier does not contain all 40 hexadecimal digits, it will be padded with zeroes. For example, to add a prefix for fff0000000000000000000000000000000000000 of length 160, issue this command:
+
+ # xip lpm addlocal 0xfff 160
+
+IPv4 addresses can also be used as identifiers. To add an entry for the IPv4 address 192.168.0.10 with a prefix length of 24, issue this command:
+
+ # xip lpm addlocal 192.168.0.10 24
+
+To show the just added local ADs, issue the following command (note that the prefix length is printed after the XID):
+
+ 
+ # xip lpm show locals
+ to lpm-ffffff830b595ed20e706088301b516de8c8cf15/160
+  flags []
+ 
+ to lpm-ffffff830b595ed20e706088301b516de8c8cf15/50
+  flags []
+ 
+ to lpm-fff0000000000000000000000000000000000000/160
+  flags []
+ 
+ to lpm-c0a8000a00000000000000000000000000000000/24
+  flags []
+
+To remove LPM ffffff830b595ed20e706088301b516de8c8cf15 with prefix length 50, use the following command:
+
+ # xip lpm dellocal 0xffffff830b595ed20e706088301b516de8c8cf15 50
+
+===Managing LPM main routing table (routes)===
+
+The command below adds destination LPM ffffff830b595ed20e706088301b516de8c8cf15 with a prefix length of 50 to the main table such that packets that match this LPM will be forwarded to hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701.
+
+ # xip lpm addroute 0xffffff830b595ed20e706088301b516de8c8cf15 50 \
+ gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701
+
+As with adding local entries, zero padding is added if the given hexadecimal ID is not 40 digits, and users can also add main entries using IPv4 addresses.
+
+The command to list all LPMs in the main table is as follows:
+
+ # xip lpm show routes
+ to lpm-ffffff830b595ed20e706088301b516de8c8cf15/50
+ gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701 flags []
+
+The command below undoes the previous <tt>xip lpm addroute</tt>.
+
+ # xip lpm delroute 0xffffff830b595ed20e706088301b516de8c8cf15 50
+
+
 ==Serval Principal==
 
 ===Showing Serval sockets===
