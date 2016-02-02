@@ -44,6 +44,49 @@ Although XIA stack automatically maintains its DST, developers may want to dump 
  # xip dst flush
  # xip dst show
 
+
+==AD Principal==
+
+===Managing AD local routing table===
+
+In order to add AD ffffff830b595ed20e706088301b516de8c8cf15 and AD eeeeee830b595ed20e706088301b516de8c8cf15 as local ADs, issue the following commands:
+
+ # xip ad addlocal ffffff830b595ed20e706088301b516de8c8cf15
+ # xip ad addlocal eeeeee830b595ed20e706088301b516de8c8cf15
+
+To show the just added local ADs:
+
+ 
+ # xip ad show locals
+ to ad-eeeeee830b595ed20e706088301b516de8c8cf15
+  flags []
+ 
+ to ad-ffffff830b595ed20e706088301b516de8c8cf15
+  flags []
+
+To remove AD eeeeee830b595ed20e706088301b516de8c8cf15, use the following command:
+
+ # xip ad dellocal eeeeee830b595ed20e706088301b516de8c8cf15
+
+
+===Managing AD main routing table (routes)===
+
+The command below adds destination AD e6c604830b595ed20e706088301b516de8c8cf15 to main table such that packets destined to this AD will be forwarded to hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701.
+
+ # xip ad addroute e6c604830b595ed20e706088301b516de8c8cf15 \
+ gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701
+
+The command to list all table main is as follows:
+
+ # xip ad show routes
+ to ad-e6c604830b595ed20e706088301b516de8c8cf15
+ gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701 flags []
+
+The command below undoes the previous <tt>xip ad addroute</tt>.
+
+ # xip ad delroute e6c604830b595ed20e706088301b516de8c8cf15
+
+
 ==HID Principal==
 
 ===Obtaining HIDs===
@@ -173,76 +216,6 @@ The following sequence of commands shows how to remove a neighbor:
  flags []
 
 
-==AD Principal==
-
-===Managing AD local routing table===
-
-In order to add AD ffffff830b595ed20e706088301b516de8c8cf15 and AD eeeeee830b595ed20e706088301b516de8c8cf15 as local ADs, issue the following commands:
-
- # xip ad addlocal ffffff830b595ed20e706088301b516de8c8cf15
- # xip ad addlocal eeeeee830b595ed20e706088301b516de8c8cf15
-
-To show the just added local ADs:
-
- 
- # xip ad show locals
- to ad-eeeeee830b595ed20e706088301b516de8c8cf15
-  flags []
- 
- to ad-ffffff830b595ed20e706088301b516de8c8cf15
-  flags []
-
-To remove AD eeeeee830b595ed20e706088301b516de8c8cf15, use the following command:
-
- # xip ad dellocal eeeeee830b595ed20e706088301b516de8c8cf15
-
-
-===Managing AD main routing table (routes)===
-
-The command below adds destination AD e6c604830b595ed20e706088301b516de8c8cf15 to main table such that packets destined to this AD will be forwarded to hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701.
-
- # xip ad addroute e6c604830b595ed20e706088301b516de8c8cf15 \
- gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701
-
-The command to list all table main is as follows:
-
- # xip ad show routes
- to ad-e6c604830b595ed20e706088301b516de8c8cf15
- gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701 flags []
-
-The command below undoes the previous <tt>xip ad addroute</tt>.
-
- # xip ad delroute e6c604830b595ed20e706088301b516de8c8cf15
-
-==XDP Principal==
-
-===Showing XDP sockets===
-
-XDP's local table is kept through Socket API, so the command xip can only list the bounded XDP sockets as in this example:
-
- # xip xdp shows
- local xdp-007f4e38904e83634acc7e1340ef7665e3f1f57a
- flags []
-
-If the socket above were connected, there would be a line to show its peer's full address.
-
-===Managing XDP main routing table (routes)===
-
-The command below adds destination XDP e6c604830b595ed20e706088301b516de8c8cf15 to main table such that packets destined to this XDP will be forwarded to hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701.
-
- # xip xdp addroute e6c604830b595ed20e706088301b516de8c8cf15 \
- gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701
-
-The command to list all main table is as follows:
-
- # xip xdp showroutes
- to xdp-e6c604830b595ed20e706088301b516de8c8cf15
- gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701 flags []
-
-The command below undoes the previous <tt>xip xdp addroute</tt>.
-
- # xip xdp delroute e6c604830b595ed20e706088301b516de8c8cf15
-
 ==Serval Principal==
 
 ===Showing Serval sockets===
@@ -321,3 +294,33 @@ Any currently listening UDP sockets that are associated with local U4ID entries 
   using IP socket: 192.168.100.2:16848
   tunnel socket: yes (checksumming enabled)
   flags []
+
+
+==XDP Principal==
+
+===Showing XDP sockets===
+
+XDP's local table is kept through Socket API, so the command xip can only list the bounded XDP sockets as in this example:
+
+ # xip xdp shows
+ local xdp-007f4e38904e83634acc7e1340ef7665e3f1f57a
+ flags []
+
+If the socket above were connected, there would be a line to show its peer's full address.
+
+===Managing XDP main routing table (routes)===
+
+The command below adds destination XDP e6c604830b595ed20e706088301b516de8c8cf15 to main table such that packets destined to this XDP will be forwarded to hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701.
+
+ # xip xdp addroute e6c604830b595ed20e706088301b516de8c8cf15 \
+ gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701
+
+The command to list all main table is as follows:
+
+ # xip xdp showroutes
+ to xdp-e6c604830b595ed20e706088301b516de8c8cf15
+ gw hid-0ef791a4543330d92fa9fb0f0e9c59c24c6df701 flags []
+
+The command below undoes the previous <tt>xip xdp addroute</tt>.
+
+ # xip xdp delroute e6c604830b595ed20e706088301b516de8c8cf15
