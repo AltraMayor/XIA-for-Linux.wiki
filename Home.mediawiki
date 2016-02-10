@@ -4,7 +4,9 @@ This wiki is about the native implementation of XIA in the Linux kernel, Linux X
 
 =Latest news=
 
-January 19th, 2016. Michel Machado reviewed and merged Cody Doucette's redesign of XIA's forwarding information base (FIB) interface. This new interface will smooth out the merge of the LPM principal as well as simply the work for any other principal that needs to define a new data structure for its FIB.
+February 10th, 2016. Michel Machado reviewed and merged the Longest Prefix Matching (LPM) principal. André Ferreira Eleuterio wrote the very first version of the LPM principal for Google Summer of Code 2015. Cody Doucette brought André's code up to Linux XIA's standards.
+
+January 19th, 2016. Michel Machado reviewed and merged Cody Doucette's redesign of XIA's forwarding information base (FIB) interface. This new interface will smooth out the merge of the LPM principal as well as simply the work of any other principal that needs to define a new data structure for its FIB.
 
 December 2nd, 2015. We updated our [[Ideas list]] with projects for Google Summer of Code 2016.
 
@@ -14,7 +16,7 @@ More news are available on page [[Other news]].
 
 =What's (Linux) XIA?=
 
-eXpressive Internet Architecture (XIA) is a (meta) network architecture that supports evolution of all components of its network stack, and promotes interoperability among these components. The [[XIA 101]] page presents a short introduction to XIA, whereas the PhD thesis [https://drive.google.com/file/d/0B7rBS9DPmw4AWWZQOUJhV2xDV3M/edit?usp=sharing Linux XIA: An Interoperable Meta Network Architecture] should satisfy those interested in diving deep into Linux XIA. Our ANCS'15 paper [https://github.com/AltraMayor/XIA-for-Linux/wiki/papers/ancs15-linux-xia.pdf Linux XIA: An Interoperable Meta Network Architecture to Crowdsource the Future Internet] offers a midpoint between these two entry pointers, and highlights the motivation of our work.
+eXpressive Internet Architecture (XIA) is a (meta) network architecture that supports the evolution of all components of its network stack and promotes interoperability among these components. The [[XIA 101]] page presents a short introduction to XIA, whereas the PhD thesis [https://drive.google.com/file/d/0B7rBS9DPmw4AWWZQOUJhV2xDV3M/edit?usp=sharing Linux XIA: An Interoperable Meta Network Architecture] should satisfy those interested in diving deep into Linux XIA. Our ANCS'15 paper [https://github.com/AltraMayor/XIA-for-Linux/wiki/papers/ancs15-linux-xia.pdf Linux XIA: An Interoperable Meta Network Architecture to Crowdsource the Future Internet] offers a midpoint between these two entry pointers, and highlights the motivation of our work.
 
 An overview of our work is available in a [http://youtu.be/3MFCJN9HWbc video]. It was recorded during our visit to Cisco Research Lab in Cambridge, MA on August 26th, 2014. Unfortunately, the video misses the wrap-up section of the presentation because we ran out of memory in the camera. The slides of the presentation are available here: [https://docs.google.com/presentation/d/1OCiw2ahEuLcTohyKJ0UegiBLOeoH0qxJx9U7RnMo4bk/edit?usp=sharing Linux XIA: Enabling a crowdsourced future Internet].
 
@@ -119,7 +121,7 @@ those experiments.
 Alternating between these two challenges helps.
 Got stuck in a step of an experiment? Put it aside and read more stuff on
 the wiki.
-Things are getting too abstract? Go back to the experiment, or
+Are things getting too abstract? Go back to the experiment, or
 try another experiment.
 Gauge yourself as you go; if you are not having fun, something is wrong!
 
