@@ -1,10 +1,10 @@
 This page is intended to give tips to Google Summer of Code aspirants looking to submit a proposal to work on a Linux XIA project.
 
-The main point of information for students is the GSoC [http://en.flossmanuals.net/GSoCStudentGuide Student Guide]; this manual describes how to approach an organization, find a project that's a good fit for you, and write a proposal. Another useful source of information is [http://www.google-melange.com/gsoc/document/show/gsoc_program/google/gsoc2015/help_page Google Summer of Code 2015 Frequently Asked Questions]. However, we would like to emphasize that students interested in Linux XIA should adhere to the following suggestions to increase the likelihood that their proposal is accepted.
+The main point of information for students is the GSoC [http://en.flossmanuals.net/GSoCStudentGuide Student Guide]; this manual describes how to approach an organization, find a project that's a good fit for you, and write a proposal. Another useful source of information is [https://developers.google.com/open-source/gsoc/faq Google Summer of Code Frequently Asked Questions]. However, we would like to emphasize that students interested in Linux XIA should adhere to the following suggestions to increase the likelihood that their proposal is accepted.
 
-'''IMPORTANT 1/2.''' As Google stated [http://www.google-melange.com/gsoc/document/show/gsoc_program/google/gsoc2015/help_page#14._Should_students_send_proposals here], "all proposals should be submitted to the mentoring organization using the 2015 program site. Proposals submitted outside of the 2015 program site will not be considered for Google Summer of Code."
+'''IMPORTANT 1/2.''' As Google stated [https://developers.google.com/open-source/gsoc/faq#should_i_send_proposals_directly_to_the_mentoring_organizations here], "all proposals should be submitted to the program site. Proposals submitted outside of the 2016 program site will not be considered for Google Summer of Code."
 
-'''IMPORTANT 2/2.''' The student application deadline for GSoC 2015 is on March 27th at 19:00 UTC. You may want to keep an eye on [http://www.google-melange.com/gsoc/events/google/gsoc2015 the 2015 schedule] to avoid missing a deadline.
+'''IMPORTANT 2/2.''' The student application deadline for GSoC 2016 is on March 25th at 19:00 UTC. You may want to keep an eye on [https://developers.google.com/open-source/gsoc/timeline the 2016 schedule] to avoid missing a deadline.
 
 If you have any questions at all, please feel free to ask our [http://groups.google.com/group/linux-xia mailing list]. We would be happy to help, and hope that this can be a mutually beneficial experience for our organization and all students involved. Thank you for your interest!
 
@@ -14,7 +14,7 @@ The project ideas that we have decided are appropriate for new students are list
 
 We want to accommodate as many students as we can -- and do not want to reject students while there are unclaimed projects -- so please consider all of the projects, including ones that would push you to the limits of your comfort zone. This does not mean that you should apply for a project for which you do not have the requisite background. However, you should select a project that will challenge you and force you to open your mind to new concepts. This is how you will learn the most!
 
-It is possible to propose a new project that we did not describe in the [[Ideas list]]. This is more difficult to do, since you must first develop an understanding of what would be relevant to Linux XIA and then expand upon that idea to create a full proposal. If you choose to do this, the new project that you propose should be:
+It is possible to propose a new project that we did not describe in the [[Ideas list]]. This is more difficult to do since you must first develop an understanding of what would be relevant to Linux XIA and then expand upon that idea to create a full proposal. If you choose to do this, the new project that you propose should be:
 
 * relevant to Linux XIA, systems programming, networking, cloud computing, or kernel programming, etc.
 * appropriate for your background and skillset, but also challenging for you.
@@ -35,7 +35,7 @@ In your proposal, please submit more background information than is suggested by
 * your year of study.
 * any relevant courses that you have taken.
 * any relevant projects that you have participated in.
-* any relevant work in industry.
+* any relevant work in the industry.
 * your technical strengths and weaknesses.
 * examples of your work that we can view (your GitHub ID, for example).
 * any scholarships, awards, or accolades that you have obtained.
