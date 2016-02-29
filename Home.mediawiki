@@ -4,7 +4,9 @@ This wiki is about the native implementation of XIA in the Linux kernel, Linux X
 
 =Latest news=
 
-February 17th, 2015. We submitted our application for Google Summer of Code 2016.
+February 29th, 2016. We are participating of Google Summer of Code 2016. Our mentoring organization page is [https://summerofcode.withgoogle.com/organizations/6607653639815168/ here].
+
+February 17th, 2016. We submitted our application for Google Summer of Code 2016.
 
 February 10th, 2016. Michel Machado reviewed and merged the Longest Prefix Matching (LPM) principal. André Ferreira Eleuterio wrote the very first version of the LPM principal for Google Summer of Code 2015. Cody Doucette brought André's code up to Linux XIA's standards.
 
