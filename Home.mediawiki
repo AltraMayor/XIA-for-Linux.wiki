@@ -12,10 +12,6 @@ February 10th, 2016. Michel Machado reviewed and merged the Longest Prefix Match
 
 January 19th, 2016. Michel Machado reviewed and merged Cody Doucette's redesign of XIA's forwarding information base (FIB) interface. This new interface will smooth out the merge of the LPM principal as well as simply the work of any other principal that needs to define a new data structure for its FIB.
 
-December 2nd, 2015. We updated our [[Ideas list]] with projects for Google Summer of Code 2016.
-
-November 18th, 2015. Wireshark 2.0, which includes all XIA extensions, was [https://www.wireshark.org/lists/wireshark-announce/201511/msg00001.html released].
-
 More news are available on page [[Other news]].
 
 =What's (Linux) XIA?=
