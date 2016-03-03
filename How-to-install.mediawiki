@@ -58,9 +58,7 @@ Finally to compile and package, use the following commands:
 
 Change "--revision" as needed; it is just a number to help between releases. The commands above will take awhile; if your machine is old, they take hours. It is a good moment for stretching.
 
-IMPORTANT: If the command above finishes with an error like the one below, you have to update your package <CODE>kernel-package</CODE> to version 13.003 or higher.
-As of today, September 10th, 2014, the updated package isn't available on Ubuntu 14.04 yet.
-Check out the bug report on [https://bugs.launchpad.net/ubuntu/+source/kernel-package/+bug/1308183 Launchpad] to download the fixed package a Debian maintainer made available.
+IMPORTANT: If the command above finishes with an error like the one below, you have to update your package <CODE>kernel-package</CODE> to version 13.003 or higher. See solution below.
 
  run-parts: executing /etc/kernel/postinst.d/apt-auto-removal 3.17.0-rc4-xia /home/michel/git/xia/linux/debian/linux-image-3.17.0-rc4-xia//boot/vmlinuz-3.17.0-rc4-xia
  /etc/kernel/postinst.d/apt-auto-removal: 84: /etc/kernel/postinst.d/apt-auto-removal: cannot create /etc/apt/apt.conf.d//01autoremove-kernels.dpkg-new: Permission denied
@@ -72,6 +70,12 @@ Check out the bug report on [https://bugs.launchpad.net/ubuntu/+source/kernel-pa
  make[1]: Leaving directory `/home/michel/git/xia/linux'
  make: *** [kernel_image] Error 2
 
+As of today, September 10th, 2014, the updated package isn't available on Ubuntu 14.04 yet.
+The commands below will update your package <CODE>kernel-package</CODE> to version 13.003.
+You may want to check the status of the bug report of this issue on [https://bugs.launchpad.net/ubuntu/+source/kernel-package/+bug/1308183 Launchpad] for updates.
+
+ $ wget https://launchpad.net/ubuntu/+source/kernel-package/13.003/+build/5980712/+files/kernel-package_13.003_all.deb
+ $ sudo dpkg -i kernel-package_13.003_all.deb 
 
 ===Installing===
 
