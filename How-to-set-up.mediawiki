@@ -278,7 +278,9 @@ The command below undoes the previous <tt>xip lpm addroute</tt>.
  # xip lpm delroute 0xffffff830b595ed20e706088301b516de8c8cf15 50
 
 
-==Serval Principal==
+==(Deprecated) Serval Principal==
+
+'''The Serval principal is no longer part of Linux XIA since March 9th, 2016.'''
 
 ===Showing Serval sockets===
 
