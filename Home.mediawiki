@@ -22,6 +22,8 @@ This wiki is about the native implementation of XIA in the Linux kernel, Linux X
 
 =Latest news=
 
+March 9th, 2016. Michel Machado reviewed and streamlined all the commits since the beginning of Linux XIA. The original commits show how Linux XIA evolved into what it is today, but they make it very hard to eventually push Linux XIA upstream. Michel kept the original commits in the repository under the tag ''xia-2016-03-08''. This review of the commits also removes the Serval principal since our group decided to drop it during our group meeting on February 22nd, 20016.
+
 February 29th, 2016. We are participating of [http://google-opensource.blogspot.com/2016/02/2016-google-summer-of-code-mentor.html Google Summer of Code 2016]. Our mentoring organization page is [https://summerofcode.withgoogle.com/organizations/6607653639815168/ here].
 
 February 17th, 2016. We submitted our application for Google Summer of Code 2016.
