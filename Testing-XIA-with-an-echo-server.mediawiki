@@ -1,5 +1,7 @@
 Linux XIA can be tested using an echo application written for the XIA stack. The application, net-echo, can run over TCP/IP's UDP and TCP, as well as XIA's XDP and Serval.
 
+'''Important:''' The Serval principal is no longer part of Linux XIA since March 9th, 2016.
+
 ==Obtaining net-echo==
 
 The net-echo application can be obtained by executing:
