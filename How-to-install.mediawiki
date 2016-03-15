@@ -97,7 +97,6 @@ Once the machine booted, log in as root, and load the XIA stack:
  # modprobe xia_ppal_ad
  # modprobe xia_ppal_hid
  # modprobe xia_ppal_xdp
- # modprobe xia_ppal_serval
 
 No principal module is required, but not all sets of principals are practical.
 
@@ -114,7 +113,6 @@ Which should generate output similar to the following:
  [  103.975861] XIA Principal AD loaded
  [  109.500213] XIA Principal HID loaded
  [  110.621004] XIA Principal XDP loaded
- [  112.217124] XIA Principal Serval loaded
 
 In order to have XIA modules always loaded as part of the boot process, include the following lines in the file <tt>/etc/modules.conf</tt>.
 
@@ -122,7 +120,6 @@ In order to have XIA modules always loaded as part of the boot process, include 
  install xia_ppal_ad
  install xia_ppal_hid
  install xia_ppal_xdp
- install xia_ppal_serval
 
 
 ===Troubleshooting===
