@@ -6,8 +6,7 @@ The source code of the prototype is kept on GitHub, so in order to install it on
 
 In order to clone repository, compile sources, and package the kernel, many developments packages must be installed on the reader's machine. A complete list of such packages will be built as this project evolves to help newcomers, but for now assume that the current list is incomplete. The following command install developments packages to proceed:
 
- sudo apt-get install git-core kernel-package \
- fakeroot build-essential libncurses5-dev
+ sudo apt-get install git-core kernel-package fakeroot build-essential libncurses5-dev libssl-dev
 
 
 ===Cloning the repository===
