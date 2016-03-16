@@ -113,8 +113,6 @@ The first step in executing multiple experiments is to set up some temporary fil
   Usage: ./net-eval-setup NUM_TRIALS EXP_TIME [OPTIONS]
     -e, --enable                     Enable boot script testing
     -d, --disable                    Disable boot script testing and exit
-    -f, --ip-forwarding=ARG          Set IP forwarding
-    -r, --rp-filtering=ARG           Set reverse-path filter
     -a, --addr                       Test changing address type
     -p, --ports                      Test changing number of ports
     -s, --size                       Test changing packet size
@@ -130,20 +128,6 @@ Where "NUM_TRIALS" is the number of trials that the user wants to run for each e
 The first options in the list have to do with enabling the experiments to be run as a boot script. If "--enable" is specified when net-eval-setup is run, then a runlevel 2 boot script is installed which invokes the experiments upon reboot. Since each experiment ends with an automatic reboot, if the boot script is enabled the user can set-up a series of experiments and let the machine run through them without any user interaction.
 
 If "--disable" is specified, then the boot script is removed (if it is present) and the script immediately exits.
-
-====IP Parameters====
-
-In a [https://github.com/AltraMayor/XIA-for-Linux/wiki/_preview#wiki-For_IP section above], instructions are given for how to enable IP forwarding and how to disable reverse-path filtering. net-eval-setup has options for the user to specify how these parameters to be set:
-
-To enable IP forwarding and disable reverse-path filtering (to correctly set up the machine for IP tests) use the following options:
-
-  --ip-forwarding=1
-  --rp-filtering=0
-
-Upon rebooting, these parameters will be reset to their default values. However, to explicitly disable IP forwarding and enable reverse-path filtering (to reset the machine to what is typically default) use the following options:
-
-  --ip-forwarding=0
-  --rp-filtering=1
 
 ====Types of Experiments====
 
@@ -169,12 +153,12 @@ If the user wants some experiments to be run on different stacks, the experiment
 
 To run all experiments on both stacks, while enabling boot script testing and changing the IP parameters to the appropriate values, execute the following command:
 
-  sudo ./net-eval-setup 10 60 --xia --ip --enable --ip-forwarding=1 \
-  --rp-filtering=0 --addr --ports --size --updates --zipf
+  sudo ./net-eval-setup 10 60 --xia --ip --enable \
+  --addr --ports --size --updates --zipf
 
 Or, equivalently:
 
-  sudo ./net-eval-setup 10 60 --ip-forwarding=1 --rp-filtering=0 -xieapsuz
+  sudo ./net-eval-setup 10 60 -xieapsuz
 
 These will set up experiments that each have 10 trials, where each trial will run for 60 seconds.
 
