@@ -1,3 +1,5 @@
+This document explains the core data structures and functions in Linux XIA codebase, which is a start point for developers to be familiar with Linux XIA.
+
 ==Linux XIA core data structures - FIB hash table==
 [[images/codebase-review/fib-hash-table.png]]
 ==Linux XIA generic data structures==
