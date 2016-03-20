@@ -2,14 +2,14 @@ This document explains the core data structures and functions in Linux XIA codeb
 
 ==Overview of the codebase==
 *<b>xia.h</b>: The definition of basic elements, such as XID, address, node, etc.
-*<b>xia_dag.h</b>: The definition of some basic functions for Principal Operations, such as name-type mapping, etc.
+*<b>xia_dag.h</b>: The definition of some basic functions for Principal Operations, such as ''name-type mapping'', etc.
+*<b>xia_lpm.h, xia_hid.h, xia_serval.h, xia_u4id.h, xia_xdp.h, etc.</b> are the header files for different principals.
 *<b>xia_fib.h, xia_list_fib.h, fib.c, list_fib.c</b>: The data structures and functions for FIB maintenance.
 *<b>xia_locktbl.h, locktbl.c </b>: The definition of lock tables. Especially, the global variable- ''xia_main_lock_table''.
-*<b>xia_output.h, output.c</b>: Define the operations for skbs of XIA. All of these functions let us construct a new skb and send it out.
+*<b>xia_output.h, output.c</b>: Define the operations for skbs of XIA. These functions allow us to construct a new skb and send it out.
 *<b>xia_route.h, route.c</b>: The definition of XIA header, DST, Route Routine, etc.
 *<b>xia_socket.h, socket.c</b>: Register a principal with XIA socket.
 *<b>xia_vxidty.h, vxidty.c</b>: Define Virtual IDs for principals. Supporting an efficient way to map XID types to other data structures.
-*<b>xia_lpm.h, xia_hid.h, xia_serval.h, xia_u4id.h, xia_xdp.h, etc.</b> are the header files for different principals.
 *<b>fib_frontend.c</b>: Define the interfaces to interact with user space applications.
 *<b>main.c: Init the XIA core functions.</b>
 
