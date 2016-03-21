@@ -3,7 +3,7 @@ This document explains the core data structures and functions in Linux XIA codeb
 ==Overview of the codebase==
 *<b>xia.h</b>: The definition of basic elements, such as XID, address, node, etc.
 *<b>xia_dag.h</b>: The definition of some basic functions for Principal Operations, such as ''name-type mapping'', etc.
-*<b>xia_lpm.h, xia_hid.h, xia_serval.h, xia_u4id.h, xia_xdp.h, etc.</b>: The header files for different principals.
+*<b>xia_lpm.h, xia_hid.h, xia_u4id.h, xia_xdp.h, etc.</b>: The header files for different principals.
 *<b>xia_fib.h, xia_list_fib.h, fib.c, list_fib.c</b>: The data structures and functions for FIB maintenance. (Important)
 *<b>xia_locktbl.h, locktbl.c </b>: The definition of lock tables. Especially, the global variable- ''xia_main_lock_table''.
 *<b>xia_output.h, output.c</b>: Define the operations for ''skbs'' of XIA. These functions allow us to construct a new ''skb'' and send it out.
