@@ -26,14 +26,6 @@ March 11th, 2016. Michel Machado rebased the code of Linux XIA to the latest ver
 
 March 9th, 2016. Michel Machado reviewed and streamlined all the commits since the beginning of Linux XIA. The original commits show how Linux XIA evolved into what it is today, but they make it very hard to eventually push Linux XIA upstream. Michel kept the original commits in the repository under the tag ''xia-2016-03-08''. This review of the commits also removes the Serval principal since our group decided to drop it during our group meeting on February 22nd, 20016.
 
-February 29th, 2016. We are participating of [http://google-opensource.blogspot.com/2016/02/2016-google-summer-of-code-mentor.html Google Summer of Code 2016]. Our mentoring organization page is [https://summerofcode.withgoogle.com/organizations/6607653639815168/ here].
-
-February 17th, 2016. We submitted our application for Google Summer of Code 2016.
-
-February 10th, 2016. Michel Machado reviewed and merged the Longest Prefix Matching (LPM) principal. André Ferreira Eleuterio wrote the very first version of the LPM principal for Google Summer of Code 2015. Cody Doucette brought André's code up to Linux XIA's standards.
-
-January 19th, 2016. Michel Machado reviewed and merged Cody Doucette's redesign of XIA's forwarding information base (FIB) interface. This new interface will smooth out the merge of the LPM principal as well as simply the work of any other principal that needs to define a new data structure for its FIB.
-
 More news are available on page [[Other news]].
 
 =What's (Linux) XIA?=
