@@ -118,7 +118,7 @@ Additonally, the Ruby library ("gem") netaddr must be installed to run IP experi
 
 The first step in executing multiple experiments is to set up some temporary files that hold all of the information required to run the tests. To do this, net-eval-setup should be used. When run with the "--help" option, one can see all of the options possible for net-eval-setup:
 
-  Usage: ruby ./net-eval-setup.rb NUM_TRIALS EXP_TIME [OPTIONS]
+  Usage: ruby1.9.1 ./net-eval-setup.rb NUM_TRIALS EXP_TIME [OPTIONS]
     -e, --enable                     Enable boot script testing
     -d, --disable                    Disable boot script testing and exit
     -a, --addr                       Test changing address type
@@ -161,12 +161,12 @@ If the user wants some experiments to be run on different stacks, the experiment
 
 To run all experiments on both stacks, while enabling boot script testing and changing the IP parameters to the appropriate values, execute the following command:
 
-  sudo ruby ./net-eval-setup.rb 10 60 --xia --ip --enable \
+  sudo ruby1.9.1 ./net-eval-setup.rb 10 60 --xia --ip --enable \
   --addr --ports --size --updates --zipf
 
 Or, equivalently:
 
-  sudo ruby ./net-eval-setup.rb 10 60 -xieapsuz
+  sudo ruby1.9.1 ./net-eval-setup.rb 10 60 -xieapsuz
 
 These will set up experiments that each have 10 trials, where each trial will run for 60 seconds.
 
@@ -174,7 +174,7 @@ These will set up experiments that each have 10 trials, where each trial will ru
 
 Once the experiments have been set-up by net-eval-setup, a few temporary files will be created in the tmp directory which keep track of the progress of the experiments. Then, net-eval-run can be used to actually execute those experiments. When run with the "--help" option, one can see all of the options possible for net-eval-run:
 
-  Usage: ruby ./net-eval-run.rb [--start=START] [--end=END]
+  Usage: ruby1.9.1 ./net-eval-run.rb [--start=START] [--end=END]
     -s, --start=START                Begin at test START
     -e, --end=END                    End at test END
 
@@ -182,15 +182,17 @@ The experiments that were set-up with net-eval-setup are placed into tmp/net-eva
 
 When net-eval-run is invoked, it will create the containers necessary to run the experiments and then will perform the tests. If a boot script is used, upon reboot net-eval-run will be invoked by that script.
 
+It is normal to see error messages such as <tt>init.lxc: initutils.c: mount_fs: 36 failed to mount /dev/shm : No such file or directory</tt> or <tt>sudo: unable to resolve host</tt>.
+
 ====Sample====
 
 To first execute the experiment 6 in tmp/net-eval-tests and to end at experiment 13, use:
 
-  sudo ruby ./net-eval-run.rb --start=6 --end=13
+  sudo ruby1.9.1 ./net-eval-run.rb --start=6 --end=13
 
 To run all tests in tmp/net-eval-tests, use:
 
-  sudo ruby ./net-eval-run.rb
+  sudo ruby1.9.1 ./net-eval-run.rb
 
 ===Miscellaneous===
 
