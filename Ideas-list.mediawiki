@@ -36,6 +36,10 @@ This project comprises the following steps:
 
 '''Potential mentor''': Cody Doucette.
 
+'''Allocated mentor''': Cody Doucette.
+
+'''GSoC student''': Vaibhav Raj Gupta.
+
 ===Required background===
 
 Being proficient in C programming, and comfortable with non-trivial data structures is an essential requirement for this project. While one does not need a large background in kernel developing for this project, your proposal should show that you can deal with it.
@@ -65,6 +69,10 @@ More specifically, this project comprises the following steps:
 6. Summarizing your work in up five slides. These slides will be merged into our presentation of your work during the 2016 GSoC mentor summit.
 
 '''Potential mentor''': Qiaobin Fu.
+
+'''Allocated mentor''': Qiaobin Fu.
+
+'''GSoC student''': Sachin Paryani.
 
 ===Required background===
 
