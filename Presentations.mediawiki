@@ -1,0 +1,17 @@
+This is a partial collection of presentations made for the Linux XIA research group.
+
+== 2015 ==
+
+* Accountability in Linux XIA: APIP (2015-06-29) (.pdf)
+* DoS Attack Identification: Botz-4-Sale & To Filter or to Authorize (2015-07-20) (.pdf)
+* StopIt: A Filter-Based DoS Defense Mechanism (2015-07-27) (.pdf)
+* Attack Path Identification: Pi & StackPi (2015-08-31) (.pdf)
+* Data Center Measurements and Vulnerabilities (2015-10-26) (.pdf)
+* Denial of Capabilities & Portcullis (2015-11-02) (.pdf)
+
+== 2016 ==
+
+* DoS Background Synthesis (2016-02-08) (.pdf)
+* Virtual Networking (2016-02-22) (.pdf)
+* Programming Protocol-Independent Packet Processors (2016-04-04) (.pdf)
+* Overview of the Intel Data Plane Development Kit (2016-04-11) (.pdf)
