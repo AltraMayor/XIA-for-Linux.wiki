@@ -1,17 +1,24 @@
 This is a partial collection of presentations made for the Linux XIA research group.
 
 == 2015 ==
-
+* Taming the 800 Pound Gorilla: The Rise and Decline of NTP DDoS Attacks (2015-06-22) ([https://drive.google.com/file/d/0B5ratrMov51eVDJybDVEaTRFamc/view .pdf])
 * Accountability in Linux XIA: APIP (2015-06-29) ([https://drive.google.com/open?id=0B7jkQaoVWfIaZjh1QVJCdEZZU3M .pdf])
+* A DoS-limiting Network Architecture (2015-07-13) ([https://drive.google.com/file/d/0B5ratrMov51eTFhlUC1hVlpHNjg/view?usp=sharing .pdf])
 * DoS Attack Identification: Botz-4-Sale & To Filter or to Authorize (2015-07-20) ([https://drive.google.com/open?id=0B7jkQaoVWfIab1R4bThlajY5R00 .pdf])
 * StopIt: A Filter-Based DoS Defense Mechanism (2015-07-27) ([https://drive.google.com/open?id=0B7jkQaoVWfIadmo5OHZQTFZaYkE .pdf])
+* Overlay-based DoS Defense Mechanisms: SOS & Mayday (2015-08-03) ([https://drive.google.com/file/d/0B5ratrMov51eX3BvejlsQV9Ga28/view?usp=sharing .pdf])
 * Attack Path Identification: Pi & StackPi (2015-08-31) ([https://drive.google.com/open?id=0B7jkQaoVWfIaZms5UFR1c2lQQnc .pdf])
+* SIFF: A Stateless Internet Flow Filter to Mitigate DDoS Flooding Attacks (2015-09-21) ([https://drive.google.com/file/d/0B5ratrMov51eMFZnM2plUk10UEU/view?usp=sharing .pdf])
+* Phalanx: Withstanding Multimillion-Node Botnets (2015-09-28) ([https://drive.google.com/file/d/0B5ratrMov51eT1JPbG1obkdxQzg/view?usp=sharing .pdf])
 * Data Center Measurements and Vulnerabilities (2015-10-26) ([https://drive.google.com/open?id=0B7jkQaoVWfIaRHNJRDloZk1pNlk .pdf])
 * Denial of Capabilities & Portcullis (2015-11-02) ([https://drive.google.com/open?id=0B7jkQaoVWfIaRjZOV2xUVllhWlU .pdf])
-
+* Controlling High Bandwidth Aggregates in the Network (2015-11-30) ([https://drive.google.com/file/d/0B5ratrMov51eT1JPbG1obkdxQzg/view?usp=sharing .pdf])
+* Scalable Network-layer Defense Against Internet Bandwidth-Flooding Attacks (2015-12-07) ([https://drive.google.com/file/d/0B5ratrMov51eQThXcFhHYmFwNDA/view?usp=sharing .pdf])
 == 2016 ==
 
 * DoS Background Synthesis (2016-02-08) ([https://drive.google.com/open?id=0B7jkQaoVWfIadVJheUxiV1JrWHc .pdf])
 * Virtual Networking (2016-02-22) ([https://drive.google.com/open?id=0B7jkQaoVWfIaWDQ5NkdXSDVkZG8 .pdf])
+* MICA: A Holistic Approach to Fast In-Memory Key-Value Storage (2016-02-29) ([https://drive.google.com/file/d/0B5ratrMov51ecmRyM1Q5Rl9OMnc/view?usp=sharing .pdf])
+* Architecting to Achieve a Billion Requests Per Second Throughput on a Single Key-Value Store Server Platform (2016-03-21) ([https://drive.google.com/file/d/0B5ratrMov51eVG80UnpEbS16Unc/view?usp=sharing .pdf])
 * Programming Protocol-Independent Packet Processors (2016-04-04) ([https://drive.google.com/open?id=0B7jkQaoVWfIabVBNOU1IMzN6c0E .pdf])
 * Overview of the Intel Data Plane Development Kit (2016-04-11) ([https://drive.google.com/open?id=0B7jkQaoVWfIaUkl4X2VGVHV6Q2c .pdf])
