@@ -38,7 +38,7 @@ This project comprises the following steps:
 
 '''Allocated mentor''': Cody Doucette.
 
-'''GSoC student''': Vaibhav Raj Gupta.
+'''GSoC student''': Vaibhav Raj Gupta ([http://code-poptrie.blogspot.in/ blog]).
 
 ===Required background===
 
