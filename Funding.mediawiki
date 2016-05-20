@@ -16,3 +16,7 @@ The participation of Linux XIA in GSoC is summarized below.
 ==2015==
 
 Our Google Summer of Code organization, [https://www.google-melange.com/gsoc/org2/google/gsoc2015/bu_xia Boston University / XIA], received 34 proposals from over 12 countries (there were a few proposals we could not identify the country), of which two proposals were withdrawn by the students. Google allocated three slots to our organization. Each proposal was evaluated by two of our mentors, and the top proposals received a third mentor evaluation. Our selected mentees were André Ferreira Eleuterio (Brazil), Aryaman Gupta (India), and Pranav Goswami (India). Google featured our experience in [https://www.google-melange.com/gsoc/homepage/google/gsoc2015 Google Summer of Code 2015] on their open source blog. You can read the article [http://google-opensource.blogspot.com/2015/09/google-summer-of-code-wrap-up-linux-xia.html here].
+
+=Digirati=
+
+[http://www.digirati.com.br/ Digirati], a Brazilian Internet company based in Rio de Janeiro, donated funds to Boston University under the supervision of professor John W. Byers in May 2016. The gift has funded the Ph.D. students Cody Doucette and Qiaobin Fu to work, during the Summer of 2016, on an extension of Linux XIA to address (distributed) denial of service attacks in XIA and IP networks.
