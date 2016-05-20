@@ -4,11 +4,9 @@ This wiki is about the native implementation of XIA in the Linux kernel, Linux X
 
 =Latest news=
 
+May 19th, 2016. [http://www.digirati.com.br/ Digirati], a Brazilian Internet company based in Rio de Janeiro, donated funds to Boston University under the supervision of professor John W. Byers. The gift will fund the Ph.D. students Cody Doucette and Qiaobin Fu to work, during the Summer of 2016, on an extension of Linux XIA to address (distributed) denial of service attacks in XIA and IP networks.
+
 April 22nd, 2016. Our Google Summer of Code organization, Boston University / XIA, received 31 proposals from 8 countries, of which four proposals were not complete. Google allocated two slots to our organization. We are very happy to announce our mentees, congratulations to Sachin Paryani (India), and Vaibhav Raj Gupta (India).
-
-March 11th, 2016. Michel Machado rebased the code of Linux XIA to the latest version of Linus' repository, namely version 4.5-rc7. Cody Doucette contributed the necessary patches to bring the code of Linux XIA up to the latest kernel.
-
-March 9th, 2016. Michel Machado reviewed and streamlined all the commits since the beginning of Linux XIA. The original commits show how Linux XIA evolved into what it is today, but they make it very hard to eventually push Linux XIA upstream. Michel kept the original commits in the repository under the tag ''xia-2016-03-08''. This review of the commits also removes the Serval principal since our group decided to drop it during our group meeting on February 22nd, 20016.
 
 More news are available on page [[Other news]].
 
