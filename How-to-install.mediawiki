@@ -9,6 +9,7 @@ In order to clone repository, compile sources, and package the kernel, many deve
  $ sudo apt-get install git-core kernel-package fakeroot \
  build-essential libncurses5-dev libssl-dev
 
+The building process requires a significant amount of memory; especially while linking the kernel. So make sure that the machine you are using to build the kernel has at least 2GB of RAM memory.
 
 ===Cloning the repository===
 
