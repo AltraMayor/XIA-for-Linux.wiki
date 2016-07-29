@@ -72,7 +72,7 @@ More specifically, this project comprises the following steps:
 
 '''Allocated mentor''': Qiaobin Fu.
 
-'''GSoC student''': Sachin Paryani.
+'''GSoC student''': Sachin Paryani ([https://github.com/sachinparyani/GSoC-Linux-XIA GitHub]).
 
 ===Required background===
 
