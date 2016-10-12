@@ -43,34 +43,34 @@ On the host, we need to create two Linux XIA containers. Navigate to the xlxc di
 
  # ruby xlxc-net.rb -n xia -s 2 --create -t star
 
-This creates a linear topology of three XIA hosts, where a container named ''xia0'' is connected to the host via the Ethernet bridge ''xia0br'', and where the host is connected to a container named ''xia1'' via the Ethernet bridge ''xia1br''. Notice that ''xia0'' and ''xia1'' are not on the same LAN or network, so in order for them to communicate, the packets must pass through the host.
+This creates a linear topology of three XIA hosts, where a container named <tt>xia0</tt> is connected to the host via the Ethernet bridge <tt>xia0br</tt>, and where the host is connected to a container named <tt>xia1</tt> via the Ethernet bridge <tt>xia1br</tt>. Notice that <tt>xia0</tt> and <tt>xia1</tt> are not on the same broadcast domain, so in order for them to communicate, the packets must pass through the host.
 
 We also need to load the appropriate XIA principals (U4ID and XDP):
 
  # modprobe xia_ppal_u4id
  # modprobe xia_ppal_xdp
 
-If you want to view the packets that will be transmitted between the containers, you can use tcpdump on one of the bridge devices to capture the packet traces and then use [https://github.com/AltraMayor/XIA-for-Linux/wiki/Debugging-the-Linux-kernel#Wireshark_with_XIA_support Wireshark] to view them graphically:
+If you want to view the packets that will be transmitted between the containers, you can use <tt>tcpdump</tt> on one of the bridge devices to capture the packet traces and then use [https://github.com/AltraMayor/XIA-for-Linux/wiki/Debugging-the-Linux-kernel#Wireshark_with_XIA_support Wireshark] to view them graphically:
 
  # tcpdump -i xia0br -w u4id_capture.log
  (follow sections below to send packets; once sent, quit tcpdump using Ctrl + C)
  # wireshark u4id_capture.log
 
-If you use tcpdump to capture the UDP packets that are sent between the two containers, and if you enable UDP checksum validation in Wireshark, then you may notice that the UDP checksums appear to be incomplete. However, this is due to [http://wiki.wireshark.org/CaptureSetup/Offloading checksum offloading], and is a false error.
+If you use <tt>tcpdump</tt> to capture the UDP packets that are sent between the two containers, and if you enable UDP checksum validation in Wireshark, then you may notice that the UDP checksums appear to be incomplete. However, this is due to [http://wiki.wireshark.org/CaptureSetup/Offloading checksum offloading], and is a false error.
 
 ==== Server Container Configuration ====
 
-We will use ''xia0'' as the host running the echo server. Therefore, start ''xia0'' running from within the xlxc directory:
+We will use <tt>xia0</tt> as the host running the echo server. Therefore, start <tt>xia0</tt> running from within the xlxc directory:
 
  # ruby xlxc-start.rb -n xia0
 
-Log-in with the username ''root''. No password should be required.
+Log-in with the username "root". No password should be required.
 
 The next task is to find the IP address of the container. Issue the following command:
 
  # ifconfig
 
-This will display the networking configuration of the container; locate the IPv4 address associated with the ''eth0'' interface. For example, this may be 10.0.1.2.
+This will display the networking configuration of the container; locate the IPv4 address associated with the <tt>eth0</tt> interface. For example, this may be 10.0.1.2.
 
 Next, add the local U4ID as a tunnel source and destination for this IP address, using the port 0x35d5 (or any other valid port). For example, if the IP address was found to be 10.0.1.2 (with a netmask of 255.255.255.0), this command would be:
 
@@ -93,11 +93,11 @@ The server will begin listening, and we can move on to setting-up the echo clien
 
 The set-up for the client is very similar to the set-up for the server.
 
-We will use ''xia1'' as the host running the echo client. Therefore, start ''xia1'' running from within the xlxc directory:
+We will use <tt>xia1</tt> as the host running the echo client. Therefore, start <tt>xia1</tt> running from within the xlxc directory:
 
  # ruby xlxc-start.rb -n xia1            # and log-in as root, as before
 
-Now find the IP address of ''xia1'' using ifconfig as in the previous section. This IP address should be on a different network; for example, it may be 10.0.2.2 (with a netmask of 255.255.255.0). Then add a local U4ID as a tunnel source and destination for this address using the port 0x35d5 (or any other valid port):
+Now find the IP address of <tt>xia1</tt> using <tt>ifconfig</tt> as in the previous section. This IP address should be on a different network; for example, it may be 10.0.2.2 (with a netmask of 255.255.255.0). Then add a local U4ID as a tunnel source and destination for this address using the port 0x35d5 (or any other valid port):
 
  # xip u4id add 10.0.2.2 0x35d5 -tunnel
 
@@ -142,7 +142,7 @@ To do a longest prefix match, the LPM principal uses a special forwarding inform
 
 ===Use===
 
-The basic use of the LPM principal using the `xip` application is available on the [https://github.com/AltraMayor/XIA-for-Linux/wiki/How-to-set-up#LPM_Principal How to set-up] page.
+The basic use of the LPM principal using the <tt>xip</tt> application is available on the [https://github.com/AltraMayor/XIA-for-Linux/wiki/How-to-set-up#LPM_Principal How to set-up] page.
 
 Once you understand the basics of the LPM principal from the above link, we can illustrate how the LPM principal works using two other applications:
 
@@ -170,15 +170,15 @@ On the host, we need to create three Linux XIA containers. Navigate to the xlxc 
 
  # ruby xlxc-net.rb -n xia -s 3  --create -t star
 
-This creates a "Y" topology of three XIA guests connected by the host machine in the middle. The host is connected to a container named "xia0" via the Ethernet bridge ''xia0br'', to a container named "xia1" via the Ethernet bridge ''xia1br'', as well as a container named "xia2" via the Ethernet bridge ''xia2br''. Notice that the containers are not on the same broadcast domain, so in order for them to communicate, the packets must pass through the host.
+This creates a "Y" topology of three XIA guests connected by the host machine in the middle. The host is connected to a container named <tt>xia0</tt> via the Ethernet bridge <tt>xia0br</tt>, to a container named <tt>xia1</tt> via the Ethernet bridge <tt>xia1br</tt>, as well as a container named <tt>xia2</tt> via the Ethernet bridge <tt>xia2br</tt>. Notice that the containers are not on the same broadcast domain, so in order for them to communicate, the packets must pass through the host.
 
-Now, open three more terminals, and start each container in a separate terminal. For example, for xia0 the command is:
+Now, open three more terminals, and start each container in a separate terminal. For example, for <tt>xia0</tt> the command is:
 
  # ruby xlxc-start.rb -n xia0
 
 Log-in with the username "root". No password should be required.
 
-Once inside each container, add an HID for each. For example, for xia0 the commands are:
+Once inside each container, add an HID for each. For example, for <tt>xia0</tt> the commands are:
 
  # xip hid new xia0
  # xip hid add xia0
@@ -187,7 +187,7 @@ For all three containers and the host, run the following command:
 
  # xip hid showaddrs
 
-Keep note of these HIDs (we’ll call them ''HID_host'', ''HID_xia0'', ''HID_xia1`'' and ''HID_xia2''). We’ll need to use them later.
+Keep note of these HIDs (we’ll call them <tt>HID_host</tt>, <tt>HID_xia0</tt>, <tt>HID_xia1</tt> and <tt>HID_xia2</tt>). We’ll need to use them later.
 
 ==== Server Container Configuration ====
 
@@ -196,24 +196,26 @@ Populate the LPM routing table. For both servers, we will need to add a local en
  # xip lpm addlocal 0x90b 10		# Run this on xia1.
  # xip lpm addlocal 0x90b 10		# Run this on xia2.
 
-To add the main entries, we’ll need to use ''HID_host''. This way, to send packets back to the client, we will forward them through the host.
+To add the main entries, we’ll need to use <tt>HID_host</tt>. This way, to send packets back to the client, we will forward them through the host.
 
  # Run this on both xia1 and xia2.
  # xip lpm addroute 0x0a00020235d50000000000000000000000000000 160 gw HID_host
  
-The exact value of ''HID_host'' will change because it is randomly generated, but this command may look like:
+The exact value of <tt>HID_host</tt> will change because it is randomly generated, but this command may look like:
 
  # xip lpm addroute 0x0a00020235d50000000000000000000000000000 160 gw hid-73a15cd6e05ec45c5cbba8c61d5f4f26b4e2e4c4
 
-Finally, create two files: server_address_1.txt (on xia1) and server_address_2.txt (on xia2). These contain the addresses of the server listening instance. Each address will be a DAG consisting of two nodes: a LPM and a XDP. Therefore, an example LPM above combined with a XDP that represents the server instance for xia1 could be:
+Finally, create two files: server_address_1.txt (on <tt>xia1</tt>) and server_address_2.txt (on <tt>xia2</tt>). These contain the addresses of the server listening instance. Each address will be a DAG consisting of two nodes: a LPM and a XDP. Therefore, an example LPM above combined with a XDP that represents the server instance for <tt>xia1</tt> could be:
 
 ''server_address_1.txt''
+
   lpm-90be400000000000000000000000000000000000-1:
   xdp-8b9c0c5f2434a1010a7ce9a8bb768dd8bb054a63-0
 
-For xia2, it could be:
+For <tt>xia2</tt>, it could be:
 
 ''server_address_2.txt''
+
   lpm-90be500000000000000000000000000000000000-1:
   xdp-8b9c0c5f2434a1010a7ce9a8bb768dd8bb054a63-0
 
@@ -230,7 +232,7 @@ The servers will begin listening, and we can move on to setting-up the echo clie
 
 The set-up for the client is very similar to the set-up for the server.
 
-First, populate the LPM routing table on xia0. Add a local entry that will accept packets sent by the server:
+First, populate the LPM routing table on <tt>xia0</tt>. Add a local entry that will accept packets sent by the server:
 
  # xip lpm addlocal 0x0a00020235d50000000000000000000000000000 160
 
@@ -238,11 +240,12 @@ We also want to add a rule that says forward an LPM to the host using the host�
 
  # xip lpm addroute 0x90b0000000000000000000000000000000000000 10 gw HID_host
 
-After adding this rule, any LPM XID that matches the first ten bits of 0x90b0000000000000000000000000000000000000 will be forwarded to the host.
+After adding this rule, any LPM XID that matches the first ten bits of <tt>0x90b0000000000000000000000000000000000000</tt> will be forwarded to the host.
 
 Finally, create two address files on the client. The first file represents the server’s address. Let’s make it the same as the server_address2.txt file from above:
 
 ''server_address.txt''
+
   lpm-90be500000000000000000000000000000000000-1:
   xdp-8b9c0c5f2434a1010a7ce9a8bb768dd8bb054a63-0
 
@@ -260,9 +263,9 @@ We are now ready to run the net-echo client application:
 
 ==== Host Configuration ====
 
-We now have one client container and two server containers fully configured, but we still need to write forwarding rules on the host, which acts as a router between the client and servers. This is where we can decide whether to forward packets to the server at xia1 or xia2.
+We now have one client container and two server containers fully configured, but we still need to write forwarding rules on the host, which acts as a router between the client and servers. This is where we can decide whether to forward packets to the server at <tt>xia1</tt> or <tt>xia2</tt>.
 
-Recall that both servers accept LPM XIDs of that match the first ten bits of 0x90b, so when the host sees an LPM XID of lpm-90be500000000000000000000000000000000000 in a packet, we could forward it to either server. Let’s choose the server on xia1, so add this rule on the host:
+Recall that both servers accept LPM XIDs of that match the first ten bits of <tt>0x90b<tt>, so when the host sees an LPM XID of <tt>lpm-90be500000000000000000000000000000000000</tt> in a packet, we could forward it to either server. Let’s choose the server on <tt>xia1</tt>, so add this rule on the host:
 
  # xip lpm addroute 0x90b0000000000000000000000000000000000000 10 gw HID_xia1
 
@@ -270,21 +273,21 @@ We then just need to allow packets to flow from the servers through the host and
 
  # xip lpm addroute 0x0a00020235d50000000000000000000000000000 160 gw HID_xia0
 
-Strings can now be entered into the client running on xia0. The packets will be routed through the host to xia1 and then echoed back. Wireshark can be used to capture the packets that are being sent:
+Strings can now be entered into the client running on <tt>xia0</tt>. The packets will be routed through the host to <tt>xia1</tt> and then echoed back. Wireshark can be used to capture the packets that are being sent:
 
  # tcpdump -i xia0br -w lpm_capture.log
  (follow sections below to send packets; once sent, quit tcpdump using Ctrl + C)
  $ wireshark lpm_capture.log
 
-Let’s now show the real power of the LPM principal by changing the rule at the host to forward to xia2 instead of xia1. To do so, let’s add a longer prefix to the routing table on the host. Instead of 10 bits, we will use a 20 bit prefix:
+Let’s now show the real power of the LPM principal by changing the rule at the host to forward to <tt>xia2</tt> instead of <tt>xia1</tt>. To do so, let’s add a longer prefix to the routing table on the host. Instead of 10 bits, we will use a 20 bit prefix:
 
  # xip lpm addroute 0x90be500000000000000000000000000000000000 20 gw HID_xia2
 
-Try sending more packets from the client -- they will now be forwarded to xia2 without any changes being made to the client! This is because packets flowing from the client to the host have an LPM XID that matches more bits in the second entry, so those packets will be forwarded to xia2.
+Try sending more packets from the client -- they will now be forwarded to <tt>xia2</tt> without any changes being made to the client! This is because packets flowing from the client to the host have an LPM XID that matches more bits in the second entry, so those packets will be forwarded to <tt>xia2</tt>.
 
 ==== Known Issues ====
 
-In some versions of `lxc` there is a bug which may prevent the containers from starting. If this happens, here is the solution:
-In the xlxc directory, go into the file xlxc.rb and look for the constant named `LXC_CONFIG_TEMPLATE`.
-Add a line at the end of that string with this: `lxc.aa_allow_incomplete = 1`
-Then, try creating and starting the containers over again.
+In some versions of <tt>lxc</tt> there is a bug which may prevent the containers from starting. If this happens, here is the solution:
+
+In the xlxc directory, go into the file xlxc.rb and look for the constant named <tt>LXC_CONFIG_TEMPLATE</tt>.
+Add a line at the end of that string with this: <tt>lxc.aa_allow_incomplete = 1</tt>. Then, try creating and starting the containers over again.
