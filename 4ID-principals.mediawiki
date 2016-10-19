@@ -199,7 +199,7 @@ Populate the LPM routing table. For both servers, we will need to add a local en
 To add the main entries, we’ll need to use <tt>HID_host</tt>. This way, to send packets back to the client, we will forward them through the host. To do so, run the following command on both <tt>xia1</tt> and <tt>xia2</tt>:
 
  # xip lpm addroute 0x0a00020235d50000000000000000000000000000 160 gw HID_host
- 
+
 The exact value of <tt>HID_host</tt> will change because it is randomly generated, but this command may look like:
 
  # xip lpm addroute 0x0a00020235d50000000000000000000000000000 160 gw hid-73a15cd6e05ec45c5cbba8c61d5f4f26b4e2e4c4
