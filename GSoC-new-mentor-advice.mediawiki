@@ -1,5 +1,7 @@
 This page is intended to give tips to Google Summer of Code mentors looking to work on a Linux XIA project with their mentee.
 
+__TOC__
+
 ==Guidelines==
 
 * As required by Google, mentors should not comment on who was accepted or rejected before Google announces it publicly.
