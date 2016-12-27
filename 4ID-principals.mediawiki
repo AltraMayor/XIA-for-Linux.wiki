@@ -193,8 +193,8 @@ Keep note of these HIDs (we’ll call them <tt>HID_host</tt>, <tt>HID_xia0</tt>,
 
 Populate the LPM routing table. For both servers, we will need to add a local entry to accept packets coming from the client as well as a main entry to send packets back to the client.
 
- # xip lpm addlocal 0x90b 10		# Run this on xia1.
- # xip lpm addlocal 0x90b 10		# Run this on xia2.
+ # xip lpm addlocal 0x90b 12		# Run this on xia1.
+ # xip lpm addlocal 0x90b 12		# Run this on xia2.
 
 To add the main entries, we’ll need to use <tt>HID_host</tt>. This way, to send packets back to the client, we will forward them through the host. To do so, run the following command on both <tt>xia1</tt> and <tt>xia2</tt>:
 
@@ -237,7 +237,7 @@ First, populate the LPM routing table on <tt>xia0</tt>. Add a local entry that w
 
 We also want to add a rule that says forward an LPM to the host using the host’s HID, just like we did for the servers:
 
- # xip lpm addroute 0x90b0000000000000000000000000000000000000 10 gw HID_host
+ # xip lpm addroute 0x90b0000000000000000000000000000000000000 12 gw HID_host
 
 After adding this rule, any LPM XID that matches the first ten bits of <tt>0x90b0000000000000000000000000000000000000</tt> will be forwarded to the host.
 
@@ -266,7 +266,7 @@ We now have one client container and two server containers fully configured, but
 
 Recall that both servers accept LPM XIDs of that match the first ten bits of <tt>0x90b<tt>, so when the host sees an LPM XID of <tt>lpm-90be500000000000000000000000000000000000</tt> in a packet, we could forward it to either server. Let’s choose the server on <tt>xia1</tt>, so add this rule on the host:
 
- # xip lpm addroute 0x90b0000000000000000000000000000000000000 10 gw HID_xia1
+ # xip lpm addroute 0x90b0000000000000000000000000000000000000 12 gw HID_xia1
 
 We then just need to allow packets to flow from the servers through the host and to the client, so we also add this route on the host:
 
@@ -278,7 +278,7 @@ Strings can now be entered into the client running on <tt>xia0</tt>. The packets
  (follow sections below to send packets; once sent, quit tcpdump using Ctrl + C)
  $ wireshark lpm_capture.log
 
-Let’s now show the real power of the LPM principal by changing the rule at the host to forward to <tt>xia2</tt> instead of <tt>xia1</tt>. To do so, let’s add a longer prefix to the routing table on the host. Instead of 10 bits, we will use a 20 bit prefix:
+Let’s now show the real power of the LPM principal by changing the rule at the host to forward to <tt>xia2</tt> instead of <tt>xia1</tt>. To do so, let’s add a longer prefix to the routing table on the host. Instead of 12 bits, we will use a 20 bit prefix:
 
  # xip lpm addroute 0x90be500000000000000000000000000000000000 20 gw HID_xia2
 
