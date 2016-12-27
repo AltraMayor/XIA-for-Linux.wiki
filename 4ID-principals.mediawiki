@@ -239,7 +239,7 @@ We also want to add a rule that says forward an LPM to the host using the host�
 
  # xip lpm addroute 0x90b0000000000000000000000000000000000000 12 gw HID_host
 
-After adding this rule, any LPM XID that matches the first ten bits of <tt>0x90b0000000000000000000000000000000000000</tt> will be forwarded to the host.
+After adding this rule, any LPM XID that matches the first 12 bits of <tt>0x90b0000000000000000000000000000000000000</tt> will be forwarded to the host.
 
 Finally, create two address files on the client. The first file represents the server’s address. Let’s make it the same as the server_address2.txt file from above:
 
@@ -264,7 +264,7 @@ We are now ready to run the net-echo client application:
 
 We now have one client container and two server containers fully configured, but we still need to write forwarding rules on the host, which acts as a router between the client and servers. This is where we can decide whether to forward packets to the server at <tt>xia1</tt> or <tt>xia2</tt>.
 
-Recall that both servers accept LPM XIDs of that match the first ten bits of <tt>0x90b<tt>, so when the host sees an LPM XID of <tt>lpm-90be500000000000000000000000000000000000</tt> in a packet, we could forward it to either server. Let’s choose the server on <tt>xia1</tt>, so add this rule on the host:
+Recall that both servers accept LPM XIDs of that match the first 12 bits of <tt>0x90b<tt>, so when the host sees an LPM XID of <tt>lpm-90be500000000000000000000000000000000000</tt> in a packet, we could forward it to either server. Let’s choose the server on <tt>xia1</tt>, so add this rule on the host:
 
  # xip lpm addroute 0x90b0000000000000000000000000000000000000 12 gw HID_xia1
 
