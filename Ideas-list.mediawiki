@@ -14,6 +14,22 @@ This page lists projects for which we have project members available to mentor y
 These projects are of interest to the Linux XIA project; that is, we will want to use your code if you are successful.
 As long as you have the background the project requires, we expect the work can be completed within one summer.
 
+=2017=
+
+==Implementing Gatekeeper priority queues in the kernel==
+
+'''Potential mentor''': ''TBD''.
+
+'''GSoC student''': ''TBD''.
+
+===Required background===
+
+Being proficient in C programming, and comfortable with non-trivial data structures is an essential requirement for this project. While one does not need a large background in kernel developing for this project, your proposal should show that you can deal with it.
+
+===Reading material===
+
+''TBD''.
+
 =2016=
 
 ==Accelerating the forwarding speed of the LPM principal with poptrie==
