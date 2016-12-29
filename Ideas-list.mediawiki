@@ -18,7 +18,41 @@ As long as you have the background the project requires, we expect the work can 
 
 ==Implementing Gatekeeper priority queues in the kernel==
 
-'''Potential mentor''': ''TBD''.
+Gatekeeper is an open source defense against denial-of-service (DoS) attacks. To protect resources from an attack, Gatekeeper servers request permission on behalf of a sender to be able to send traffic to a receiver. These requests are limited to take up at most 5% of a link's bandwidth and are queued according to an assigned priority -- the higher the priority, the closer to the exit of the queue a request is placed. This allows requests with higher priorities to be serviced first, which can help isolate and protect legitimate traffic during a DoS attack.
+
+Currently, we can use Linux's <tt>tc(8)</tt> utility to instruct the kernel to queue packets according to their priority as specified by the DSCP field in an IP packet. However, this has the problem of creating a separate queue for each priority. Instead, we want a single priority queue that holds all requests, and drops low priority requests when resources are low. This allows us to allocate as many resources as possible to high priority requests, while only servicing low priority requests when we have idle resources.
+
+The priority queue has already been implemented in userspace using the Intel DPDK framework, and is structured as follows:
+
+[[images/gsoc/gatekeeper_priority_queue.png]]
+
+We maintain a linked list of packets listed in order of highest priority to lowest priority, where <tt>cur_pkt</tt> references the next request to be serviced. We keep an array where each index represents a priority, and each element of that array holds a reference to the last packet of that priority. This allows us to quickly insert new packets of any priority into the linked list and drop the packet of lowest priority if necessary.
+
+This project comprises the following steps:
+
+1. Adapt the Gatekeeper priority queue as described above for use in the Linux kernel. You will need to find the appropriate place in the kernel and implement the priority queue using kernel data structures. The priority queue should also fit into the existing traffic control framework in order to keep functionality such as matching the IP DSCP field and limiting requests to at most 5% of the link bandwidth.
+
+2. Adapt the <tt>tc</tt> utility to enable a user to create, configure, and use a priority queue for requests. This will likely involve adding a new queueing discipline to <tt>tc</tt> and expanding the command line interface to allow users to choose it. For example, once the new priority queue is available, the commands may be something like:
+
+ tc qdisc add dev eth0 root handle 1:0 htb
+ tc class add dev eth0 parent 1:1 classid 1:2 htb rate 5mbit ceil 5mbit prio 1
+ tc qdisc add dev eth0 parent 1:2 handle 20: priority_queue
+
+This would create a queueing discipline that limits a class of traffic to 5 Mbps using the Hierarchy Token Bucket algorithm ("<tt>htb</tt>") and would do so using the the newly implemented <tt>priority_queue</tt> type. More options and filters may be needed to make packets match this priority queue.
+
+3. Change the <tt>tc</tt> command line interface to allow the bandwidth limits to be specified as a percentage of the interface's capacity. In other words, the second command above would be easier to specify as:
+
+ tc class add dev eth0 parent 1:1 classid 1:2 htb rate 5% ceil 5% prio 1
+
+That way, we won't have to compute the bandwidth limit each time we add these kinds of class rules.
+
+4. Stress test the priority queue by generating large amounts of traffic with a realistic distribution of request priorities.
+
+5. Summarize your work in up five slides. These slides will be merged into our presentation of your work during the 2017 GSoC mentor summit.
+
+'''Potential mentor''': ''TBD'' and Cody Doucette.
+
+'''Allocated mentor''':''TBD''.
 
 '''GSoC student''': ''TBD''.
 
