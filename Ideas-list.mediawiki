@@ -30,27 +30,27 @@ Being proficient in C programming, and comfortable with non-trivial data structu
 
 ''TBD''.
 
-==Implementing the Ether principal==
+==Implementing the Ethernet principal==
 
-This principal will highlight Linux XIA as a layerless network stack, and enable a cleaner implementation of NWP in userland. Currently, Linux XIA implements the functionality of sending a packet out of a network interface within the HID principal, which actually is not a perfect solution. Thus, there is a demand for having a link layer principal that forwards packets on devices represented by XIDs.
+The Ethernet principal, or Ether principal for short, will highlight Linux XIA as a layerless network stack, and enable a cleaner implementation of NWP in userland. Currently, Linux XIA implements the functionality of sending a packet out of a network interface within the HID principal, which actually is not a perfect solution. Thus, there is a demand for having a link layer principal that forwards packets on devices represented by XIDs.
 
-The general idea for Ether principal is that each Ether XID represents a network interface. Other principals can send packets out of a specific network interface by simply having XIDs that redirect to the Ether principal. The Ether principal should follow the example of Linux's "neighbour" (British spelling) subsystem, which links network devices to network protocols, and cache link-layer headers.
+The general idea for the Ether principal is that each Ether XID represents a network interface. Other principals can send packets out of a specific network interface by simply having XIDs that redirect to the Ether principal. The Ether principal should follow the example of Linux's "neighbour" (British spelling) subsystem, (???)which links network devices to network protocols, and cache link-layer headers.
 
 More specifically, this project comprises the following steps:
 
-1. Adapt network interface’s information to Ether pricinpal’s XIDs. To allow an XID to represent a network interface, we can define the 20-byte Ether XIDs in the format with the first 4 bytes representing the interface identifier, followed by 6 bytes representing the MAC address, and all remaining 10 bytes set as 0. The following XID is an example with network interface identifier 0x0a, and MAC address ''01:02:03:04:05:06'':
+1. Adapting network interface’s information to Ether pricinpal’s XIDs. In order to allow an XID to represent a network interface, we can define the 20-byte Ether XIDs in the format with the first 4 bytes representing the interface identifier, followed by 6 bytes representing the MAC address, and all remaining 10 bytes set as 0. The following XID is an example with network interface identifier 0x0a, and MAC address ''01:02:03:04:05:06'':
 
  eth-0000000a01020304050600000000000000000000
 
-2. Implement the Ether principal in Linux XIA. Notice that, you only need to implement some of the features from Linux’s neighbour subsystem, instead of extending the subsystem. In order to cache L2 headers, you may need to make changes to the HID principal, so that it can support MAC-address changes like the one shown in this example:
+2. Implementing the Ether principal in Linux XIA. Notice that, you only need to implement some of the features from Linux’s neighbour subsystem, instead of extending the subsystem. (???)In order to cache L2 headers, you may need to make changes to the HID principal, so that it can support MAC-address changes like the one shown in this example:
 
  ip link set eth0 lladrr 01:02:03:04:05:06
 
-3. Add the Ether principal to ''xiaconf''. You need to change the [https://github.com/AltraMayor/xiaconf xip tool] to add the ability to manipulate the Ether principal via '''xip eth'''. More specifically, you need to define functions for adding/deleting/dumping entries in the principal’s forwarding table via xip tool. Notice that, you can get the interface identifier in user space using an ioctl call with [http://man7.org/linux/man-pages/man7/netdevice.7.html SIOCGIFINDEX].
+3. Add the Ether principal to ''xiaconf''. You need to change the [https://github.com/AltraMayor/xiaconf xip tool] to add the ability to manipulate the Ether principal via '''xip eth'''. More specifically, you need to define functions for adding/deleting/dumping entries in the principal’s forwarding table via xip tool. Notice that you can get the interface identifier in user space using an ioctl call with [http://man7.org/linux/man-pages/man7/netdevice.7.html SIOCGIFINDEX].
 
 4. Comparing the performance of the Ether principal with the HID principal, e.g., the number of resolution per second, packets forwarding speed. One can do this comparison patching [https://github.com/AltraMayor/net-eval net-eval]. This step should produce a graphic that ensures us that adopting Ether principal with caching will improve the performance as well as test the correctness of the new code.
 
-5. Having your code merged into Linux XIA. This will require you to go through a careful code review, but once you meet our standards, your code will be part of Linux XIA, and will evolve with it.
+5. Having your code merged into Linux XIA. This will require you to go through a careful code review, but once you meet our standards, your code will be part of Linux XIA and will evolve with it.
 
 6. Summarizing your work in up five slides. These slides will be merged into our presentation of your work during the 2017 GSoC mentor summit.
 
