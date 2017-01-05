@@ -95,7 +95,7 @@ This is essential because if the MAC addresses of the interfaces it has entries 
 5. Summarizing your work in up five slides. These slides will be merged into our presentation of your work during the 2017 GSoC mentor summit.
 
 
-'''Potential mentor''': ''TBD'' and Qiaobin Fu.
+'''Potential mentor''': Qiaobin Fu.
 
 '''Allocated mentor''':''TBD''.
 
