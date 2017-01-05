@@ -74,7 +74,7 @@ To become comfortable writing code in the kernel, it would be useful to read cha
 
 The Ethernet principal, or Ether principal for short, will highlight Linux XIA as a layerless network stack, and enable a cleaner implementation of NWP in userland. Currently, Linux XIA implements the functionality of sending a packet out of a network interface within the HID principal, which actually is not a perfect solution. Thus, there is a demand for having a link layer principal that forwards packets on devices represented by XIDs.
 
-The general idea for the Ether principal is that each Ether XID represents a network interface. Other principals can send packets out of a specific network interface by simply having XIDs that redirect to the Ether principal. The Ether principal should follow the example of Linux's "neighbour" (British spelling) subsystem, (???)which links network devices to network protocols, and cache link-layer headers.
+The general idea for the Ether principal is that each Ether XID represents a network interface. Other principals can send packets out of a specific network interface by simply having XIDs that redirect to the Ether principal. The Ethernet principal will have a local and main table, like the AD principal for example. Both tables are going to be populated by the command '''xip''' in userland. With the Ethernet principal, we will eventually be able to implement NWP in userland, and this NWP daemon will keep those tables. Notice that, the Ether principal should follow the example of Linux's "neighbour" (British spelling) subsystem, i.e., one needs to copy the way the neighbour subsystem cache link-layers header in the Ethernet principal.
 
 More specifically, this project comprises the following steps:
 
@@ -82,9 +82,11 @@ More specifically, this project comprises the following steps:
 
  eth-0000000a01020304050600000000000000000000
 
-2. Implementing the Ether principal in Linux XIA. Notice that, you only need to implement some of the features from Linux’s neighbour subsystem, instead of extending the subsystem. (???)In order to cache L2 headers, you may need to make changes to the HID principal, so that it can support MAC-address changes like the one shown in this example:
+2. Implementing the Ether principal in Linux XIA. As discussed above, one needs to implement two tables: the local table is for the XIDs that are local, so they move the last node pointer in the XIP header; the main table is for the XIDs that the Ethernet principal will forward. Notice that, one only needs to implement some of the features from Linux’s neighbour subsystem, instead of extending the subsystem. In order to cache L2 headers, this principal needs to support MAC-address changes like the one shown in this example:
 
  ip link set eth0 lladrr 01:02:03:04:05:06
+
+This is essential because if the MAC addresses of the interfaces it has entries in the main table changed, it also needs to change the cached header, so that it can update the source MAC addresses of the headers that are going out the interface.
 
 3. Add the Ether principal to ''xiaconf''. You need to change the [https://github.com/AltraMayor/xiaconf xip tool] to add the ability to manipulate the Ether principal via '''xip eth'''. More specifically, you need to define functions for adding/deleting/dumping entries in the principal’s forwarding table via xip tool. Notice that you can get the interface identifier in user space using an ioctl call with [http://man7.org/linux/man-pages/man7/netdevice.7.html SIOCGIFINDEX].
 
@@ -95,7 +97,7 @@ More specifically, this project comprises the following steps:
 6. Summarizing your work in up five slides. These slides will be merged into our presentation of your work during the 2017 GSoC mentor summit.
 
 
-'''Potential mentor''': ''TBD''.
+'''Potential mentor''': ''TBD'' and Qiaobin Fu.
 
 '''Allocated mentor''':''TBD''.
 
