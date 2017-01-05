@@ -16,7 +16,7 @@ As long as you have the background the project requires, we expect the work can 
 
 =2017=
 
-==Implementing Gatekeeper priority queues in the kernel==
+==Implementing Gatekeeper priority queue in the kernel==
 
 Gatekeeper is an open source defense against denial-of-service (DoS) attacks. To protect resources from an attack, Gatekeeper servers request permission on behalf of a sender to be able to send traffic to a receiver. These requests are limited to take up at most 5% of a link's bandwidth and are queued according to an assigned priority -- the higher the priority, the closer to the exit of the queue a request is placed. This allows requests with higher priorities to be serviced first, which can help isolate and protect legitimate traffic during a DoS attack.
 
@@ -38,7 +38,7 @@ This project comprises the following steps:
  tc class add dev eth0 parent 1:1 classid 1:2 htb rate 5mbit ceil 5mbit prio 1
  tc qdisc add dev eth0 parent 1:2 handle 20: priority_queue
 
-This would create a queueing discipline that limits a class of traffic to 5 Mbps using the Hierarchy Token Bucket algorithm ("<tt>htb</tt>") and would do so using the the newly implemented <tt>priority_queue</tt> type. More options and filters may be needed to make packets match this priority queue.
+This would create a queueing discipline that limits a class of traffic to 5 Mbps using the Hierarchy Token Bucket algorithm ("<tt>htb</tt>") and would do so using the newly implemented <tt>priority_queue</tt> type. More options and filters may be needed to make packets match this priority queue.
 
 3. Change the <tt>tc</tt> command line interface to allow the bandwidth limits to be specified as a percentage of the interface's capacity. In other words, the second command above would be easier to specify as:
 
@@ -50,7 +50,7 @@ That way, we won't have to compute the bandwidth limit each time we add these ki
 
 5. Summarize your work in up five slides. These slides will be merged into our presentation of your work during the 2017 GSoC mentor summit.
 
-'''Potential mentor''': ''TBD'' and Cody Doucette.
+'''Potential mentor''': Cody Doucette.
 
 '''Allocated mentor''':''TBD''.
 
@@ -66,35 +66,33 @@ To understand the Gatekeeper request priority queue, you can read through the im
 
 The priority queue kernel implementation will likely be placed in the [https://github.com/torvalds/linux/tree/master/net/sched net/sched] folder of the Linux source code. It will be useful to develop an understanding of any entry points into this code and the structure of the packet scheduling system overall.
 
-It will also be useful to understand the basics of the <tt>tc</tt> application. You can start by reading the [http://man7.org/linux/man-pages/man8/tc.8.html manual page] and continue to the [https://github.com/shemminger/iproute2/tree/master/tc source code] to see which parts will need to be changed to create the priority queue in the kernel. You should also look for system calls to the kernel from this repository, since they will likely be received in the net/sched directory linked above. Knowing where the entry point into the kernel is will help you when you go to implement the priority queue.
+It will also be useful to understand the basics of the <tt>tc</tt> application. You can start by reading the [http://man7.org/linux/man-pages/man8/tc.8.html manual page] and continue to the [https://github.com/shemminger/iproute2/tree/master/tc source code] to see which parts will need to be changed to create the priority queue in the kernel. You should also look for system calls to the kernel from this repository since they will likely be received in the net/sched directory linked above. Knowing where the entry point into the kernel is will help you when you go to implement the priority queue.
 
 To become comfortable writing code in the kernel, it would be useful to read chapters 2, 6, 9, 10, and 18 of the book [https://docs.google.com/file/d/0B1iyZaHiAMfFZE9aXzNBOXR0OGM/edit?pli=1 Linux Kernel Development]. Chapters 9 and 10 cover synchronization topics, which you will need to know when implementing the priority queue. You may need to use [https://en.wikipedia.org/wiki/Read-copy-update RCU] to enable multiple reading and writing threads to access the priority queue consistently. 
 
 ==Implementing the Ethernet principal==
 
-The Ethernet principal, or Ether principal for short, will highlight Linux XIA as a layerless network stack, and enable a cleaner implementation of NWP in userland. Currently, Linux XIA implements the functionality of sending a packet out of a network interface within the HID principal, which actually is not a perfect solution. Thus, there is a demand for having a link layer principal that forwards packets on devices represented by XIDs.
+The Ethernet principal, or Ether principal for short, will highlight Linux XIA as a layerless network stack, and enable a cleaner implementation of NWP in userland. Currently, Linux XIA implements the functionality of sending a packet out of a network interface within the HID principal. This is not ideal because the evolution of NWP is attached to the evolution of HID, and HID without NWP is equivalent to the AD principal. Thus, there is a demand for having a link layer principal that forwards packets on devices represented by XIDs.
 
-The general idea for the Ether principal is that each Ether XID represents a network interface. Other principals can send packets out of a specific network interface by simply having XIDs that redirect to the Ether principal. The Ethernet principal will have a local and main table, like the AD principal for example. Both tables are going to be populated by the command '''xip''' in userland. With the Ethernet principal, we will eventually be able to implement NWP in userland, and this NWP daemon will keep those tables. Notice that, the Ether principal should follow the example of Linux's "neighbour" (British spelling) subsystem, i.e., one needs to copy the way the neighbour subsystem cache link-layers header in the Ethernet principal.
-
-More specifically, this project comprises the following steps:
-
-1. Adapting network interface’s information to Ether pricinpal’s XIDs. In order to allow an XID to represent a network interface, we can define the 20-byte Ether XIDs in the format with the first 4 bytes representing the interface identifier, followed by 6 bytes representing the MAC address, and all remaining 10 bytes set as 0. The following XID is an example with network interface identifier 0x0a, and MAC address ''01:02:03:04:05:06'':
+The general idea for the Ether principal is that each Ether XID represents a network interface. Other principals can send packets out of a specific network interface by simply having XIDs that redirect to the Ether principal. The Ethernet principal will have a local and main table, like the AD principal for example. Both tables are going to be populated by the command '''xip''' in userland. With the Ethernet principal, we will eventually be able to implement NWP in userland, and this NWP daemon will keep those tables. The Ether principal should follow the example of Linux's "neighbour" (British spelling) subsystem and cache link-layers headers. Finally, in order to allow an XID to represent a network interface, we define the 20-byte Ether XIDs in the format with the first 4 bytes representing the interface identifier, followed by 6 bytes representing the MAC address, and all remaining 10 bytes set as 0. The following XID is an example with network interface identifier 0x0a, and MAC address ''01:02:03:04:05:06'':
 
  eth-0000000a01020304050600000000000000000000
 
-2. Implementing the Ether principal in Linux XIA. As discussed above, one needs to implement two tables: the local table is for the XIDs that are local, so they move the last node pointer in the XIP header; the main table is for the XIDs that the Ethernet principal will forward. Notice that, one only needs to implement some of the features from Linux’s neighbour subsystem, instead of extending the subsystem. In order to cache L2 headers, this principal needs to support MAC-address changes like the one shown in this example:
+More specifically, this project comprises the following steps:
+
+1. Implementing the Ether principal in Linux XIA. As discussed above, one needs to implement two tables: the local table is for the XIDs that are local, so they move the last node pointer in the XIP header; the main table is for the XIDs that the Ethernet principal will forward. In order to cache L2 headers, this principal needs to support MAC-address changes of interfaces like the one shown in this example:
 
  ip link set eth0 lladrr 01:02:03:04:05:06
 
-This is essential because if the MAC addresses of the interfaces it has entries in the main table changed, it also needs to change the cached header, so that it can update the source MAC addresses of the headers that are going out the interface.
+This is essential because if the MAC addresses of the interfaces it has entries in the main table changed, it also needs to change the cached header, so that it can update the source MAC addresses of the headers that are going out through that interface.
 
-3. Add the Ether principal to ''xiaconf''. You need to change the [https://github.com/AltraMayor/xiaconf xip tool] to add the ability to manipulate the Ether principal via '''xip eth'''. More specifically, you need to define functions for adding/deleting/dumping entries in the principal’s forwarding table via xip tool. Notice that you can get the interface identifier in user space using an ioctl call with [http://man7.org/linux/man-pages/man7/netdevice.7.html SIOCGIFINDEX].
+2. Add the Ether principal to ''xiaconf''. You need to change the [https://github.com/AltraMayor/xiaconf xip tool] to add the ability to manipulate the Ether principal via '''xip eth'''. More specifically, you need to define functions for adding/deleting/dumping entries in the principal’s forwarding table via xip tool. Notice that you can get the interface identifier in user space using an ioctl call with [http://man7.org/linux/man-pages/man7/netdevice.7.html SIOCGIFINDEX].
 
-4. Comparing the performance of the Ether principal with the HID principal, e.g., the number of resolution per second, packets forwarding speed. One can do this comparison patching [https://github.com/AltraMayor/net-eval net-eval]. This step should produce a graphic that ensures us that adopting Ether principal with caching will improve the performance as well as test the correctness of the new code.
+3. Comparing the performance of the Ether principal with the HID principal, e.g., the number of resolution per second, packets forwarding speed. One can do this comparison patching [https://github.com/AltraMayor/net-eval net-eval]. This step should produce a graphic that ensures us that adopting Ether principal will not degrade performance as well as test the correctness of the new code.
 
-5. Having your code merged into Linux XIA. This will require you to go through a careful code review, but once you meet our standards, your code will be part of Linux XIA and will evolve with it.
+4. Having your code merged into Linux XIA. This will require you to go through a careful code review, but once you meet our standards, your code will be part of Linux XIA and will evolve with it.
 
-6. Summarizing your work in up five slides. These slides will be merged into our presentation of your work during the 2017 GSoC mentor summit.
+5. Summarizing your work in up five slides. These slides will be merged into our presentation of your work during the 2017 GSoC mentor summit.
 
 
 '''Potential mentor''': ''TBD'' and Qiaobin Fu.
