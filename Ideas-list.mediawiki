@@ -50,7 +50,7 @@ That way, we won't have to compute the bandwidth limit each time we add these ki
 
 5. Summarize your work in up five slides. These slides will be merged into our presentation of your work during the 2017 GSoC mentor summit.
 
-'''Potential mentor''': Cody Doucette.
+'''Potential mentor''': Sachin Paryani, and Cody Doucette.
 
 '''Allocated mentor''':''TBD''.
 
@@ -95,7 +95,7 @@ This is essential because if the MAC addresses of the interfaces it has entries 
 5. Summarizing your work in up five slides. These slides will be merged into our presentation of your work during the 2017 GSoC mentor summit.
 
 
-'''Potential mentor''': Qiaobin Fu.
+'''Potential mentor''': Pranav Goswami, and Qiaobin Fu.
 
 '''Allocated mentor''':''TBD''.
 
