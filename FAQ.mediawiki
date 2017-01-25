@@ -79,7 +79,7 @@ Van Jacobson presented [http://lwn.net/Articles/169961/ netchannels] as a way to
 
 ==Linux XIA's internals==
 
-===What are anchors? What are the analog in an IP stack?===
+===What are anchors? What is the analog in an IP stack?===
 
 The closest thing in an IP stack to the problem that begets anchors is the following example: a packet is destined to an IP address that is not local to the host, so looking up that destination address in its routing table, the IP stack finds that the next hop is the gateway X. At that point, the IP stack doesn't know how to forward to X, so it looks X up in its routing table a second time. The second lookup informs that X is reachable through the local network to which the host is attached, so the host can send it directly. Implementations of the IP stack may want to avoid the second lookup to save time, so they need to somehow link the first entry to the second. One of the problems to achieve that is that the gateways entry, the second entry, may go away anytime while the routing table is being edited. How to inform/update all the entries that point to the gateway entry so there are no dangling references?
 
