@@ -8,6 +8,22 @@ February 27th, 2017. We are participating in [https://opensource.googleblog.com/
 
 More news is available on page [[Other news]].
 
+=Students of Google Summer of Code, please read this section first=
+
+Howdy!
+
+First things first, thank you for your interest in our project.
+
+This short section gives you general directions to get moving, so read it thoroughly. The section [https://github.com/AltraMayor/XIA-for-Linux/wiki#how-do-i-get-started How do I get started?] guides you on how to wrap your head around our project. Make sure you join our [http://groups.google.com/group/linux-xia mailing list], and read our [[Ideas list]] as well. Don't miss the [[GSoC proposal advice]] page; it's intended to help you to write a great proposal.
+
+Some students have shown interest in our project even before Google accepted our application for GSoC 2017. You may find interesting to go over the following two threads of our mailing list that summary most of their questions:
+
+[https://groups.google.com/forum/#!topic/linux-xia/IlF4p9l3aTs Thread 1: My introduction and integration into the Linux XIA project]
+
+[https://groups.google.com/forum/#!topic/linux-xia/BTeLYJbXEb0 Thread 2: Doubt regarding neighbouring protocol]
+
+-- ''Michel Machado'', on behalf of the Linux XIA team at Boston University.
+
 =What's (Linux) XIA?=
 
 [[images/lx-motto.png]]
