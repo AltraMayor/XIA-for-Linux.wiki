@@ -4,13 +4,9 @@ This wiki is about the native implementation of XIA in the Linux kernel, Linux X
 
 =Latest news=
 
-August 11th, 2016. The committee of [https://sfconservancy.org/ Software Freedom Conservancy] has accepted our application to become a project member. We expect that once we become an effective member, Conservancy will help us to better manage our resources.
+February 27th, 2017. We are participating in [https://opensource.googleblog.com/2017/02/introducing-gsoc-2017-mentor-orgs.html Google Summer of Code 2017]. Visit [https://summerofcode.withgoogle.com/organizations/6562918255558656/ our mentoring organization page].
 
-May 19th, 2016. [http://www.digirati.com.br/ Digirati], a Brazilian Internet company based in Rio de Janeiro, donated funds to Boston University under the supervision of professor John W. Byers. The gift will fund the Ph.D. students Cody Doucette and Qiaobin Fu to work, during the Summer of 2016, on an extension of Linux XIA to address (distributed) denial of service attacks in XIA and IP networks.
-
-April 22nd, 2016. Our Google Summer of Code organization, Boston University / XIA, received 31 proposals from 8 countries, of which four proposals were not complete. Google allocated two slots to our organization. We are very happy to announce our mentees, congratulations to Sachin Paryani (India), and Vaibhav Raj Gupta (India).
-
-More news are available on page [[Other news]].
+More news is available on page [[Other news]].
 
 =What's (Linux) XIA?=
 
