@@ -2,9 +2,9 @@ This page is intended to give tips to Google Summer of Code aspirants looking to
 
 The main point of information for students is the GSoC [http://en.flossmanuals.net/GSoCStudentGuide Student Guide]; this manual describes how to approach an organization, find a project that's a good fit for you, and write a proposal. Another useful source of information is [https://developers.google.com/open-source/gsoc/faq Google Summer of Code Frequently Asked Questions]. However, we would like to emphasize that students interested in Linux XIA should adhere to the following suggestions to increase the likelihood that their proposal is accepted.
 
-'''IMPORTANT 1/2.''' As Google stated [https://developers.google.com/open-source/gsoc/faq#should_i_send_proposals_directly_to_the_mentoring_organizations here], "all proposals should be submitted to the program site. Proposals submitted outside of the 2016 program site will not be considered for Google Summer of Code."
+'''IMPORTANT 1/2.''' As Google stated [https://developers.google.com/open-source/gsoc/faq#should_i_send_proposals_directly_to_the_mentoring_organizations here], all proposals must be submitted to the program site. Proposals submitted outside of the program site will not be considered for Google Summer of Code.
 
-'''IMPORTANT 2/2.''' The student application deadline for GSoC 2016 is on March 25th at 19:00 UTC. You may want to keep an eye on [https://developers.google.com/open-source/gsoc/timeline the 2016 schedule] to avoid missing a deadline.
+'''IMPORTANT 2/2.''' The student application deadline for GSoC 2017 is on April 3rd at 16:00 UTC. You may want to keep an eye on [https://developers.google.com/open-source/gsoc/timeline the schedule] to avoid missing a deadline.
 
 If you have any questions at all, please feel free to ask our [http://groups.google.com/group/linux-xia mailing list]. We would be happy to help, and hope that this can be a mutually beneficial experience for our organization and all students involved. Thank you for your interest!
 
