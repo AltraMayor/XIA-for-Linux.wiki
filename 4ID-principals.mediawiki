@@ -62,9 +62,8 @@ If you use <tt>tcpdump</tt> to capture the UDP packets that are sent between the
 
 We will use <tt>xia0</tt> as the host running the echo server. Therefore, start <tt>xia0</tt> running from within the xlxc directory:
 
- # ruby xlxc-start.rb -n xia0
-
-Log-in with the username "root". No password should be required.
+ # ruby xlxc-start.rb -n xia0 --daemon
+ # lxc-attach -n xia0
 
 The next task is to find the IP address of the container. Issue the following command:
 
