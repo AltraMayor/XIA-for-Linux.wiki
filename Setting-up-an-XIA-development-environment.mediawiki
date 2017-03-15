@@ -34,14 +34,13 @@ software other than VirtualBox.
 
 ===Current version===
 
-The current version of these appliances is '''version 3''', updated
-on September 22, 2014. If you downloaded an earlier version, you can check
-the Changelog below to see what changes we made to the appliances.
+The current version of the appliance is '''version 4''', updated
+on March 15, 2017. If you downloaded an earlier version, you can check
+the Changelog below to see what changes we made to the appliance. ''Note: If
+you need a 32-bit version of the appliance, follow the instructions for
+building a custom image or contact us.''
 
-* [https://drive.google.com/file/d/0B8S5B22FDHvkREt0Wld0UTN4UUU/edit?usp=sharing Ubuntu 14.04 LTS (64-bit)] (version 3)
-* [https://drive.google.com/file/d/0B8S5B22FDHvkcVJjWnVrbFMyRWs/edit?usp=sharing Ubuntu 14.04 LTS (32-bit)] (version 3)
-
-''Note: the 32-bit version of the appliance is being retired, and will no longer be updated. If you need a 32-bit version, follow the instructions for building a custom image or contact us.''
+* [https://drive.google.com/file/d/0B7jkQaoVWfIaMHFLZ09MNnFGVEE/view?usp=sharing Ubuntu 16.04 LTS (64-bit)] (version 4)
 
 If you are using VirtualBox, you can import the <tt>.ova</tt> file
 by selecting ''Import Appliance...'' from the ''File'' menu. Then use
@@ -51,9 +50,17 @@ as long as you rename the appliances to unique names.
 
 The default user in these appliances is '''developer''', and the password is '''developer'''.
 
-The XIA custom kernel installed is 3.17.0. The XIA kernel will be selected at boot time.
+The XIA custom kernel installed is 4.5.0. The XIA kernel will be selected at boot time.
 
 ====Changelog====
+=====Version 4=====
+* Updated packages
+* Updated to kernel version 4.5.0 with newest XIA features
+* Updated to Ubuntu 16.04
+* Updated <tt>xlxc</tt>
+* Updated <tt>xiaconf</tt>
+* Added some of the kernel source code to the appliance for faster development
+
 =====Version 3=====
 * Updated packages
 * Updated to kernel version 3.17.0 with newest XIA features
