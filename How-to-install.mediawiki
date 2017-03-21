@@ -115,7 +115,7 @@ Which should generate output similar to the following:
  [  109.500213] XIA Principal HID loaded
  [  110.621004] XIA Principal XDP loaded
 
-In order to have XIA modules always loaded as part of the boot process, include the following lines in the file <tt>/etc/modules.conf</tt>.
+In order to have XIA modules always loaded as part of the boot process, include the following lines in the file <tt>/etc/modules</tt>.
 
  install xia
  install xia_ppal_ad
