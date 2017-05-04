@@ -4,6 +4,8 @@ This wiki is about the native implementation of XIA in the Linux kernel, Linux X
 
 =Latest news=
 
+May 4th, 2017. Our Google Summer of Code organization, Boston University / XIA, received 28 proposals from 8 countries. We are very happy to announce our mentees: Nishanth Devarajan (India) and Saurav Kumar (India).
+
 March 15th, 2017. [https://sfconservancy.org/ Software Freedom Conservancy] announced our membership as a member project today. Check out the [https://sfconservancy.org/news/2017/mar/15/linux-xia-joins/ announcement].
 
 February 27th, 2017. We are participating in [https://opensource.googleblog.com/2017/02/introducing-gsoc-2017-mentor-orgs.html Google Summer of Code 2017]. Visit [https://summerofcode.withgoogle.com/organizations/6562918255558656/ our mentoring organization page].
