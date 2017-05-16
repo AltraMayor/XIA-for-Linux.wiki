@@ -54,7 +54,7 @@ That way, we won't have to compute the bandwidth limit each time we add these ki
 
 '''Allocated mentor''': Sachin Paryani.
 
-'''GSoC student''': Nishanth Devarajan.
+'''GSoC student''': Nishanth Devarajan ([https://docs.google.com/document/d/1r1XFkKuXq_YG_oNY4tU3l6X9RmCM1VQZ9BYi0yqVdu8/edit?usp=sharing submitted proposal]).
 
 ===Required background===
 
@@ -99,7 +99,7 @@ This is essential because if the MAC addresses of the interfaces it has entries 
 
 '''Allocated mentor''': Pranav Goswami.
 
-'''GSoC student''': Saurav Kumar.
+'''GSoC student''': Saurav Kumar  ([https://docs.google.com/document/d/10_y4XmFrxFn24TNHLWVVyte7Dz-8Bhs_f0RHWU3T0DE/edit?usp=sharing submitted proposal]).
 
 ===Required background===
 
