@@ -1,10 +1,10 @@
-The latest news are available on our [[Home]].
+The latest news is available on our [[Home]].
 
 =2016=
 
 August 11th, 2016. The committee of [https://sfconservancy.org/ Software Freedom Conservancy] has accepted our application to become a member project. We expect that once we become an effective member, Conservancy will help us to better manage our resources.
 
-May 19th, 2016. [http://www.digirati.com.br/ Digirati], a Brazilian Internet company based in Rio de Janeiro, donated funds to Boston University under the supervision of professor John W. Byers. The gift will fund the Ph.D. students Cody Doucette and Qiaobin Fu to work, during the Summer of 2016, on an extension of Linux XIA to address (distributed) denial of service attacks in XIA and IP networks.
+May 19th, 2016. [http://www.digirati.com.br/ Digirati], a Brazilian Internet company based in Rio de Janeiro, donated funds to Boston University under the supervision of Professor John W. Byers. The gift will fund the Ph.D. students Cody Doucette and Qiaobin Fu to work, during the Summer of 2016, on an extension of Linux XIA to address (distributed) denial of service attacks in XIA and IP networks.
 
 April 22nd, 2016. Our Google Summer of Code organization, Boston University / XIA, received 31 proposals from 8 countries, of which four proposals were not complete. Google allocated two slots to our organization. We are very happy to announce our mentees, congratulations to Sachin Paryani (India), and Vaibhav Raj Gupta (India).
 
@@ -12,7 +12,7 @@ March 11th, 2016. Michel Machado rebased the code of Linux XIA to the latest ver
 
 March 9th, 2016. Michel Machado reviewed and streamlined all the commits since the beginning of Linux XIA. The original commits show how Linux XIA evolved into what it is today, but they make it very hard to eventually push Linux XIA upstream. Michel kept the original commits in the repository under the tag ''xia-2016-03-08''. This review of the commits also removes the Serval principal since our group decided to drop it during our group meeting on February 22nd, 20016.
 
-February 29th, 2016. We are participating of [http://google-opensource.blogspot.com/2016/02/2016-google-summer-of-code-mentor.html Google Summer of Code 2016]. Our mentoring organization page is [https://summerofcode.withgoogle.com/organizations/6607653639815168/ here].
+February 29th, 2016. We are participating in [http://google-opensource.blogspot.com/2016/02/2016-google-summer-of-code-mentor.html Google Summer of Code 2016]. Our mentoring organization page is [https://summerofcode.withgoogle.com/organizations/6607653639815168/ here].
 
 February 17th, 2016. We submitted our application for Google Summer of Code 2016.
 
@@ -27,7 +27,7 @@ December 2nd, 2015. We updated our [[Ideas list]] with projects for Google Summe
 
 November 18th, 2015. Wireshark 2.0, which includes all XIA extensions, was [https://www.wireshark.org/lists/wireshark-announce/201511/msg00001.html released].
 
-September 30th, 2015. Full support to Linux XIA has been added to Wireshark 2.0. The last missing protocol, Neighborhood Watch Protocol, was [https://code.wireshark.org/review/#/c/10316 merged] into Wireshark today. Wireshark 2.0 is next stable release of Wireshark; it's expected to be released by January 2016. A big thanks to Cody Doucette for this contribution.
+September 30th, 2015. Full support to Linux XIA has been added to Wireshark 2.0. The last missing protocol, Neighborhood Watch Protocol, was [https://code.wireshark.org/review/#/c/10316 merged] into Wireshark today. Wireshark 2.0 is next stable release of Wireshark; it's expected to be released by January 2016. Big thanks to Cody Doucette for this contribution.
 
 September 25th, 2015. Google featured our experience with Google Summer of Code 2015 on their open source blog. You can read the article [http://google-opensource.blogspot.com/2015/09/google-summer-of-code-wrap-up-linux-xia.html here].
 
@@ -47,4 +47,4 @@ April 27th, 2015. Our Google Summer of Code organization, Boston University / XI
 
 March 9th, 2015. Our paper ''Linux XIA: An Interoperable Meta Network Architecture to Crowdsource the Future Internet'' was accepted to be presented at [http://www.ancsconf.org/ ANCS'15], which will be held on May 7-8 in Oakland, CA, USA.
 
-March 2nd, 2015. We are participating of [https://www.google-melange.com/gsoc/homepage/google/gsoc2015 Google Summer of Code 2015]. Our mentoring organization page is [https://www.google-melange.com/gsoc/org2/google/gsoc2015/bu_xia here].
+March 2nd, 2015. We are participating in [https://www.google-melange.com/gsoc/homepage/google/gsoc2015 Google Summer of Code 2015]. Our mentoring organization page is [https://www.google-melange.com/gsoc/org2/google/gsoc2015/bu_xia here].
