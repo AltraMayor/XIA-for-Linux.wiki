@@ -1,5 +1,11 @@
 The latest news is available on our [[Home]].
 
+=2017=
+
+March 15th, 2017. [https://sfconservancy.org/ Software Freedom Conservancy] announced our membership as a member project today. Check out the [https://sfconservancy.org/news/2017/mar/15/linux-xia-joins/ announcement].
+
+February 27th, 2017. We are participating in [https://opensource.googleblog.com/2017/02/introducing-gsoc-2017-mentor-orgs.html Google Summer of Code 2017]. Visit [https://summerofcode.withgoogle.com/organizations/6562918255558656/ our mentoring organization page].
+
 =2016=
 
 August 11th, 2016. The committee of [https://sfconservancy.org/ Software Freedom Conservancy] has accepted our application to become a member project. We expect that once we become an effective member, Conservancy will help us to better manage our resources.
