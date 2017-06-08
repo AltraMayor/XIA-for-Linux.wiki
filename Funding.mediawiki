@@ -23,4 +23,10 @@ Our Google Summer of Code organization, [https://summerofcode.withgoogle.com/org
 
 =Digirati=
 
-[http://www.digirati.com.br/ Digirati], a Brazilian Internet company based in Rio de Janeiro, donated funds to Boston University under the supervision of professor John W. Byers in May 2016. The gift has funded the Ph.D. students Cody Doucette and Qiaobin Fu to work, during the Summer of 2016, on an extension of Linux XIA to address (distributed) denial of service attacks in XIA and IP networks.
+==2017==
+
+[http://www.digirati.com.br/ Digirati], a Brazilian Internet company based in Rio de Janeiro, donated funds to Boston University under the supervision of Professor John W. Byers in June 2017. The gift has funded the Ph.D. student Cody Doucette to work, during the Summer and Fall of 2017, on Gatekeeper, an extension of Linux XIA to address (distributed) denial of service attacks in XIA and IP networks.
+
+==2016==
+
+[http://www.digirati.com.br/ Digirati] donated funds to Boston University under the supervision of Professor John W. Byers in May 2016. The gift has funded the Ph.D. students Cody Doucette and Qiaobin Fu to work, during the Summer of 2016, on Gatekeeper.
