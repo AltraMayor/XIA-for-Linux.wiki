@@ -19,7 +19,11 @@ Our Google Summer of Code organization, [https://www.google-melange.com/gsoc/org
 
 ==2016==
 
-Our Google Summer of Code organization, [https://summerofcode.withgoogle.com/organizations/6607653639815168/ Boston University / XIA], received 31 proposals from 8 countries, of which four proposals were not complete. Google allocated two slots to our organization. Each complete proposal was evaluated by two of our mentors, and the top proposals received a third mentor evaluation. Our select students were Sachin Paryani (India), and Vaibhav Raj Gupta (India). A summary of what our students accomplished is available on [https://opensource.googleblog.com/2016/11/google-summer-of-code-2016-wrap-up.html Google's open source blog].
+Our Google Summer of Code organization, [https://summerofcode.withgoogle.com/organizations/6607653639815168/ Boston University / XIA], received 31 proposals from 8 countries, of which four proposals were not complete. Google allocated two slots to our organization. Each complete proposal was evaluated by two of our mentors, and the top proposals received a third mentor evaluation. Our select students were Sachin Paryani (India) and Vaibhav Raj Gupta (India). A summary of what our students accomplished is available on [https://opensource.googleblog.com/2016/11/google-summer-of-code-2016-wrap-up.html Google's open source blog].
+
+==2017==
+
+Our Google Summer of Code organization, [https://summerofcode.withgoogle.com/organizations/6562918255558656/ Boston University / XIA], received 28 proposals from 8 countries. Our select students were Nishanth Devarajan (India) and Saurav Kumar (India).
 
 =Digirati=
 
