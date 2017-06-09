@@ -1,5 +1,7 @@
 This page lists the grants that have supported the development of Linux XIA.
 
+The page [[Donate]] has instructions on how you can donate.
+
 =National Science Foundation=
 
 A portion of the NSF awards listed below has been used to fund the development of Linux XIA:
