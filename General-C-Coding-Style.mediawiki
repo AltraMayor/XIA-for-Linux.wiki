@@ -1,3 +1,102 @@
 =Comments=
 
 # Format for comments -- Comments should be full sentences, so they begin with a '''capital''' letter and finish with proper punctuation. If a comment is just a title, it doesn't need a closing period.
+
+=Commits=
+
+# Each commit should do only one thing. If the commits do multiple things, they should probably be reorganized or split into more commits.
+
+# All of the commits should have a tag that specifies what part of the tree is being changed. If it's at the top of the repository it could be a single file (e.g., README), or a change that affects an entire functional block (e.g., gk), or even a change that affects many parts of the project as a whole (e.g., gatekeeper). For example, in Gatekeeper, one may would like to add some functionality to GK block using the tag "gk: add xxx functionality".
+
+# All missing code must be tagged. Especially in the first patches, there will be chunks of missing code. All these chunks must have a description of what is missing preceded by one of the following tags: TODO or XXX. The tag TODO must be used when the missing code is needed for a functional build, whereas the tag XXX are for possible new features or improvements, and important suggestions.
+
+# Only add code needed for the current patch. Needs of future patches must be added for future patches. Everything in a pull request must be justified.
+
+# If some lines of code will be removed in the following patch, then they just shouldn't be in the first patch to start with.
+
+# Each commit must move the repository to a state in which the whole code compiles. The compiler is our best friend, do not reject its code review.
+
+# DO NOT BREAK the binary search of git (1). This mechanism to squash bugs is very useful. In order to avoid breaking it, any code in a commit must be called. If there is a function that is going to be called by a future commit, the future commit should add that function.
+
+=Library and headers=
+
+# The code that can be potentially used by multiple functional blocks should be maintained in a shared lib sub-folder.
+
+# For shared data structures among multiple instances/functional blocks, one can simply use [https://en.wikipedia.org/wiki/Reference_counting reference counting] to allow the last instance to destroy it.
+
+# Including other files. One should only include the dependent files when the current file needs it. For example, assume we have files X.h and X.c, and X.c needs a header file Y.h, one should put Y.h in X.c, since X.h does not directly need it.
+
+=Variables=
+
+# If the constants are just examples, one should add a comment saying that they should be analyzed or tested further to find effective values. Moreover, the numbers should be between parentheses.
+
+# If we need some constant number, consider to use a Macro variable instead of the number directly for better readability.
+
+# Declare all local variables at the opening of their blocks. Although modern C allows one to declare variables virtually anywhere, this rule makes it easy to find all local variables of a given block.
+
+# Avoid global variables as much as possible. Global variables can lead to bugs that are really hard to debug because they enlarge the amount of state that one needs to keep in mind while reasoning about the code.
+
+# Global variables are guaranteed to be automatically initialized to zeros, so one should only have initializers to them if the values are not zeros. Moreover, having zero initializers does grow the footprint of the final binary. Notice that this only applies to global variables, local variables are undefined when a function enters.
+
+# Use spaces for alignment in structs, except for very long entries.
+
+# Whenever a cast is unnecessary, drop it. Having implicit casts, that is, the casts that the compiler does on its own, is best because whenever a type changes, the compiler will check if the uses of that type is still correct. Whereas coders are the ones responsible for the correctness of explicit casts.
+
+=Logs=
+
+# Don't break error strings even if they go above the line limit. The reason for this is to enable "grepping" for error messages.
+
+=Blocks and functions=
+
+<ol>
+<li>Begin blocks (if, while, for, struct declarations) with the opening brace on the same line, not on its own line.</li>
+
+<li>Use goto/labels to make a function fail gracefully. A tip to avoid forgetting label cleanups: whenever you have a function that can return an error, it must have a cleanup. Another case are functions that don't return errors, but change some state. Failing gracefully mean that the function reverses all its side effects before returning.</li>
+
+<li>When there's nothing to clean up on an error return in a function, just returning where the error is identified produces a code that is clearer: no need for variable ret, no goto and label, and no need to scroll to the end of the function to find out that there's nothing to clean up.</li>
+
+<li>Add a break at the end of a switch block to guarantee that if someone ever needs to move default, the break is there. Not to mention that this last break is free because the compiler automatically removes it with any optimization parameter.</li>
+
+<pre>
+switch (val) {
+case x:
+	…...
+	break;
+case y:
+	…...
+	break;
+default:
+	…...
+	break;
+}
+</pre>
+<li>When an if statement finishes with a return, one doesn’t need the else. This make the code just a sequence of if statement, what is easier to read. For example, when the code needs to deal with IPv4 and IPv6 protocols separately, and other protocols should have a return value -1, the code could be written as follows</li>
+<pre>
+if (proto == ETHER_TYPE_IPv4) {
+	…...
+	return ret;
+}
+
+if (likely(proto == ETHER_TYPE_IPv6)) {
+	…...
+	return ret;
+}
+
+return -1;
+</pre>
+
+<li>When a test is done in a critical zone (called often or in a data path) the code can use the likely() and unlikely() macros to indicate the expected, or preferred fast path.</li>
+
+<li>Functions with only a few lines of code, one can make it inline. Moreover, static functions defined in a header file must be declared as static inline in order to prevent compiler warnings about the function being unused.</li>
+
+<li>When the for loop spans multiple lines, we recommend to put braces around it.</li>
+
+<li>More than one indent is used when you need to continue to the next line in a control block's condition, or when you want to align consecutive lines to an appropriate spot.</li>
+
+<li>Whenever possible, use existing error code (e.g., -ENOENT) instead of arbitrary number as a return value. Notice that, a function should not mix arbitrary numbers (i.e. -1) and error codes (i.e. -ENOENT), because it’s possible that someone later uses an error code that overlaps with an arbitrary number.</li>
+
+<li>When a function is too large (say, it has 300 lines of code), the function should be broken down into smaller functions. This way not only improves readability, but also reduces the complexity and improves the robustness of the function.</li>
+
+<li>When a small block of code has a meaningful functionality, so it could become a small function to make the code more readable.</li>
+
+</ol>
