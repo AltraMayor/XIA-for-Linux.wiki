@@ -120,7 +120,7 @@ ptr = NULL;
 
 <li>Make all compile-time parameters runtime parameters.</li>
 
-<li>Whenever it’s possible to use a public library, please use it instead of writing it by yourself. This way, the code will be more robust, and stable. For example, one can use the linked list implementation from Linux kernel.</li>
+<li>Whenever it's possible to use a public library, please use it instead of writing it by yourself. This way, the code will be more robust, and stable. For example, one can use the linked list implementation from Linux kernel.</li>
 
 <li>Put the definition of data structures and functions in the file that only needs them. This way, the code can be cleaner and simpler. Also, it limits the scope of the code, and it’s easier for debugging when there is an error in that code.</li>
 
