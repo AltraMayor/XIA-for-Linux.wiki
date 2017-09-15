@@ -8,7 +8,7 @@
 
 # All of the commits should have a tag that specifies what part of the tree is being changed. If it's at the top of the repository it could be a single file (e.g., README), or a change that affects an entire functional block (e.g., gk), or even a change that affects many parts of the project as a whole (e.g., gatekeeper). For example, in [https://github.com/AltraMayor/gatekeeper Gatekeeper], one may would like to add some functionality to GK block using the tag "gk: add xxx functionality".
 
-# All missing code must be tagged. Especially in the first patches, there will be chunks of missing code. All these chunks must have a description of what is missing preceded by one of the following tags: TODO or XXX. The tag TODO must be used when the missing code is needed for a functional build, whereas the tag XXX are for possible new features or improvements, and important suggestions.
+# All missing code must be tagged. Especially in the first patches, there will be chunks of missing code. All these chunks must have a description of what is missing preceded by one of the following tags: '''TODO''' or '''XXX'''. The tag '''TODO''' must be used when the missing code is needed for a functional build, whereas the tag '''XXX''' are for possible new features or improvements, and important suggestions.
 
 # Only add code needed for the current patch. Needs of future patches must be added for future patches. Everything in a pull request must be justified.
 
