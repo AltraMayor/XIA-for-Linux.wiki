@@ -6,7 +6,7 @@
 
 # Each commit should do only one thing. If the commits do multiple things, they should probably be reorganized or split into more commits.
 
-# All of the commits should have a tag that specifies what part of the tree is being changed. If it's at the top of the repository it could be a single file (e.g., README), or a change that affects an entire functional block (e.g., gk), or even a change that affects many parts of the project as a whole (e.g., gatekeeper). For example, in Gatekeeper, one may would like to add some functionality to GK block using the tag "gk: add xxx functionality".
+# All of the commits should have a tag that specifies what part of the tree is being changed. If it's at the top of the repository it could be a single file (e.g., README), or a change that affects an entire functional block (e.g., gk), or even a change that affects many parts of the project as a whole (e.g., gatekeeper). For example, in [https://github.com/AltraMayor/gatekeeper Gatekeeper], one may would like to add some functionality to GK block using the tag "gk: add xxx functionality".
 
 # All missing code must be tagged. Especially in the first patches, there will be chunks of missing code. All these chunks must have a description of what is missing preceded by one of the following tags: TODO or XXX. The tag TODO must be used when the missing code is needed for a functional build, whereas the tag XXX are for possible new features or improvements, and important suggestions.
 
@@ -24,7 +24,7 @@
 
 # For shared data structures among multiple instances/functional blocks, one can simply use [https://en.wikipedia.org/wiki/Reference_counting reference counting] to allow the last instance to destroy it.
 
-# Including other files. One should only include the dependent files when the current file needs it. For example, assume we have files X.h and X.c, and X.c needs a header file Y.h, one should put Y.h in X.c, since X.h does not directly need it.
+# Including other files. One should only include the dependent files when the current file needs it. For example, assume we have files ''X.h'' and ''X.c'', and ''X.c'' needs a header file ''Y.h'', one should put ''Y.h'' in ''X.c'', since ''X.h'' does not directly need it.
 
 =Variables=
 
@@ -51,7 +51,7 @@
 <ol>
 <li>Begin blocks (if, while, for, struct declarations) with the opening brace on the same line, not on its own line.</li>
 
-<li>Use goto/labels to make a function fail gracefully. A tip to avoid forgetting label cleanups: whenever you have a function that can return an error, it must have a cleanup. Another case are functions that don't return errors, but change some state. Failing gracefully mean that the function reverses all its side effects before returning.</li>
+<li>Use goto/labels to make a function fail gracefully. A tip to avoid forgetting label cleanups: ''whenever you have a function that can return an error, it must have a cleanup.'' Another case are functions that don't return errors, but change some state. Failing gracefully mean that the function reverses all its side effects before returning.</li>
 
 <li>When there's nothing to clean up on an error return in a function, just returning where the error is identified produces a code that is clearer: no need for variable ret, no goto and label, and no need to scroll to the end of the function to find out that there's nothing to clean up.</li>
 
@@ -60,32 +60,32 @@
 <pre>
 switch (val) {
 case x:
-	…...
+	......
 	break;
 case y:
-	…...
+	......
 	break;
 default:
-	…...
+	......
 	break;
 }
 </pre>
-<li>When an if statement finishes with a return, one doesn’t need the else. This make the code just a sequence of if statement, what is easier to read. For example, when the code needs to deal with IPv4 and IPv6 protocols separately, and other protocols should have a return value -1, the code could be written as follows</li>
+<li>When an if statement finishes with a return, one doesn’t need the else. This make the code just a sequence of if statement, what is easier to read. For example, when the code needs to deal with IPv4 and IPv6 protocols separately, and other protocols should have a return value ''-1'', the code could be written as follows:</li>
 <pre>
 if (proto == ETHER_TYPE_IPv4) {
-	…...
+	......
 	return ret;
 }
 
 if (likely(proto == ETHER_TYPE_IPv6)) {
-	…...
+	......
 	return ret;
 }
 
 return -1;
 </pre>
 
-<li>When a test is done in a critical zone (called often or in a data path) the code can use the likely() and unlikely() macros to indicate the expected, or preferred fast path.</li>
+<li>When a test is done in a critical zone (called often or in a data path) the code can use the ''likely()'' and ''unlikely()'' macros to indicate the expected, or preferred fast path.</li>
 
 <li>Functions with only a few lines of code, one can make it inline. Moreover, static functions defined in a header file must be declared as static inline in order to prevent compiler warnings about the function being unused.</li>
 
@@ -93,10 +93,36 @@ return -1;
 
 <li>More than one indent is used when you need to continue to the next line in a control block's condition, or when you want to align consecutive lines to an appropriate spot.</li>
 
-<li>Whenever possible, use existing error code (e.g., -ENOENT) instead of arbitrary number as a return value. Notice that, a function should not mix arbitrary numbers (i.e. -1) and error codes (i.e. -ENOENT), because it’s possible that someone later uses an error code that overlaps with an arbitrary number.</li>
+<li>Whenever possible, use existing error code (e.g., ''-ENOENT'') instead of arbitrary number as a return value. Notice that, a function should not mix arbitrary numbers (i.e. ''-1'') and error codes (i.e. ''-ENOENT''), because it's possible that someone later uses an error code that overlaps with an arbitrary number.</li>
 
-<li>When a function is too large (say, it has 300 lines of code), the function should be broken down into smaller functions. This way not only improves readability, but also reduces the complexity and improves the robustness of the function.</li>
+<li>When a function is too large (say, it has ''300'' lines of code), the function should be broken down into smaller functions. This way not only improves readability, but also reduces the complexity and improves the robustness of the function.</li>
 
 <li>When a small block of code has a meaningful functionality, so it could become a small function to make the code more readable.</li>
+</ol>
 
+=General Coding tricks=
+<ol>
+<li>Although not required, setting the pointer to a dynamically allocated structure to NULL after freeing the allocation it held would help to catch bugs rather quickly. For example, consider mistakenly calling the deallocation function twice.</li>
+<pre>......
+ptr = malloc();
+......
+free(ptr);
+ptr = NULL;
+</pre>
+
+<li>For ''sizeof()'', use the variable name as the parameter instead of the type of that variable, in case its type changes in the future.</li>
+
+<li>For ''void *memcpy(void *dest, const void *src, size_t n)'', it's always safer to put the destination field in the ''sizeof()''. The reason being this guarantees that one can't ever go over buffer.</li>
+
+<li>The code dealing with packets, in practice, CANNOT assume that packets are always well formed. While it's okay to assume that a packet always has an Ethernet header, anything above could be missing. Unless you check the length, you may be accessing invalid memory positions.</li>
+
+<li>As long as a function can return error message, one must have ways to deal with the situation where error happens.</li>
+
+<li>Make all compile-time parameters runtime parameters.</li>
+
+<li>Whenever it’s possible to use a public library, please use it instead of writing it by yourself. This way, the code will be more robust, and stable. For example, one can use the linked list implementation from Linux kernel.</li>
+
+<li>Put the definition of data structures and functions in the file that only needs them. This way, the code can be cleaner and simpler. Also, it limits the scope of the code, and it’s easier for debugging when there is an error in that code.</li>
+
+<li>For calculating the size of ''bool'' arrays, as funny as it may sound, the C standard doesn't state that [https://stackoverflow.com/questions/8014161/in-c-how-much-space-does-a-bool-boolean-take-up-is-it-1-bit-1-byte-or-someth ''bool'' is one-byte long]; Therefore, use ''sizeof()'' instead of the number of elements in the ''bool'' array to obtain its size.</li>
 </ol>
