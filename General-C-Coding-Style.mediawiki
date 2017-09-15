@@ -100,7 +100,7 @@ return -1;
 <li>When a small block of code has a meaningful functionality, so it could become a small function to make the code more readable.</li>
 </ol>
 
-=General Coding tricks=
+=General coding tricks=
 <ol>
 <li>Although not required, setting the pointer to a dynamically allocated structure to NULL after freeing the allocation it held would help to catch bugs rather quickly. For example, consider mistakenly calling the deallocation function twice.</li>
 <pre>......
