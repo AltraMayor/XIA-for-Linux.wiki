@@ -122,7 +122,7 @@ ptr = NULL;
 
 <li>Whenever it's possible to use a public library, please use it instead of writing it by yourself. This way, the code will be more robust, and stable. For example, one can use the linked list implementation from Linux kernel.</li>
 
-<li>Put the definition of data structures and functions in the file that only needs them. This way, the code can be cleaner and simpler. Also, it limits the scope of the code, and it’s easier for debugging when there is an error in that code.</li>
+<li>Put the definition of data structures and functions in the file that only needs them. This way, the code can be cleaner and simpler. Also, it limits the scope of the code, and it's easier for debugging when there is an error in that code.</li>
 
 <li>For calculating the size of ''bool'' arrays, as funny as it may sound, the C standard doesn't state that [https://stackoverflow.com/questions/8014161/in-c-how-much-space-does-a-bool-boolean-take-up-is-it-1-bit-1-byte-or-someth ''bool'' is one-byte long]; Therefore, use ''sizeof()'' instead of the number of elements in the ''bool'' array to obtain its size.</li>
 </ol>
