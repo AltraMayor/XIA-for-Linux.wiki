@@ -28,7 +28,7 @@ Here are the steps:
 
 <li>When you enter this command, the rebase menu will come up. It will show you every commit from the HEAD of the branch back to the commit that you specified. By default, they all have "pick" next to them, which essentially means leave them as they are. You can replace "pick" with any one of the options shown -- for example, to edit the files in the commit you would replace "pick" with "edit" or "e"; to just change the commit message you would replace it with "reword" or "r". This is the point at which you could specify you want to change multiple commits, if you want. Save and close the rebase menu.</li>
 
-<li>When the rebase menu closes, you are at the commit you chose to edit. You can verify this by doing command: <pre>$git log</pre> Edit any files you want. Try compiling them, testing them, etc.</li>
+<li>When the rebase menu closes, you are at the commit you chose to edit. You can verify this by doing command: <pre>$ git log</pre> Edit any files you want. Try compiling them, testing them, etc.</li>
 
 <li>When you are happy with the changes, do command <pre>$ git status</pre> to see which files have been modified, added, or deleted. Add the files using command: <pre>$ git add</pre></li>
 
