@@ -1,3 +1,5 @@
+__TOC__
+
 =Rules that each pull request must obey=
 
 # The codebase must compile after any patch is applied. Not only is this a basic quality requirement for the code, it is also essential to avoid breaking the bisection method of git. The bisection method is very important for any codebase of a production-level software because it lower s the cost of finding hard bugs.
