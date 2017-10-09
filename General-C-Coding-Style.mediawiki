@@ -22,27 +22,27 @@
 
 =Library and headers=
 
-# The code that can be potentially used by multiple functional blocks should be maintained in a shared lib sub-folder.
+# Code that can be potentially used by multiple functional blocks should be maintained in a shared lib sub-folder.
 
 # For shared data structures among multiple instances/functional blocks, one can simply use [https://en.wikipedia.org/wiki/Reference_counting reference counting] to allow the last instance to destroy it.
 
-# Including other files. One should only include the dependent files when the current file needs it. For example, assume we have files ''X.h'' and ''X.c'', and ''X.c'' needs a header file ''Y.h'', one should put ''Y.h'' in ''X.c'', since ''X.h'' does not directly need it.
+# One should only include dependent files when the current file needs it. For example, assume we have files ''X.h'' and ''X.c'', and ''X.c'' needs a header file ''Y.h'', one should put ''Y.h'' in ''X.c'', since ''X.h'' does not directly need it.
 
 =Variables=
 
-# If the constants are just examples, one should add a comment saying that they should be analyzed or tested further to find effective values. Moreover, the numbers should be between parentheses.
+# If the constants are just examples, one should add a comment saying that they should be analyzed or tested further to find effective values. Moreover, the expression that defines the constant should be between parentheses.
 
-# If we need some constant number, consider to use a Macro variable instead of the number directly for better readability.
+# If we need some constant number, consider using a macro variable instead of the number directly for better readability.
 
 # Declare all local variables at the opening of their blocks. Although modern C allows one to declare variables virtually anywhere, this rule makes it easy to find all local variables of a given block.
 
 # Avoid global variables as much as possible. Global variables can lead to bugs that are really hard to debug because they enlarge the amount of state that one needs to keep in mind while reasoning about the code.
 
-# Global variables are guaranteed to be automatically initialized to zeros, so one should only have initializers to them if the values are not zeros. Moreover, having zero initializers does grow the footprint of the final binary. Notice that this only applies to global variables, local variables are undefined when a function enters.
+# Global variables are guaranteed to be automatically initialized to zeros, so one should only have initializers to them if the values are not zeros. Moreover, having zero initializers does grow the footprint of the final binary. Notice that this only applies to global variables, as the values of local variables are undefined when a function enters.
 
 # Use spaces for alignment in structs, except for very long entries.
 
-# Whenever a cast is unnecessary, drop it. Having implicit casts, that is, the casts that the compiler does on its own, is best because whenever a type changes, the compiler will check if the uses of that type is still correct. Whereas coders are the ones responsible for the correctness of explicit casts.
+# Whenever a cast is unnecessary, drop it. Having implicit casts, that is, casts that the compiler does on its own, are best because whenever a type changes the compiler will check if the uses of that type are still correct. However, coders are the ones responsible for the correctness of explicit casts, which is harder to maintain.
 
 =Logs=
 
@@ -53,11 +53,11 @@
 <ol>
 <li>Begin blocks (if, while, for, struct declarations) with the opening brace on the same line, not on its own line.</li>
 
-<li>Use goto/labels to make a function fail gracefully. A tip to avoid forgetting label cleanups: ''whenever you have a function that can return an error, it must have a cleanup.'' Another case are functions that don't return errors, but change some state. Failing gracefully mean that the function reverses all its side effects before returning.</li>
+<li>Use goto/labels to make a function fail gracefully. A tip to avoid forgetting label cleanups: ''whenever you have a function that can return an error, it must have a cleanup.'' Another case is functions that don't return errors, but change some state. Failing gracefully means that the function reverses all of its side effects before returning.</li>
 
 <li>When there's nothing to clean up on an error return in a function, just returning where the error is identified produces a code that is clearer: no need for variable ret, no goto and label, and no need to scroll to the end of the function to find out that there's nothing to clean up.</li>
 
-<li>Add a break at the end of a switch block to guarantee that if someone ever needs to move default, the break is there. Not to mention that this last break is free because the compiler automatically removes it with any optimization parameter.</li>
+<li>Add a break at the end of a switch block to guarantee that if someone ever needs to move the default case, the break is there. Also, this last break is free because the compiler automatically removes it with any optimization parameter.</li>
 
 <pre>
 switch (val) {
@@ -72,7 +72,7 @@ default:
 	break;
 }
 </pre>
-<li>When an if statement finishes with a return, one doesn’t need the else. This make the code just a sequence of if statement, what is easier to read. For example, when the code needs to deal with IPv4 and IPv6 protocols separately, and other protocols should have a return value ''-1'', the code could be written as follows:</li>
+<li>When an if statement finishes with a return, the else case is not needed. This makes the code just a sequence of if statements, which is easier to read. For example, when the code needs to deal with IPv4 and IPv6 protocols separately and other protocols should have a return value ''-1'', the code could be written as follows:</li>
 <pre>
 if (proto == ETHER_TYPE_IPv4) {
 	......
@@ -87,19 +87,19 @@ if (likely(proto == ETHER_TYPE_IPv6)) {
 return -1;
 </pre>
 
-<li>When a test is done in a critical zone (called often or in a data path) the code can use the ''likely()'' and ''unlikely()'' macros to indicate the expected, or preferred fast path.</li>
+<li>When a test is done in a critical zone (called often or in the data path) the code can use the ''likely()'' and ''unlikely()'' macros to indicate the expected or preferred fast path.</li>
 
-<li>Functions with only a few lines of code, one can make it inline. Moreover, static functions defined in a header file must be declared as static inline in order to prevent compiler warnings about the function being unused.</li>
+<li>Functions with only a few lines of code can be made inline. Moreover, static functions defined in a header file must be declared as static inline in order to prevent compiler warnings about the function being unused.</li>
 
-<li>When the for loop spans multiple lines, we recommend to put braces around it.</li>
+<li>When a for loop spans multiple lines, we recommend to put braces around it.</li>
 
 <li>More than one indent is used when you need to continue to the next line in a control block's condition, or when you want to align consecutive lines to an appropriate spot.</li>
 
-<li>Whenever possible, use existing error code (e.g., ''-ENOENT'') instead of arbitrary number as a return value. Notice that, a function should not mix arbitrary numbers (i.e. ''-1'') and error codes (i.e. ''-ENOENT''), because it's possible that someone later uses an error code that overlaps with an arbitrary number.</li>
+<li>Whenever possible, use an existing error code (e.g., ''-ENOENT'') instead of an arbitrary number as a return value. Notice that a function should not mix arbitrary numbers (i.e. ''-1'') and error codes (i.e. ''-ENOENT''), because it's possible that someone later uses an error code that overlaps with an arbitrary number.</li>
 
-<li>When a function is too large (say, it has ''300'' lines of code), the function should be broken down into smaller functions. This way not only improves readability, but also reduces the complexity and improves the robustness of the function.</li>
+<li>When a function is too large (say, it has ''300'' lines of code), the function should be broken down into smaller functions. This not only improves readability, but also reduces the complexity and improves the robustness of the function.</li>
 
-<li>When a small block of code has a meaningful functionality, so it could become a small function to make the code more readable.</li>
+<li>When a small block of code has a meaningful functionality, it could become a small function to make the code more readable.</li>
 </ol>
 
 =General coding tricks=
@@ -116,15 +116,15 @@ ptr = NULL;
 
 <li>For ''void *memcpy(void *dest, const void *src, size_t n)'', it's always safer to put the destination field in the ''sizeof()''. The reason being this guarantees that one can't ever go over buffer.</li>
 
-<li>The code dealing with packets, in practice, CANNOT assume that packets are always well formed. While it's okay to assume that a packet always has an Ethernet header, anything above could be missing. Unless you check the length, you may be accessing invalid memory positions.</li>
+<li>Code dealing with packets, in practice, CANNOT assume that packets are always well formed. While it's okay to assume that a packet always has an Ethernet header, anything above that could be missing. Unless you check the length, you may be accessing invalid memory positions.</li>
 
-<li>As long as a function can return error message, one must have ways to deal with the situation where error happens.</li>
+<li>As long as a function can return an error message, one must have ways to deal with the situation where the error happens.</li>
 
-<li>Make all compile-time parameters runtime parameters.</li>
+<li>Where appropriate, make compile-time parameters into runtime parameters.</li>
 
-<li>Whenever it's possible to use a public library, please use it instead of writing it by yourself. This way, the code will be more robust, and stable. For example, one can use the linked list implementation from Linux kernel.</li>
+<li>Whenever it's possible to use a public library, please use it instead of writing it by yourself. This way, the code will be more robust and stable. For example, one can use the linked list implementation from the Linux kernel.</li>
 
-<li>Put the definition of data structures and functions in the file that only needs them. This way, the code can be cleaner and simpler. Also, it limits the scope of the code, and it's easier for debugging when there is an error in that code.</li>
+<li>Put the definitions of data structures and functions only in the file that needs them. This way, the code can be cleaner and simpler. Also, it limits the scope of the code, and it's easier for debugging when there is an error in that code.</li>
 
 <li>For calculating the size of ''bool'' arrays, as funny as it may sound, the C standard doesn't state that [https://stackoverflow.com/questions/8014161/in-c-how-much-space-does-a-bool-boolean-take-up-is-it-1-bit-1-byte-or-someth ''bool'' is one-byte long]; Therefore, use ''sizeof()'' instead of the number of elements in the ''bool'' array to obtain its size.</li>
 </ol>
