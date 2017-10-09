@@ -2,7 +2,7 @@
 
 # Comments explaining statements should be full sentences, so they begin with a '''capital''' letter and finish with proper punctuation. If a comment is just a title, it doesn't need a closing period.
 # Comments explaining members of structs or other similar small descriptions don't need to be a full sentence.
-# The exact formatting of comments depends on the convention of the codebase. For example, some codebases prefer multi-line comments to begin with a line containing just <tt>/*</tt>, where others prefer the comment itself to start on that line: <tt>/* This piece of code...</tt>.
+# The exact formatting of comments depends on the convention of the codebase. For example, some codebases prefer multi-line comments to begin with a line containing just <tt>/*</tt>, where others prefer the comment itself to start on that line: <tt>/* This piece of code...</tt>. Check the style guide of the codebase if you're unsure what the expectations are.
 
 =Commits=
 
