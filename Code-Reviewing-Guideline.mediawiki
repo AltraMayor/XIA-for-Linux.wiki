@@ -2,9 +2,9 @@ __TOC__
 
 =Rules that each pull request must obey=
 
-# The codebase must compile after any patch is applied. Not only is this a basic quality requirement for the code, it is also essential to avoid breaking the bisection method of git. The bisection method is very important for any codebase of a production-level software because it lower s the cost of finding hard bugs.
+# The codebase must compile after any patch is applied. Not only is this a basic quality requirement for the code, it is also essential to avoid breaking the bisection method of git. The bisection method is very important for any codebase of production-level software because it lowers the cost of finding hard bugs.
 
-# A patch should never break the bisection method. Besides compiling after the application of a patch, the codebase should not include uncalled code because, if the uncalled code is buggy and called later after another patch, the bisection method will break. The bisection method will point the later patch, but the bug was introduced in the earlier patch.
+# A patch should never break the bisection method. Besides compiling after the application of a patch, the codebase should not include uncalled code because if the uncalled code is buggy and called later after another patch, the bisection method will break. The bisection method will point out the later patch, but the bug was introduced in the earlier patch.
 
 # Each patch must be coherent, and a sequence of patches must tell a story. While organizing patches this way is time-consuming, it lowers the effort of code reviewing. And code reviewing is way harder than making patches coherent.
 
@@ -59,17 +59,17 @@ GitHub integrates functionalities to allow the developers and administrators to 
 <ol>
 <li>The reviewers first need to go the [https://github.com/AltraMayor/XIA-for-Linux XIA-for-Linux] repository.</li>
 
-<li>Then, click the '''Pull Reuqests''' option. The reviewer can see a list of the open [https://github.com/AltraMayor/XIA-for-Linux/pulls pull requests].</li>
+<li>Then, click the '''Pull Requests''' option. The reviewer can see a list of the open [https://github.com/AltraMayor/XIA-for-Linux/pulls pull requests].</li>
 
-<li>Choose the pull request to review. Assuming we choose pull request #19 [https://github.com/AltraMayor/XIA-for-Linux/pull/19 Add Ethernet principal]. In default, it shows a page recording the review history.</li>
+<li>Choose the pull request to review. Assume we choose pull request #19 [https://github.com/AltraMayor/XIA-for-Linux/pull/19 Add Ethernet principal]. By default, it shows a page recording the review history.</li>
 
-<li>Click '''Commits''' option. The reviewer can see a list of commits in the pull requests. Also, one can see all the changed files by clicking '''Files changed''' option, which will show the detailed changes for each file. We recommend to review the code commit by commit.</li>
+<li>Click '''Commits''' option. The reviewer can see a list of commits in the pull requests. Also, one can see all the changed files by clicking '''Files changed''' option, which will show the detailed changes for each file. We recommend reviewing the code commit by commit.</li>
 
-<li>Under the '''Commits''' option, choose one commit to review. Then, you will see the changed files in the specified commit. GitHub allows you to review the code line by line. When you would like to add a comment to a line, click that line, and it shows a '''+''' sign at the left of the code line, click the '''+''' sign, which allows you to add comments in a dialog window. Next, click the '''Start a review''' button to begin the code review.</li>
+<li>Under the '''Commits''' option, choose one commit to review. You will see the changed files in the specified commit. GitHub allows you to review the code line by line. When you would like to add a comment to a line, click that line, and it will show a '''+''' sign at the left of the code line. Click the '''+''' sign, which allows you to add comments in a dialog window. Next, click the '''Start a review''' button to begin the code review.</li>
 
-<li>After you review all the codes, and decide to finish the code review on that commit. Click '''Review changes''' option on the top right of the page. Then we recommend to add the commit message to specify on which commit you are requiring the changes. Then, choose the way for submitting the review, i.e., Comment, Approve, or Request changes. Finally, click the '''Submit review''' button to finish the code review on that commit.</li>
+<li>After you review all the code and decide to finish the code review on that commit, click the '''Review changes''' option on the top right of the page. We recommend adding a commit message to specify which commit you are requiring the changes. Then, choose the way for submitting the review, i.e., Comment, Approve, or Request changes. Finally, click the '''Submit review''' button to finish the code review on that commit.</li>
 
 <li>Review the remaining commits in the same way.</li>
 </ol>
 
-After the reviewer finishes reviewing all the commits in the pull requests. The developer needs to fix all the issues according to the comments by rebasing the pull request. The developer can check the comments under the '''Conversation''' option of that pull request. If the developer doesn't agree with or have questions on the comments given by the reviewer, then the developer can leave a further comment by replying that comment.
+After the reviewer finishes reviewing all the commits in the pull requests, the developer needs to fix all the issues according to the comments by rebasing the pull request. The developer can check the comments under the '''Conversation''' option of that pull request. If the developer doesn't agree with or have questions on the comments given by the reviewer, then the developer can leave a further comment by replying that comment.
