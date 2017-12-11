@@ -124,9 +124,15 @@ This project comprises the following steps:
 
 ===Required background===
 
-Being proficient in C programming. Familiarity with computer networking, software defined networking (SDN), and Open vSwitch would be helpful, but are not necessary.
+Being proficient in C programming. Familiarity with kernel development, computer networking, software defined networking (SDN), and Open vSwitch would be helpful, but are not necessary.
 
 ===Reading material===
+
+A good starting point would just to set up [http://mininet.org/ Mininet], perhaps with the aid of the [http://mininet.org/walkthrough/ walkthrough] in the Mininet documentation. You shouldn't need to change much or any of the Mininet code, but it would be useful to understand how to generate different topologies.
+
+Most of the implementation work will be done in [http://openvswitch.org/ Open vSwitch]. You might find it useful to review how to add changes to OVS from their [https://github.com/openvswitch/ovs/blob/master/Documentation/faq/contributing.rst documentation]. Becoming familiar with both the userspace and kernel components of OVS will also help.
+
+The project that successfully added the XIA header to OVS is available on [https://github.com/BU-NU-CLOUD-SP16/Building-a-Network-Marketplace-with-XIA GitHub]. It would be useful to review the documentation and the changes to OVS from that project.
 
 '''Potential mentor''':
 
