@@ -76,7 +76,7 @@ To determine the fate of these packets, Grantor servers in the destination netwo
 
 This project comprises the following steps:
 
-1. Determine an appropriate cryptographic library to use for this task. Gatekeeper is implemented using DPDK, which provides a symmetric-key cryptography library for authentication and encryption. However, symmetric-key cryptography requires both parties having access to the same key before authentication can happen. This is feasible in Gatekeeper, but you should also explore the benefits of open source public-key cryptographic libraries, where keys can be computed at runtime. You should then present your choice of algorithm and implementation to your mentors for approval.
+1. Determine an appropriate cryptographic library to use for this task. Gatekeeper is implemented using a set of libraries named DPDK, which provides a symmetric-key cryptography library for authentication and encryption. However, symmetric-key cryptography requires both parties having access to the same key before authentication can happen. This is feasible in Gatekeeper, but you should also explore the benefits of open source public-key cryptographic libraries, where keys can be computed at runtime. You should then present your choice of algorithm and implementation to your mentors for approval.
 
 2. Integrate the chosen cryptographic method into the Gatekeeper code. Both the Grantor servers and the Gatekeeper servers will need to have the new functionality. If any hardware support for authentication is available, the code should make use of it.
 
