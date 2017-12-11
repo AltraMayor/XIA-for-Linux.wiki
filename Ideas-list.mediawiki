@@ -26,7 +26,35 @@ As long as you have the background the project requires, we expect the work can 
 
 ==Improving the xip tool==
 
-'''Potential mentor''':
+To manage the Linux XIA network stack running in the kernel, we use a userspace tool named [https://github.com/AltraMayor/xiaconf xip]. xip is analogous to IP(8), which allows users to manipulate the IP routing tables, devices, and policies.
+
+A big portion of the xip code is files that each control a single Linux XIA principal: AD, HID, U4ID, etc. Each principal has different formats and options for how to manipulate it in the kernel. For example, users may add entries in the routing table for how to forward AD XIDs, or may add Ethernet XIDs using a local interface name.
+
+As a result, xip has grown with each principal added to the stack, but its code hasn't been carefully designed to avoid duplicate code. We want to improve the design of xip so that we can more easily add new principal types in the future.
+
+This project comprises the following steps:
+
+1. Refactor xip to keep the code clean as the number of principals increases. As part of this task, we should consider whether it makes sense to push the code for each principal into a dynamic object, and whether there should be an internal library to reduce code duplication and simplify the code of each principal.
+
+2. Drop the current Route Netlink (rtnetlink) code in favor of adopting the library [http://www.netfilter.org/projects/libmnl/ libmnl]. The current rtnetlink code is borrowed from the ip tool, and it does more than what xip needs. Library libmnl is simple, clean, and has been successfully used in [https://github.com/AltraMayor/net-eval net-eval].
+
+3. Alter xip to automatically load the kernel modules of requested principals. Right now, users must first manually load each kernel module needed before using xip. The new version of xip should automatically load a kernel module (if it’s not already loaded) when the user tries to manipulate that principal.
+
+4. Complete a code review with the project mentor(s) and have your code upstreamed into the main [https://github.com/AltraMayor/xiaconf xiaconf] repository.
+
+5. Summarize your work in up five slides. These slides will be merged into our presentation of your work during the 2018 GSoC mentor summit.
+
+===Required background===
+
+Being proficient in C programming.
+
+===Reading material===
+
+It will be useful to understand the source code of the xip tool as found in the [https://github.com/AltraMayor/xiaconf xiaconf] repository. This will help you to see how the code is currently structured and how it can be refactored.
+
+It will also be helpful to understand what the [http://man7.org/linux/man-pages/man7/rtnetlink.7.html rtnetlink] library does and how [http://www.netfilter.org/projects/libmnl/ libmnl] can replace it.
+
+'''Potential mentor''': Cody Doucette.
 
 '''Allocated mentor''':
 
