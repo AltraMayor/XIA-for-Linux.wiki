@@ -18,7 +18,7 @@ As long as you have the background the project requires, we expect the work can 
 
 ==Implementing NWP in userland==
 
-'''Potential mentor''':
+'''Potential mentor''': Saurav Kumar, Pranav Goswami, and Qiaobin Fu.
 
 '''Allocated mentor''':
 
@@ -54,7 +54,7 @@ It will be useful to understand the source code of the xip tool as found in the 
 
 It will also be helpful to understand what the [http://man7.org/linux/man-pages/man7/rtnetlink.7.html rtnetlink] library does and how [http://www.netfilter.org/projects/libmnl/ libmnl] can replace it.
 
-'''Potential mentor''': Cody Doucette.
+'''Potential mentor''': Nishanth Devarajan, Sachin Paryani, and Cody Doucette.
 
 '''Allocated mentor''':
 
@@ -62,7 +62,7 @@ It will also be helpful to understand what the [http://man7.org/linux/man-pages/
 
 ==Implementing IPv6 principal(s)==
 
-'''Potential mentor''':
+'''Potential mentor''': Saurav Kumar, Pranav Goswami, and Qiaobin Fu.
 
 '''Allocated mentor''':
 
@@ -98,7 +98,7 @@ If you are unfamiliar with cryptography, it will be useful to try to understand 
 
 To see where the new authentication code will be added, it could be useful to look at the [https://github.com/AltraMayor/gatekeeper Gatekeeper source code]. The decision packets will be sent from the GT block (gt/main.c), and will be received by the GT-GK Unit block (ggu/main.c).
 
-'''Potential mentor''': Cody Doucette.
+'''Potential mentor''': Nishanth Devarajan, Sachin Paryani, and Cody Doucette.
 
 '''Allocated mentor''':
 
@@ -134,7 +134,7 @@ Most of the implementation work will be done in [http://openvswitch.org/ Open vS
 
 The project that successfully added the XIA header to OVS is available on [https://github.com/BU-NU-CLOUD-SP16/Building-a-Network-Marketplace-with-XIA GitHub]. It would be useful to review the documentation and the changes to OVS from that project.
 
-'''Potential mentor''':
+'''Potential mentor''': Nishanth Devarajan, Sachin Paryani, Qiaobin Fun, and Cody Doucette.
 
 '''Allocated mentor''':
 
@@ -142,7 +142,7 @@ The project that successfully added the XIA header to OVS is available on [https
 
 ==Implementing blackholing in Gatekeeper==
 
-'''Potential mentor''':
+'''Potential mentor''': Qiaobin Fu.
 
 '''Allocated mentor''':
 
