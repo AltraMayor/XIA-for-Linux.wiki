@@ -14,6 +14,56 @@ This page lists projects for which we have project members available to mentor y
 These projects are of interest to the Linux XIA project; that is, we will want to use your code if you are successful.
 As long as you have the background the project requires, we expect the work can be completed within one summer.
 
+=2018=
+
+==Implementing NWP in userland==
+
+'''Potential mentor''':
+
+'''Allocated mentor''':
+
+'''GSoC student''': 
+
+==Improving the xip tool==
+
+'''Potential mentor''':
+
+'''Allocated mentor''':
+
+'''GSoC student''': 
+
+==Implementing IPv6 principal(s)==
+
+'''Potential mentor''':
+
+'''Allocated mentor''':
+
+'''GSoC student''': 
+
+==Protecting the GT-GK channel==
+
+'''Potential mentor''':
+
+'''Allocated mentor''':
+
+'''GSoC student''': 
+
+==Extending Mininet to support XIA==
+
+'''Potential mentor''':
+
+'''Allocated mentor''':
+
+'''GSoC student''': 
+
+==Implementing blackholing in Gatekeeper==
+
+'''Potential mentor''':
+
+'''Allocated mentor''':
+
+'''GSoC student''': 
+
 =2017=
 
 ==Implementing Gatekeeper priority queue in the kernel==
