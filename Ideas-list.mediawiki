@@ -70,15 +70,15 @@ It will also be helpful to understand what the [http://man7.org/linux/man-pages/
 
 ==Protecting the GT-GK channel==
 
-Gatekeeper is an open source project related to Linux XIA. It is a defense system against denial-of-service DoS) attacks. To avoid attack packets reaching their target destinations, in Gatekeeper all packets are redirected to an intermediate location (such as a cloud data center) where they are first processed by Gatekeeper servers. At this intermediate location, the packets are examined and either forwarded to the destination or dropped.
+[https://github.com/AltraMayor/gatekeeper Gatekeeper] is an open source project related to Linux XIA. It is a defense system against [https://en.wikipedia.org/wiki/Denial-of-service_attack denial-of-service] (DoS)) attacks. To avoid attack packets reaching their target destinations, in Gatekeeper all packets are redirected to an intermediate location (such as a cloud data center) where they are first processed by Gatekeeper servers. At this intermediate location, the packets are examined and either forwarded to the destination or dropped.
 
 To determine the fate of these packets, Grantor servers in the destination network inform the Gatekeeper servers of their decisions about whether to forward or drop. However, in the current Gatekeeper system, the Grantor → Gatekeeper channel that carries these important decisions is not protected. In theory, someone could spoof decision packets to say that certain attack packets should be allowed through, or that certain legitimate packets should be dropped. We need to protect this channel by authenticating the Grantor decision packets using cryptographic techniques.
 
 This project comprises the following steps:
 
-1. Determine an appropriate cryptographic library to use for this task. Gatekeeper is implemented using DPDK, which provides a symmetric-key cryptography library for authentication and encryption. However, symmetric-key cryptography requires both parties having access to the same key before authentication can happen. This is feasible in Gatekeeper, but you should also explore the benefits of open source private-key cryptographic libraries, where keys can be computed at runtime. You should then present your choice of algorithm and implementation to your mentors for approval.
+1. Determine an appropriate cryptographic library to use for this task. Gatekeeper is implemented using DPDK, which provides a symmetric-key cryptography library for authentication and encryption. However, symmetric-key cryptography requires both parties having access to the same key before authentication can happen. This is feasible in Gatekeeper, but you should also explore the benefits of open source public-key cryptographic libraries, where keys can be computed at runtime. You should then present your choice of algorithm and implementation to your mentors for approval.
 
-2. Integrate the chosen cryptographic method into the Gatekeeper code. Both the GT block of Grantor servers and the GT-GK Unit block of Gatekeeper servers will need to have the new functionality. If any hardware support for authentication is available, the code should make use of it.
+2. Integrate the chosen cryptographic method into the Gatekeeper code. Both the Grantor servers and the Gatekeeper servers will need to have the new functionality. If any hardware support for authentication is available, the code should make use of it.
 
 3. Design an experiment showing two scenarios: an authenticated Grantor server successfully informing Gatekeeper of a decision, and an unauthenticated host unsuccessfully spoofing a decision packet.
 
@@ -91,6 +91,12 @@ This project comprises the following steps:
 Being proficient in C programming. Familiarity with computer networking and cryptography would be useful, but is not essential.
 
 ===Reading material===
+
+Since Gatekeeper is a DoS defense project, it would be useful to learn the basics of [https://en.wikipedia.org/wiki/Denial-of-service_attack denial of service] attacks.
+
+If you are unfamiliar with cryptography, it will be useful to try to understand some topics relevant to this project, such as [https://en.wikipedia.org/wiki/Public-key_cryptography public-key cryptography] and [https://en.wikipedia.org/wiki/Symmetric-key_algorithm symmetric-key cryptography]. Once you understand the theory, it would be useful to know how these techniques are used in DPDK. There is a [http://dpdk.org/doc/guides/prog_guide/cryptodev_lib.html cryptographic device library] as well as a [http://dpdk.org/doc/guides/sample_app_ug/l2_forward_crypto.html sample application].
+
+To see where the new authentication code will be added, it could be useful to look at the [https://github.com/AltraMayor/gatekeeper Gatekeeper source code]. The decision packets will be sent from the GT block (gt/main.c), and will be received by the GT-GK Unit block (ggu/main.c).
 
 '''Potential mentor''': Cody Doucette.
 
