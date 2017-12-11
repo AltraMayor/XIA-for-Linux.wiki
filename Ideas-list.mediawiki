@@ -134,7 +134,7 @@ Most of the implementation work will be done in [http://openvswitch.org/ Open vS
 
 The project that successfully added the XIA header to OVS is available on [https://github.com/BU-NU-CLOUD-SP16/Building-a-Network-Marketplace-with-XIA GitHub]. It would be useful to review the documentation and the changes to OVS from that project.
 
-'''Potential mentor''': Nishanth Devarajan, Sachin Paryani, Qiaobin Fun, and Cody Doucette.
+'''Potential mentor''': Nishanth Devarajan, Sachin Paryani, Qiaobin Fu, and Cody Doucette.
 
 '''Allocated mentor''':
 
