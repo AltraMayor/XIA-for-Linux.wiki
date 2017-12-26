@@ -18,6 +18,31 @@ As long as you have the background the project requires, we expect the work can 
 
 ==Implementing NWP in userland==
 
+Currently, a very simple version of Neighbor Watch Protocol (NWP) that fills in a role similar to ARP's one in IPv4 is implemented inside of HID's kernel module. This is not ideal because the evolution of NWP is attached to the evolution of HID.
+
+In GSoC 2017, the [https://github.com/AltraMayor/XIA-for-Linux/wiki/Ideas-list#Implementing_the_Ethernet_principal Ethernet principal] has been implemented by student Saurav Kumar working with mentors Pranav Goswami and Qiaobin Fu. With the Ethernet principal, NWP could be implemented in userland. A userland implementation of NWP would simplify the code, and lower the effort to bring out the potential of the protocol.
+
+This project comprises the following steps:
+
+1. Implementing NWP in userland. Currently, HIDs are bound to a machine and thus available on all network interfaces, however, this makes testing forwarding harder, and limits network administrators' control on the topology of their networks. Thus, NWP needs to scope HIDs to one or more network interfaces. Note that, once NWP is in userland, the current NWP in the kernel should be removed, and all communication with the kernel to maintain the neighbor table must go through [http://man7.org/linux/man-pages/man7/netlink.7.html Netlink].
+
+2. Configuring NWP daemon using library [https://github.com/vstakhov/libucl libucl]. This library has clear design that should be very convenient for reading and writing, makes it easier to evolve the configuration files, and gives network operator a syntax that is already familiar to them.
+
+3. Testing your code extensively. The code should be robust. You need to design an experiment to demonstrate that the NWP daemon works, and add the experiment to Linux XIA's wiki.
+
+4. Having your code merged into Linux XIA. This will require you to go through a careful code review, but once you meet our standards, your code will be part of Linux XIA and will evolve with it.
+
+5. Summarizing your work in up five slides. These slides will be merged into our presentation of your work during the 2018 GSoC mentor summit.
+
+===Required background===
+Being proficient in C programming.
+
+===Reading material===
+We have centralized all the information that we have accumulated about [https://drive.google.com/drive/folders/0B7rBS9DPmw4AZTJoeW5mMHF4LVU NWP] so far. It should be a good starting point to implement NWP in userland.
+
+Besides that, you should be able to compile the Linux XIA kernel, and execute one of the experiments described on this wiki.
+
+
 '''Potential mentor''': Saurav Kumar, Pranav Goswami, and Qiaobin Fu.
 
 '''Allocated mentor''':
