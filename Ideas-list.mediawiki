@@ -60,7 +60,46 @@ It will also be helpful to understand what the [http://man7.org/linux/man-pages/
 
 '''GSoC student''': 
 
-==Implementing IPv6 principal(s)==
+==Implementing U6ID principal==
+
+In order to be a practical and deployable architecture, Linux XIA must on some level coexist with IP networks. Linux XIA has implemented the U4ID principal, which has proven to be a useful principal to promote interoperability between XIA and TCP/IP. This project applies the same ideas to the IPv6 architecture, and implements the U6ID principal to utilize IPv6 network functionality. The code of U6ID should follow the code of U4ID closely to keep general behavior, and simplify implementation.
+
+More specifically, one needs to implement the U6ID principal, which allows XIP packets to be encapsulated into the payload of UDP/IPv6 packets so that XIP can effectively be tunneled through legacy networks. Similar to U4ID, U6ID tunnels are implicit in the network. A host can locally add a tunnel destination (and optionally, a tunnel source), but there is no agreement to set-up an explicit tunnel between hosts.
+
+This project comprises the following steps:
+
+1. Implementing the U6ID principal in Linux XIA. Notice that, there is only a local routing table for U6IDs; main U6IDs, or routes, are not recorded. This is because we need to be able to identify when there is a U6ID representing a local socket to be able to do encapsulation and decapsulation. However, the delivery of packets to other hosts is not the responsibility of XIA when using the U6ID principal. Forwarding packets to other hosts is done in the space of the IP stack; therefore, we do not need to keep U6ID route information in the XIA routing table.
+
+2. Add the U6ID principal to xiaconf. You need to change the [https://github.com/AltraMayor/xiaconf xip] tool to add the ability to manipulate the U6ID principal via <tt>xip u6id</tt>. More specifically, you need to define functions for adding/deleting/dumping entries in the principal’s forwarding table via xip tool. For example,  to add a local U6ID entry, the following command can be used:
+
+ # xip u6id add 2018:09::1 0x41d0
+
+This will create a UDP socket on the IP address, port tuple of <tt>2018:09::1, 0x41d0</tt>.
+
+However, you can optionally specify that a local U6ID entry also represents the source of a tunnel, in addition to representing the destination of a tunnel:
+
+ # xip u6id add 2018:09::1 0x41d0 -tunnel
+
+In addition, you need to implement the functionality to enable/disable the UDP checksumming for every tunnel socket created using the "-tunnel" flag.
+
+3. Test your code, and design experiments to demonstrate the U6ID principal works using two other applications:
+* [https://github.com/AltraMayor/XIA-for-Linux/wiki/Testing-XIA-with-an-echo-server net-echo], an echo application that works with TCP and UDP in IP as well as Serval and XDP in XIA
+* [https://github.com/AltraMayor/XIA-for-Linux/wiki/XIA-Linux-Containers-%28XLXC%29 XLXC], a lightweight virtualization solution for quickly simulating many XIA hosts
+
+4. Having your code merged into Linux XIA. This will require you to go through a careful code review, but once you meet our standards, your code will be part of Linux XIA and will evolve with it.
+
+5. Besides the implementation of the U6ID, this project should document a demo to be posted on this wiki.
+
+6. Summarizing your work in up five slides. These slides will be merged into our presentation of your work during the 2018 GSoC mentor summit.
+
+===Required background===
+
+Being proficient in C programming.
+
+===Reading material===
+The essential items to learn before starting this project is [https://github.com/AltraMayor/XIA-for-Linux/wiki/How-to-write-a-principal How to write a principal], [https://en.wikipedia.org/wiki/Read-copy-update RCU], [https://github.com/AltraMayor/XIA-for-Linux/tree/xia/net/xia/ppal_u4id U4ID] principal.
+
+Besides that, you should be able to compile the Linux XIA kernel, and execute one of the experiments described on this wiki.
 
 '''Potential mentor''': Saurav Kumar, Pranav Goswami, and Qiaobin Fu.
 
