@@ -38,7 +38,7 @@ This project comprises the following steps:
 Being proficient in C programming.
 
 ===Reading material===
-We have centralized all the information that we have accumulated about [https://drive.google.com/drive/folders/0B7rBS9DPmw4AZTJoeW5mMHF4LVU NWP] so far. It should be a good starting point to implement NWP in userland.
+The essential items to learn before starting this project is [https://github.com/AltraMayor/XIA-for-Linux/wiki/How-to-write-a-principal How to write a principal], [https://en.wikipedia.org/wiki/Read-copy-update RCU], [https://github.com/AltraMayor/XIA-for-Linux/tree/xia/net/xia/ppal_hid HID principal]. Moreover, we have centralized all the information that we have accumulated about [https://drive.google.com/drive/folders/0B7rBS9DPmw4AZTJoeW5mMHF4LVU NWP] so far. It should be a good starting point to implement NWP in userland.
 
 Besides that, you should be able to compile the Linux XIA kernel, and execute one of the experiments described on this wiki.
 
