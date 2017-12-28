@@ -24,7 +24,7 @@ In GSoC 2017, the [https://github.com/AltraMayor/XIA-for-Linux/wiki/Ideas-list#I
 
 This project comprises the following steps:
 
-1. Implementing NWP in userland. HIDs are bound to a machine and thus available on all network interfaces. Note that, once NWP is in userland, the current NWP in the kernel should be removed, and all communication with the kernel to maintain the neighbor table must go through [http://man7.org/linux/man-pages/man7/netlink.7.html Netlink].
+1. Implementing NWP in userland. Note that, once NWP is in userland, the current HID principal will lose meaning and should be removed entirely. The AD principal should take the role of the HID principal. Thus, the NWP daemon should maintain two tables: (1) For the Ethernet principal, NWP should maintain the tables for neighbors and local entries, respectively; (2) For the AD principal, NWP should maintain the table that maps AD XIDs to Ethernet XIDs. To implement the NWP daemon, we need to use two libraries: [http://libevent.org/ libevent] and [http://www.netfilter.org/projects/libmnl/ libmnl]. The NWP deamon should be eventually merged into the [https://github.com/AltraMayor/xiaconf xiaconf] repository.
 
 2. Configuring NWP daemon using library [https://github.com/vstakhov/libucl libucl]. This library has clear design that should be very convenient for reading and writing, makes it easier to evolve the configuration files, and gives network operator a syntax that is already familiar to them.
 
@@ -38,7 +38,7 @@ This project comprises the following steps:
 Being proficient in C programming.
 
 ===Reading material===
-The essential items to learn before starting this project is [https://github.com/AltraMayor/XIA-for-Linux/wiki/How-to-write-a-principal How to write a principal], [https://en.wikipedia.org/wiki/Read-copy-update RCU], [https://github.com/AltraMayor/XIA-for-Linux/tree/xia/net/xia/ppal_hid HID principal]. Moreover, we have centralized all the information that we have accumulated about [https://drive.google.com/drive/folders/0B7rBS9DPmw4AZTJoeW5mMHF4LVU NWP] so far. It should be a good starting point to implement NWP in userland.
+The essential items to learn before starting this project is [https://github.com/AltraMayor/XIA-for-Linux/wiki/How-to-write-a-principal How to write a principal], [https://en.wikipedia.org/wiki/Read-copy-update RCU], [https://github.com/AltraMayor/XIA-for-Linux/tree/xia/net/xia/ppal_hid HID principal], [https://github.com/AltraMayor/XIA-for-Linux/tree/xia/net/xia/ppal_ad AD principal]. Moreover, we have centralized all the information that we have accumulated about [https://drive.google.com/drive/folders/0B7rBS9DPmw4AZTJoeW5mMHF4LVU NWP] so far. It should be a good starting point to implement NWP in userland.
 
 Besides that, you should be able to compile the Linux XIA kernel, and execute one of the experiments described on this wiki.
 
