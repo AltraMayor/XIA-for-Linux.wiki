@@ -24,7 +24,7 @@ In GSoC 2017, the [https://github.com/AltraMayor/XIA-for-Linux/wiki/Ideas-list#I
 
 This project comprises the following steps:
 
-1. Implementing NWP in userland. Currently, HIDs are bound to a machine and thus available on all network interfaces, however, this makes testing forwarding harder, and limits network administrators' control on the topology of their networks. Thus, NWP needs to scope HIDs to one or more network interfaces. Note that, once NWP is in userland, the current NWP in the kernel should be removed, and all communication with the kernel to maintain the neighbor table must go through [http://man7.org/linux/man-pages/man7/netlink.7.html Netlink].
+1. Implementing NWP in userland. HIDs are bound to a machine and thus available on all network interfaces. Note that, once NWP is in userland, the current NWP in the kernel should be removed, and all communication with the kernel to maintain the neighbor table must go through [http://man7.org/linux/man-pages/man7/netlink.7.html Netlink].
 
 2. Configuring NWP daemon using library [https://github.com/vstakhov/libucl libucl]. This library has clear design that should be very convenient for reading and writing, makes it easier to evolve the configuration files, and gives network operator a syntax that is already familiar to them.
 
