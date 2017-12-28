@@ -204,6 +204,30 @@ The project that successfully added the XIA header to OVS is available on [https
 
 ==Implementing blackholing in Gatekeeper==
 
+[https://github.com/AltraMayor/gatekeeper Gatekeeper] is an open source defense against denial-of-service (DoS) attacks. Although the bandwidth of the link that connects a Gatekeeper server to an IX is always large, it can be overloaded. During these overwhelming load, the only solution is to black hole the IP destinations/prefixes/flows that responsible for most of the traffic. Gatekeeper will black hole IP destinations/prefixes/flows as the last resort to keep the rest of the services running because black holed destinations effectively lost the battle against the attackers.
+
+The challenge is to quickly and efficiently identify the IP destinations/prefixes/flows that need to be black holed. We need to identify and implement an algorithm that can identify the smallest set of IP destinations/prefixes/flows that is using a given percentage of the whole bandwidth of the link. Once these IP destinations/prefixes/flows are identified, they can be announced through BGP to be black holed throughout the Internet.
+
+Gatekeeper should black hole IP destinations/prefixes/flows for a maximum period described in its configuration file. After this expiration, the IP destinations/prefixes/flows are released, and Gatekeeper will black hole them again if the overwhelming attacks continue.
+
+This project comprises the following steps:
+
+1. Implementing the Radomized Hierarchical Heavy Hitter (RHHH) algorithm in Gatekeeper. The RHHH algorithm was published in an ACM SIGCOMM '17 paper: "Constant Time Updates in Hierarchical Heavy Hitters".
+
+2. Enhancing the RHHH algorithm with [http://www.zhouy.me/paper/cf-sigmod18.pdf Cold Filter], which is a meta-framework for faster and more accurate stream processing published in SIGMOD '18. Since the implementation of RHHH algorithm is based some counter algorithm, the Cold Filter can be applied to these algorithms for better performance.
+
+3. Evaluating the implemented algorithm. One needs to evaluate the performance of the implemented algorithm in Gatekeeper in terms of throughput (packets per second), accuracy, errors, etc. This step should produce graphs that show the results.
+
+4. Having your code merged into Gatekeeper. This will require you to go through a careful code review, but once you meet our standards, your code will be part of Gatekeeper and will evolve with it.
+
+5. Summarize your work in up five slides. These slides will be merged into our presentation of your work during the 2018 GSoC mentor summit.
+
+===Required background===
+Being proficient in C programming.
+
+===Reading material===
+Previously, Qiaobin has done some survey on [https://drive.google.com/file/d/0B5ratrMov51eQ0JURVVLRlN6MWM/view methods for finding frequent items in data streams], which is a good starting point.
+
 '''Potential mentor''': Qiaobin Fu.
 
 '''Allocated mentor''':
