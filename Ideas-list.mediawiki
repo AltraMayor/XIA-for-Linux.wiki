@@ -172,17 +172,17 @@ To see where the new authentication code will be added, it could be useful to lo
 
 In the past, we have used a lightweight virtualization mechanism, Linux containers, to test and evaluate Linux XIA. Linux containers allow us to emulate a network of multiple Linux XIA hosts on a single machine, helping us to generate and forward packets between XIA hosts. However, the topologies that we can create with these containers is limited to either a complete graph or a star topology. 
 
-Mininet is a tool that we could use to generate more complex networks for testing purposes. Mininet emulates a network of hosts, links, and switches on a single machine, and allows a user to specify custom network topologies. At the moment, a user could create multiple Linux XIA guests running on a Linux XIA host using Mininet, but there isn’t any way to forward XIA packets between these hosts. To do so, the virtual switch used in Mininet, Open vSwitch, must be extended to support XIA packets.
+Mininet is a tool that we could use to generate more complex networks for testing purposes. Mininet emulates a network of hosts, links, and switches on a single machine, and allows a user to specify custom network topologies. This project extends Mininet to support XIA and alters some of our testing scripts to use the new Mininet functionality.
 
 This project comprises the following steps:
 
-1. Extend Open vSwitch to support parsing and forwarding XIA packets. Some work has previously been done by another group of students to do this in Open vSwitch, so we will likely be able to reuse some of that code. However, this work was a couple of years ago and the code was never pushed upstream, so it likely needs to be updated for a newer version of Open vSwitch.
+1. Extend Mininet to support configuration of XIA hosts. In designing the Mininet network, a user may want to perform some XIA-specific configuration of the hosts. For example, the user may want to assign XIDs. In this step, you will extend Mininet to allow assigning XIDs and any other configuration that may be needed for XIA hosts.
 
 2. Choose one of the Linux XIA experiments from the wiki and redesign it to use Mininet instead of Linux containers. Update the wiki page with the new experiment details.
 
 3. Design a large experiment for Linux XIA that uses a custom topology using Mininet. Use Mininet’s Python API to create a script for the new experiment, and add the experiment to Linux XIA’s wiki.
 
-4. Complete a code review with the project mentor(s) and have your code upstreamed into the main Open vSwitch repository.
+4. Complete a code review with the project mentor(s) and have your code upstreamed into the main Mininet repository.
 
 5. Summarize your work in up five slides. These slides will be merged into our presentation of your work during the 2018 GSoC mentor summit.
 
