@@ -204,7 +204,7 @@ The project that successfully added the XIA header to OVS is available on [https
 
 ==Implementing blackholing in Gatekeeper==
 
-[https://github.com/AltraMayor/gatekeeper Gatekeeper] is an open source defense against denial-of-service (DoS) attacks. Although the bandwidth of the link that connects a Gatekeeper server to an IX is always large, it can be overloaded. During these overwhelming load, the only solution is to black hole the IP destinations/prefixes/flows that responsible for most of the traffic. Gatekeeper will black hole IP destinations/prefixes/flows as the last resort to keep the rest of the services running because black holed destinations effectively lost the battle against the attackers.
+[https://github.com/AltraMayor/gatekeeper Gatekeeper] is an open source defense against [https://en.wikipedia.org/wiki/Denial-of-service_attack denial-of-service (DoS) attacks]. Although the bandwidth of the link that connects a Gatekeeper server to an IX is always large, it can be overloaded. During these overwhelming load, the only solution is to black hole the IP destinations/prefixes/flows that responsible for most of the traffic. Gatekeeper will black hole IP destinations/prefixes/flows as the last resort to keep the rest of the services running because black holed destinations effectively lost the battle against the attackers.
 
 The challenge is to quickly and efficiently identify the IP destinations/prefixes/flows that need to be black holed. We need to identify and implement an algorithm that can identify the smallest set of IP destinations/prefixes/flows that is using a given percentage of the whole bandwidth of the link. Once these IP destinations/prefixes/flows are identified, they can be announced through BGP to be black holed throughout the Internet.
 
@@ -227,6 +227,8 @@ Being proficient in C programming.
 
 ===Reading material===
 Previously, Qiaobin has done some survey on [https://drive.google.com/file/d/0B5ratrMov51eQ0JURVVLRlN6MWM/view methods for finding frequent items in data streams], which is a good starting point.
+
+Besides, since Gatekeeper is a DoS defense project, it would be useful to learn the basics of [https://en.wikipedia.org/wiki/Denial-of-service_attack denial of service attacks]. 
 
 '''Potential mentor''': Qiaobin Fu.
 
