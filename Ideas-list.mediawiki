@@ -222,9 +222,7 @@ This project comprises the following steps:
 
 3. Evaluating the implemented algorithm. One needs to evaluate the performance of the implemented algorithm in Gatekeeper in terms of throughput (packets per second), accuracy, errors, etc. This step should produce graphs that show the results.
 
-4. Having your code merged into Gatekeeper. This will require you to go through a careful code review, but once you meet our standards, your code will be part of Gatekeeper and will evolve with it.
-
-5. Summarize your work in up five slides. These slides will be merged into our presentation of your work during the 2018 GSoC mentor summit.
+4. Summarize your work in up five slides. These slides will be merged into our presentation of your work during the 2018 GSoC mentor summit.
 
 ===Required background===
 Being proficient in C programming.
