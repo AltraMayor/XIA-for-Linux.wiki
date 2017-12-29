@@ -144,13 +144,13 @@ This project comprises the following steps:
 
 2. Use public-key cryptography to allow Grantor and Gatekeeper to agree on a symmetric key. Symmetric-key cryptography such as the mechanism offered by DPDK requires both parties having access to the same key before authentication can happen. After completing step 1, the system will be able to authenticate Grantor packets, but only if both parties agree on a key before running Gatekeeper. In this step, you should choose (with your mentor) a public-key cryptography library to use that will allow Grantor and Gatekeeper to safely agree on a new symmetric key at runtime. In this way, Grantor and Gatekeeper don't have to be aware of the same shared key before running, but rather can agree on a new symmetric key at runtime and can then use that key to perform fast authentication.
 
-2. Integrate the chosen cryptographic method into the Gatekeeper code. Both the Grantor servers and the Gatekeeper servers will need to have the new functionality. If any hardware support for authentication is available, the code should make use of it.
+3. Integrate the chosen cryptographic method into the Gatekeeper code. Both the Grantor servers and the Gatekeeper servers will need to have the new functionality. If any hardware support for authentication is available, the code should make use of it.
 
-3. Design an experiment showing two scenarios: an authenticated Grantor server successfully informing Gatekeeper of a decision, and an unauthenticated host unsuccessfully spoofing a decision packet.
+4. Design an experiment showing two scenarios: an authenticated Grantor server successfully informing Gatekeeper of a decision, and an unauthenticated host unsuccessfully spoofing a decision packet.
 
-4. Complete a code review with the project mentor(s) and have your code upstreamed into the Gatekeeper repository.
+5. Complete a code review with the project mentor(s) and have your code upstreamed into the Gatekeeper repository.
 
-5. Summarize your work in up five slides. These slides will be merged into our presentation of your work during the 2018 GSoC mentor summit.
+6. Summarize your work in up five slides. These slides will be merged into our presentation of your work during the 2018 GSoC mentor summit.
 
 ===Required background===
 
@@ -194,11 +194,7 @@ Being proficient in C programming. Familiarity with kernel development, computer
 
 ===Reading material===
 
-A good starting point would just to set up [http://mininet.org/ Mininet], perhaps with the aid of the [http://mininet.org/walkthrough/ walkthrough] in the Mininet documentation. You shouldn't need to change much or any of the Mininet code, but it would be useful to understand how to generate different topologies.
-
-Most of the implementation work will be done in [http://openvswitch.org/ Open vSwitch]. You might find it useful to review how to add changes to OVS from their [https://github.com/openvswitch/ovs/blob/master/Documentation/faq/contributing.rst documentation]. Becoming familiar with both the userspace and kernel components of OVS will also help.
-
-The project that successfully added the XIA header to OVS is available on [https://github.com/BU-NU-CLOUD-SP16/Building-a-Network-Marketplace-with-XIA GitHub]. It would be useful to review the documentation and the changes to OVS from that project.
+A good starting point would just to set up [http://mininet.org/ Mininet], perhaps with the aid of the [http://mininet.org/walkthrough/ walkthrough] in the Mininet documentation. Understanding the Linux XIA experiments posted on this wiki and thinking about how you can change them to use Mininet could be useful for your proposal as well.
 
 '''Potential mentor''': Nishanth Devarajan, Sachin Paryani, Qiaobin Fu, and Cody Doucette.
 
