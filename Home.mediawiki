@@ -8,12 +8,6 @@ Linux XIA is a proud [https://sfconservancy.org/projects/current/ member project
 
 November 24th, 2017. Nishanth Devarajan's patch to express bandwidth in percentage instead of a unit of bits per second in the Linux command tc has been [https://git.kernel.org/pub/scm/linux/kernel/git/shemminger/iproute2.git/commit/?h=net-next&id=927e3cfb52b58fbdf217d84204d653db101c137a merged upstream]. Nishanth wrote this patch while a student in our Google Summer of Code organization this year.
 
-June 8th, 2016. [http://www.digirati.com.br/ Digirati], a Brazilian Internet company based in Rio de Janeiro, donated funds to Boston University under the supervision of Professor John W. Byers. The gift will fund the Ph.D. student Cody Doucette to work, during the Summer and Fall of 2017, on Gatekeeper, an extension of Linux XIA to address (distributed) denial of service attacks in XIA and IP networks.
-
-May 16th, 2017. Our GSoC 2017 mentees, Nishanth Devarajan and Saurav Kumar, have made their GSoC proposals public. This contribution provides future students with examples of strong proposals. The links to their proposals are on our [[Ideas list]].
-
-May 4th, 2017. Our Google Summer of Code organization, Boston University / XIA, received 28 proposals from 8 countries. We are very happy to announce our mentees: Nishanth Devarajan (India) and Saurav Kumar (India).
-
 More news is available on page [[Other news]].
 
 =What's (Linux) XIA?=
