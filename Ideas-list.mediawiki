@@ -51,7 +51,7 @@ Besides that, you should be able to compile the Linux XIA kernel, and execute on
 
 ==Improving the xip tool==
 
-To manage the Linux XIA network stack running in the kernel, we use a userspace tool named [https://github.com/AltraMayor/xiaconf xip]. xip is analogous to IP(8), which allows users to manipulate the IP routing tables, devices, and policies.
+To manage the Linux XIA network stack running in the kernel, we use a userspace tool named [https://github.com/AltraMayor/xiaconf xip]. xip is analogous to ip(8), which allows users to manipulate the IP routing tables, devices, and policies.
 
 A big portion of the xip code is files that each control a single Linux XIA principal: AD, HID, U4ID, etc. Each principal has different formats and options for how to manipulate it in the kernel. For example, users may add entries in the routing table for how to forward AD XIDs, or may add Ethernet XIDs using a local interface name.
 
@@ -59,11 +59,11 @@ As a result, xip has grown with each principal added to the stack, but its code 
 
 This project comprises the following steps:
 
-1. Refactor xip to keep the code clean as the number of principals increases. As part of this task, we should consider whether it makes sense to push the code for each principal into a dynamic object, and whether there should be an internal library to reduce code duplication and simplify the code of each principal.
+1. Refactor xip to keep the code clean as the number of principals increases. As part of this task, you should consider whether it makes sense to push the code for each principal into a dynamic object, and whether there should be an internal library to reduce code duplication and simplify the code of each principal.
 
 2. Drop the current Route Netlink (rtnetlink) code in favor of adopting the library [http://www.netfilter.org/projects/libmnl/ libmnl]. The current rtnetlink code is borrowed from the ip tool, and it does more than what xip needs. Library libmnl is simple, clean, and has been successfully used in [https://github.com/AltraMayor/net-eval net-eval].
 
-3. Alter xip to automatically load the kernel modules of requested principals. Right now, users must first manually load each kernel module needed before using xip. The new version of xip should automatically load a kernel module (if it’s not already loaded) when the user tries to manipulate that principal.
+3. Alter xip to automatically load the kernel modules of requested principals. Right now, users must first manually load each kernel module needed before using xip. The new version of xip should automatically load a kernel module (if it’s not already loaded) when the user tries to manipulate that principal. An example piece of code that loads a module at runtime can be found in the [https://github.com/AltraMayor/gatekeeper/blob/master/cps/kni.c repository of the Gatekeeper project]; look for how the function <tt>init_kni()</tt> loads the kernel module.
 
 4. Remove the various <tt>assert()</tt> statements that are in the code and replace them with user-friendly error messages that more accurately describe what issue has been encountered. For example, if one of the kernel modules cannot be loaded, the code should issue an error message that describes the problem.
 
