@@ -188,7 +188,7 @@ This project comprises the following steps:
 
 ===Required background===
 
-Being proficient in C programming. Familiarity with kernel development, computer networking, software defined networking (SDN), and Open vSwitch would be helpful, but are not necessary.
+Being proficient in Python programming.
 
 ===Reading material===
 
