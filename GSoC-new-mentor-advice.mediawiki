@@ -9,9 +9,9 @@ __TOC__
 * Try hard to reply your mentee within 24h. Moreover, if you see a mentee message in our mailing list that hasn't been replied for 24h, you should feel free to reply it.
 * If your mentee is in another timezone, you should remind him/her of the difficulties that this causes, and be conscious of it.
 * You should encourage your mentees to attend our all-hands meetings.
-* Require your mentee to release his/her work, and report progress online somewhere (a blog or project wiki page) on a weekly basis. Moreover, keep the organization informed regarding your project updates via our mailing list.
+* Require your mentee to release his/her work, and report progress online somewhere (a blog or project wiki page) on a weekly basis. Moreover, keep our organization informed regarding your project updates via our mailing list.
 * Before the end of the program make sure the project is well documented and all the known bugs are filed.
-* If you realize there is any emergency or major problem brewing, reach out to your organization immediately, don’t keep it to yourself, let us help you resolve it.
+* If you realize there is any emergency or major problem brewing, reach out to our organization immediately, don’t keep it to yourself, let us help you resolve it.
 * After the mentees are accepted, you should make a call to their backup contact, and know their relationship, etc.
 * As the topic of this section says, these are guidelines. If you have an idea to improve our communication, don't be shy, we'd like to listen to your suggestions.
 
