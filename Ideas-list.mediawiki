@@ -142,15 +142,13 @@ This project comprises the following steps:
 
 1. Authenticate decision packets that are sent from Grantor to Gatekeeper. Gatekeeper is implemented using a set of libraries named DPDK, which provides a symmetric-key cryptography library for authentication and encryption. Utilize this software library, and any hardware support that comes with it, by integrating it with the Gatekeeper code. At a minimum, you will likely have to alter the GT block (running at Grantor) and the GT-GK Unit block (running at Gatekeeper) to do this.
 
-2. Use public-key cryptography to allow Grantor and Gatekeeper to agree on a symmetric key. Symmetric-key cryptography such as the mechanism offered by DPDK requires both parties having access to the same key before authentication can happen. After completing step 1, the system will be able to authenticate Grantor packets, but only if both parties agree on a key before running Gatekeeper. In this step, you should choose (with your mentor) a public-key cryptography library to use that will allow Grantor and Gatekeeper to safely agree on a new symmetric key at runtime. In this way, Grantor and Gatekeeper don't have to be aware of the same shared key before running, but rather can agree on a new symmetric key at runtime and can then use that key to perform fast authentication.
+2. Integrate public-key cryptography to allow Grantor and Gatekeeper to agree on a symmetric key. Symmetric-key cryptography such as the mechanism offered by DPDK requires both parties having access to the same key before authentication can happen. After completing step 1, the system will be able to authenticate Grantor packets, but only if both parties agree on a key before running Gatekeeper. In this step, you should use the public-key cryptography library XXX to allow Grantor and Gatekeeper to safely agree on a new symmetric key at runtime. In this way, Grantor and Gatekeeper don't have to be aware of the same shared key before running, but rather can agree on a new symmetric key at runtime and can then use that key to perform fast authentication.
 
-3. Integrate the chosen cryptographic method into the Gatekeeper code. Both the Grantor servers and the Gatekeeper servers will need to have the new functionality. If any hardware support for authentication is available, the code should make use of it.
+3. Design an experiment showing two scenarios: an authenticated Grantor server successfully informing Gatekeeper of a decision, and an unauthenticated host unsuccessfully spoofing a decision packet.
 
-4. Design an experiment showing two scenarios: an authenticated Grantor server successfully informing Gatekeeper of a decision, and an unauthenticated host unsuccessfully spoofing a decision packet.
+4. Complete a code review with the project mentor(s) and have your code upstreamed into the Gatekeeper repository.
 
-5. Complete a code review with the project mentor(s) and have your code upstreamed into the Gatekeeper repository.
-
-6. Summarize your work in up five slides. These slides will be merged into our presentation of your work during the 2018 GSoC mentor summit.
+5. Summarize your work in up five slides. These slides will be merged into our presentation of your work during the 2018 GSoC mentor summit.
 
 ===Required background===
 
@@ -178,11 +176,11 @@ Mininet is a tool that we could use to generate more complex networks for testin
 
 This project comprises the following steps:
 
-1. Extend Mininet to support configuration of XIA hosts. In designing the Mininet network, a user may want to perform some XIA-specific configuration of the hosts. For example, the user may want to assign XIDs. In this step, you will extend Mininet to allow assigning XIDs and any other configuration that may be needed for XIA hosts.
+1. Extend Mininet to support configuration of XIA hosts. In designing the Mininet network, a user may want to perform some XIA-specific configuration of the hosts. Configuration of XIA hosts is typically done using the userspace tool [https://github.com/AltraMayor/XIA-for-Linux/wiki/How-to-set-up xip], so your work here should bring to Mininet the same type of configuration that xip can do. For example, with respect to the host principal (HID), users should be able to specify in Mininet scripts that they want to assign one or more HIDs to a host, or add an HID to a host's main packet forwarding table.
 
-2. Choose one of the Linux XIA experiments from the wiki and redesign it to use Mininet instead of Linux containers. Update the wiki page with the new experiment details.
+2. Redesign the [ttps://github.com/AltraMayor/XIA-for-Linux/wiki/zFilter-principal zFilter experiment] to use Mininet instead of Linux containers. Update the wiki page with the new experiment details.
 
-3. Design a large experiment for Linux XIA that uses a custom topology using Mininet. Use Mininet’s Python API to create a script for the new experiment, and add the experiment to Linux XIA’s wiki.
+3. Design a large experiment (8+ nodes) for Linux XIA that uses a custom topology in Mininet. Use Mininet’s Python API to create a script for the new experiment, and add the experiment to Linux XIA’s wiki.
 
 4. Complete a code review with the project mentor(s) and have your code upstreamed into the main Mininet repository.
 
