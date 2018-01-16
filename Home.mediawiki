@@ -6,6 +6,8 @@ Linux XIA is a proud [https://sfconservancy.org/projects/current/ member project
 
 =Latest news=
 
+January 15th, 2018. Saurav Kumar's implementation of the Ethernet principal has been merged into Linux XIA. Saurav implemented the Ethernet principal as part of [https://github.com/AltraMayor/XIA-for-Linux/wiki/Ideas-list#implementing-the-ethernet-principal his GSoC 2017 project]. The Ethernet principal is the first step toward deprecating the HID principal, which will simplify our codebase and enable greater evolvability of principals. Saurav is now working on adding support to the Ethernet principal to the xip command.
+
 November 24th, 2017. Nishanth Devarajan's patch to express bandwidth in percentage instead of a unit of bits per second in the Linux command tc has been [https://git.kernel.org/pub/scm/linux/kernel/git/shemminger/iproute2.git/commit/?h=net-next&id=927e3cfb52b58fbdf217d84204d653db101c137a merged upstream]. Nishanth wrote this patch while a student in our Google Summer of Code organization this year.
 
 More news is available on page [[Other news]].
