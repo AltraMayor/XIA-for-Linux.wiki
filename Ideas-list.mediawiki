@@ -79,7 +79,7 @@ Being proficient in C programming.
 
 It will be useful to understand the source code of the xip tool as found in the [https://github.com/AltraMayor/xiaconf xiaconf] repository. This will help you to see how the code is currently structured and how it can be refactored.
 
-It will also be helpful to understand what the [http://man7.org/linux/man-pages/man7/rtnetlink.7.html rtnetlink] library does and how [http://www.netfilter.org/projects/libmnl/ libmnl] can replace it.
+It will also be helpful to understand what the [http://man7.org/linux/man-pages/man7/rtnetlink.7.html rtnetlink] library does and how [http://www.netfilter.org/projects/libmnl/ libmnl] can replace it. In case you are not familiar with Netlink sockets, you will want to read about them [https://people.redhat.com/nhorman/papers/netlink.pdf here].
 
 '''Potential mentor''': Nishanth Devarajan, Sachin Paryani, and Cody Doucette.
 
