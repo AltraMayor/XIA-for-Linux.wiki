@@ -36,6 +36,8 @@
 
 # Declare all local variables at the opening of their blocks. Although modern C allows one to declare variables virtually anywhere, this rule makes it easy to find all local variables of a given block.
 
+# Declare a local variable at the beginning of the block that gives it the smallest scope. This improves readability limiting the number of variables on which one must pay attention. If a local variable is used in two or more blocks, declare it in the innermost block that includes the blocks that use the variable.
+
 # Avoid global variables as much as possible. Global variables can lead to bugs that are really hard to debug because they enlarge the amount of state that one needs to keep in mind while reasoning about the code.
 
 # Global variables are guaranteed to be automatically initialized to zeros, so one should only have initializers to them if the values are not zeros. Moreover, having zero initializers does grow the footprint of the final binary. Notice that this only applies to global variables, as the values of local variables are undefined when a function enters.
