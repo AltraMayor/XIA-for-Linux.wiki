@@ -45,7 +45,7 @@ Besides that, you should be able to compile the Linux XIA kernel, and execute on
 
 '''Potential mentor''': Saurav Kumar, Pranav Goswami, and Qiaobin Fu.
 
-'''Allocated mentor''':
+'''Allocated mentor''': Pranav Goswami
 
 '''GSoC student''': 
 
@@ -83,7 +83,7 @@ It will also be helpful to understand what the [http://man7.org/linux/man-pages/
 
 '''Potential mentor''': Nishanth Devarajan, Sachin Paryani, and Cody Doucette.
 
-'''Allocated mentor''':
+'''Allocated mentor''': Sachin Paryani
 
 '''GSoC student''': 
 
@@ -128,7 +128,7 @@ Besides that, you should be able to compile the Linux XIA kernel, and execute on
 
 '''Potential mentor''': Saurav Kumar, Pranav Goswami, and Qiaobin Fu.
 
-'''Allocated mentor''':
+'''Allocated mentor''': Saurav Kumar
 
 '''GSoC student''': 
 
@@ -164,7 +164,7 @@ To see where the new authentication code will be added, it could be useful to lo
 
 '''Potential mentor''': Nishanth Devarajan, Sachin Paryani, and Cody Doucette.
 
-'''Allocated mentor''':
+'''Allocated mentor''': Nishanth Devarajan
 
 '''GSoC student''': 
 
@@ -196,7 +196,7 @@ A good starting point would just to set up [http://mininet.org/ Mininet], perhap
 
 '''Potential mentor''': Nishanth Devarajan, Sachin Paryani, Qiaobin Fu, and Cody Doucette.
 
-'''Allocated mentor''':
+'''Allocated mentor''': Cody Doucette
 
 '''GSoC student''': 
 
@@ -228,7 +228,7 @@ Besides, since Gatekeeper is a DoS defense project, it would be useful to learn 
 
 '''Potential mentor''': Qiaobin Fu.
 
-'''Allocated mentor''':
+'''Allocated mentor''': Qiaobin Fu
 
 '''GSoC student''': 
 
