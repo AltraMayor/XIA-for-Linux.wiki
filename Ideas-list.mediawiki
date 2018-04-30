@@ -130,7 +130,7 @@ Besides that, you should be able to compile the Linux XIA kernel, and execute on
 
 '''Allocated mentor''': Saurav Kumar.
 
-'''GSoC student''': Daivik Dave.
+'''GSoC student''': Daivik Dave ([https://docs.google.com/document/d/1BEhjwtJQs3em5oOpoiyMEugZE9ZLDRFFgX2ACxZStsY/edit?usp=sharing submitted proposal]).
 
 ==Protecting the GT-GK channel==
 
@@ -168,7 +168,7 @@ To see where the new authentication code will be added, it could be useful to lo
 
 '''Allocated mentor''': Nishanth Devarajan.
 
-'''GSoC student''': Ka Ming Hui.
+'''GSoC student''': Ka Ming Hui ([https://drive.google.com/file/d/1T7pRfhu7mic76o-I2kfPbUaGSs_mwyJB/view?usp=sharing]).
 
 ==Extending Mininet to support XIA==
 
@@ -319,7 +319,7 @@ This is essential because if the MAC addresses of the interfaces it has entries 
 
 '''Allocated mentor''': Pranav Goswami.
 
-'''GSoC student''': Saurav Kumar  ([https://docs.google.com/document/d/10_y4XmFrxFn24TNHLWVVyte7Dz-8Bhs_f0RHWU3T0DE/edit?usp=sharing submitted proposal]).
+'''GSoC student''': Saurav Kumar ([https://docs.google.com/document/d/10_y4XmFrxFn24TNHLWVVyte7Dz-8Bhs_f0RHWU3T0DE/edit?usp=sharing submitted proposal]).
 
 ===Required background===
 
