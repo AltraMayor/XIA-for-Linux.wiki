@@ -232,7 +232,7 @@ Besides, since Gatekeeper is a DoS defense project, it would be useful to learn 
 
 '''Allocated mentor''': Qiaobin Fu.
 
-'''GSoC student''': Prashant Prajapati.
+'''GSoC student''': Prashant Prajapati ([https://docs.google.com/document/d/1HgjPDkSg9NCh859A-UZWeOlPRl6XJxH1Jb5ykS4hwFY/edit?usp=sharing submitted proposal]).
 
 =2017=
 
