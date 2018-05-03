@@ -47,7 +47,7 @@ Besides that, you should be able to compile the Linux XIA kernel, and execute on
 
 '''Allocated mentor''': Pranav Goswami.
 
-'''GSoC student''': Vibhav Pant.
+'''GSoC student''': Vibhav Pant ([https://docs.google.com/document/d/1HZ-UYZbLFTFdW8oYAcioalca5QOC16XIak7XfyYTIW8/edit?usp=sharing submitted proposal]).
 
 ==Improving the xip tool==
 
@@ -200,7 +200,7 @@ A good starting point would just to set up [http://mininet.org/ Mininet], perhap
 
 '''Allocated mentor''': Cody Doucette.
 
-'''GSoC student''': Hrishav Mukherjee.
+'''GSoC student''': Hrishav Mukherjee ([https://docs.google.com/document/d/144cr_fO6rRM4XvFl1aapuQH3A4DVDvgJ8WGsU097ETk/edit?usp=sharing submitted proposal]).
 
 ==Implementing blackholing in Gatekeeper==
 
