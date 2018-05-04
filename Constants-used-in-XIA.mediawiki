@@ -37,12 +37,13 @@ The constant below was identified as unassigned by IANA, but we should register 
 * cid - 0x12 - Content
 * sid - 0x13 - Service
 * united4id - 0x14 - United 4ID
-* i4id - 0x15 - XIP over IP
-* u4id - 0x16 - XIP over UDP
+* i4id - 0x15 - XIP over IPv4
+* u4id - 0x16 - XIP over UDP over IPv4
 * xdp - 0x17 - eXpressive Datagram Protocol
 * srvcid - 0x18 - Serval's serviceID
 * flowid - 0x19 - Serval's flowID
 * ether - 0x1a - Ethernet
-* 0x1b--0x1f - FREE, PLEASE DON'T USE 0x22 UNTIL THESE IDs ARE GONE.
+* u6id - 0x1b - XIP over UDP over IPv6
+* 0x1c--0x1f - FREE, PLEASE DON'T USE 0x22 UNTIL THESE IDs ARE GONE.
 * zf - 0x20 - zFilter (multicast)
 * lpm - 0x21 - Longest Prefix Matching
