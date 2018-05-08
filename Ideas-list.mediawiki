@@ -85,7 +85,7 @@ It will also be helpful to understand what the [http://man7.org/linux/man-pages/
 
 '''Allocated mentor''': Sachin Paryani.
 
-'''GSoC student''': Pranjan Sana.
+'''GSoC student''': Pranjan Sana ([https://docs.google.com/document/d/10jymGMZoYE1DrEM2PcWea5Si166X-9jb0y11p2mAAH8/edit?usp=sharing submitted proposal]).
 
 ==Implementing U6ID principal==
 
