@@ -6,6 +6,9 @@ Linux XIA is a proud [https://sfconservancy.org/projects/current/ member project
 
 =Latest news=
 
+July 4th, 2018. Qiaobin Fu's Linux kernel patch to enable the network stack to copy the field DS of
+IPv4 and IPv6 packets into skb->priority was [https://git.kernel.org/pub/scm/linux/kernel/git/davem/net-next.git/commit/?id=e7e3728bd776d1d1450212ad266832f1003f833f merged]. This is the first step toward routing Gatekeeper traffic using Linux routers.
+
 April 23rd, 2018. Our Google Summer of Code organization, Boston University / XIA, received 16 proposals from 6 countries. We are very happy to announce our largest-ever group of mentees: Daivik Dave (India), Hrishav Mukherjee (India), Ka Ming Hui (Hong Kong), Pranjan Sana (India), Prashant Prajapati (India), Vibhav Pant (India).
 
 February 12th, 2018. We are participating in [https://opensource.googleblog.com/2018/02/gsoc-2018-organizations.html Google Summer of Code 2018]. Visit [https://summerofcode.withgoogle.com/organizations/4941175300030464/ our mentoring organization page].
