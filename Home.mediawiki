@@ -6,6 +6,9 @@ Linux XIA is a proud [https://sfconservancy.org/projects/current/ member project
 
 =Latest news=
 
+July 19th, 2018. Qiaobin Fu's iproute2 patch to instruct Linux's network stack to copy the field DS of
+IPv4 and IPv6 packets into skb->priority was [https://www.mail-archive.com/netdev@vger.kernel.org/msg243766.html merged].
+
 July 4th, 2018. Qiaobin Fu's Linux kernel patch to enable the network stack to copy the field DS of
 IPv4 and IPv6 packets into skb->priority was [https://git.kernel.org/pub/scm/linux/kernel/git/davem/net-next.git/commit/?id=e7e3728bd776d1d1450212ad266832f1003f833f merged]. Qiaobin is going to patch the tc command to support this new feature. This feature is essential for the kernel to eventually be able to route Gatekeeper traffic under a DDoS attack.
 
