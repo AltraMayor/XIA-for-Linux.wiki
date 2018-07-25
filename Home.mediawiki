@@ -6,6 +6,8 @@ Linux XIA is a proud [https://sfconservancy.org/projects/current/ member project
 
 =Latest news=
 
+July 24th, 2018. Nishanth Devarajan's Linux kernel patch to add the queue discipline SKB Priority Queue (Skbprio) was [https://git.kernel.org/pub/scm/linux/kernel/git/davem/net-next.git/commit/?id=aea5f654e6b78a0c976f7a25950155932c77a53f merged]. This feature is essential for the kernel to be able to route Gatekeeper traffic under a DDoS attack. Nishanth is going to patch the tc command to support this new feature.
+
 July 19th, 2018. Qiaobin Fu's iproute2 patch to instruct Linux's network stack to copy the field DS of
 IPv4 and IPv6 packets into skb->priority was [https://www.mail-archive.com/netdev@vger.kernel.org/msg243766.html merged].
 
