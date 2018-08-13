@@ -13,7 +13,6 @@ To build and install programs <tt>ecli</tt>, <tt>eclicork</tt>, and <tt>eserv</t
  $ cd net-echo/
  $ sudo make install
 
-
 ==Using net-echo==
 
 The main files that will be used are:
@@ -28,13 +27,16 @@ The server is equipped to echo plain text and files back to the client, and it r
  ./eserv datagram ip PORT # UDP
  ./eserv stream ip PORT # TCP
  ./eserv datagram xip SERVER_ADDRESS_FILE # XDP
+
+The following option will not work, because the Serval principal has been deprecated:
+
  ./eserv stream xip SERVER_ADDRESS_FILE # Serval
 
 For the IP stack, replace "PORT" to the desired port number on which <tt>eserv</tt> will accept echo requests. For the XIP stack, replace "SERVER_ADDRESS_FILE" to the name of a file that holds the XIP address that <tt>eserv</tt> will use to bind its listening socket.
 
-Information about XIP addresses format can be found on the page [[Human readable XIP address format]]. The following one-line example file can be used to test <tt>eserv</tt> with Serval:
+Information about XIP addresses format can be found on the page [[Human readable XIP address format]]. The following one-line example file can be used to test <tt>eserv</tt> with XDP:
 
- serval-007f4e38904e83634acc7e1340ef7665e3f1f57a-0
+ xdp-007f4e38904e83634acc7e1340ef7665e3f1f57a-0
 
 
 ===Running the client===
@@ -44,13 +46,16 @@ To run a client, issue the command:
  ./ecli datagram ip IP_ADDRESS PORT # UDP
  ./ecli stream ip IP_ADDRESS PORT # TCP
  ./ecli datagram xip CLIENT_ADDRESS_FILE SERVER_ADDRESS_FILE # XDP
+
+The following option will not work, because the Serval principal has been deprecated:
+
  ./ecli stream xip CLIENT_ADDRESS_FILE SERVER_ADDRESS_FILE # Serval
 
 For the IP stack, replace "IP_ADDRESS" to the IP address of the host where <tt>eserv</tt> is running, and "PORT" to the port number on which <tt>eserv</tt> will accept echo requests. For the XIP stack, replace "CLIENT_ADDRESS_FILE" to the name of a file that holds the XIP address that <tt>ecli</tt> will use to bind its connecting socket, and replace "SERVER_ADDRESS_FILE" to the name of a file that holds the XIP address to reach the server; it can be the same file passed to <tt>eserv</tt>.
 
-The following one-line example file can be used to test <tt>ecli</tt> with Serval:
+The following one-line example file can be used to test <tt>ecli</tt> with XDP:
 
- serval-007f4e38904e83634acc7e1340ef7665e3f1f57b-0
+ XDP-007f4e38904e83634acc7e1340ef7665e3f1f57b-0
 
 Once the client is running, it accepts both plain text and files to be echoed. The client accepts requests in the form:
 
