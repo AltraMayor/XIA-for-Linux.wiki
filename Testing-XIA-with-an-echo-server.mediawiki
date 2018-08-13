@@ -179,4 +179,4 @@ View how the nodes are connected:
 
 Start a separate terminal for a node:
 
- mininet> xterm <node name>
+ mininet> xterm nodename
