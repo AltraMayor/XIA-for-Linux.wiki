@@ -96,3 +96,87 @@ For example, a sample interaction might be:
  This is a test packet.
 
 Note the difference between this interaction and the one in the above section. Here, “This is a test packet.” is not more than CORK_SIZE bytes (if CORK_SIZE is, say, 64 bytes), so it is held in the packet buffer and not immediately echoed. However, once the file is specified to be echoed, the partial packet is sent before the file is processed.
+
+== Running in Mininet ==
+
+To run the echo experiment in XIA using Mininet, first follow the setup instructions in [[XIA in Mininet]].
+
+=== Objective ===
+
+The objective of this demo is to create a Mininet topology and test the net-echo application. The Mininet hosts will start pre-configured with HIDs and won't require explicit configuration. The echo application is a client-server paradigm application. The client sends some content (text or file) to the server which is echoed back to the client.
+
+=== Run the Mininet Script ===
+
+Once Mininet is installed, change director into the Mininet examples directory and run the following commands:
+
+ cd mininet/mininet/examples/
+ sudo python xiaecho.py
+
+This will load the needed XIA kernel modules, configure the network, and start the Mininet command line interface.
+
+=== Create Address Files ===
+
+The two nodes that the experiment script created, <tt>xia1</tt> and <tt>xia2</tt>, will be the server and client for the echo application, respectively.
+
+Run the following command to get the HID of the server, <tt>xia1</tt>:
+
+ mininet> xia1 xip hid showaddrs
+ to hid-6753896adc3c7ab80bc1672ad894d7018aab5cb1
+ flags []
+
+You will likely see a different HID string.
+
+Do the same for <tt>xia2</tt>:
+
+ mininet> xia2 xip hid showaddrs
+ to hid-f7e3126adc345ab24bc16fead7a415018aab5ab3
+ flags []
+
+Open another terminal on the host, and change directory to the examples directory:
+
+ cd mininet/mininet/examples
+
+Create a file named <tt>serv_addr</tt> in this directory, which will be the server's DAG address. Fill this file with the HID from the server followed by a random XDP XID (any 40 character hex string):
+
+ hid-6753896adc3c7ab80bc1672ad894d7018aab5cb1-1:
+ xdp-2093723472747047808047502873423749070990-0
+
+Then, create a file named <tt>cli_addr</tt> (also in the examples directory), which will be the client's DAG address. It should have HID of <tt>xia2</tt> followed by another random XDP XID:
+
+ hid-f7e3126adc345ab24bc16fead7a415018aab5ab3-1:
+ xdp-309372347274704780804750287342374907099f-0
+
+=== Run the Echo Server and Client ===
+
+Back in the Mininet shell, create two <tt>xterm</tt> sessions:
+
+ xterm xia1
+ xterm xia2
+
+In the terminal for <tt>xia1</tt>, run the echo server with the server address you created:
+
+ eserv datagram xip serv_add
+
+In the terminal for <tt>xia2</tt>, run the echo client and specify both address files:
+
+ ecli datagram xip cli_add serv_add
+
+Type in some text in the client xterm and press Enter. If your setup was correct you'll see the echoed text in client terminal. You can also send a file to be echoed (create the file to be sent in the mininet/examples directory):
+
+ -f filename
+
+The echoed file will be present in the mininet/examples directory with name <tt>filename_echo</tt>. 
+
+=== Some Useful Mininet Commands ===
+
+View the nodes in the topology:
+
+ mininet> nodes
+
+View how the nodes are connected:
+
+ mininet> net
+
+Start a separate terminal for a node:
+
+ mininet> xterm <node name>
