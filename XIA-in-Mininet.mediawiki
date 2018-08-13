@@ -20,7 +20,6 @@ If you already have Mininet installed from the source code, then you can do:
  git clone https://github.com/Hrish1/mininet.git
  git checkout final
  cd mininet
- cd util/
  ./util/install.sh -fnv
 
 == XIA Experiments in Mininet ==
