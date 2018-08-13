@@ -34,4 +34,6 @@ TBA
 
 == XIA Experiments in Mininet ==
 
-TBA
+* [[Testing XIA with an echo server]]
+* [[zFilter principal]]
+* [[An exemplifying demo]]
