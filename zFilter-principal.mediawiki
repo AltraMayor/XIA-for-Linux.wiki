@@ -35,7 +35,7 @@ once they become appealing.
 
 The rest of this page describe a simple testing deployment to illustrate
 how the zFilter principal works in practice.
-This testing deployment uses [[XIA Linux Containers (XLXC)]],
+This testing deployment uses [[XIA in Mininet]],
 [[Testing XIA with an echo server]], and tcpdump(8).
 
 =Testing deployment=
@@ -43,6 +43,10 @@ This testing deployment uses [[XIA Linux Containers (XLXC)]],
 The testing deployment described below assumes that the reader has access to
 an XIA-enabled host with the following software installed:
 XLXC, echo server, echo client, and tcpdump.
+
+== Testing with Mininet ==
+
+TBA
 
 ==Loading XIA into kernel==
 
