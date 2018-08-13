@@ -19,12 +19,16 @@ If you already have Mininet installed from the source code, then you can do:
  sudo rm /usr/share/man/man1/mn.1*
  sudo rm /usr/share/man/man1/mnexec.1*
 
-== Obtain and Install ==
+=== Obtain and Install ===
 
  git clone https://github.com/Hrish1/mininet.git
  git checkout final
  cd mininet
  ./util/install.sh -fnv
+
+== Usage ==
+
+TBA
 
 == XIA Experiments in Mininet ==
 
