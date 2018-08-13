@@ -21,6 +21,8 @@ If you already have Mininet installed from the source code, then you can do:
 
 === Obtain and Install ===
 
+Once you're ready to install, execute the following commands:
+
  git clone https://github.com/Hrish1/mininet.git
  git checkout final
  cd mininet
