@@ -212,7 +212,7 @@ Gatekeeper should black hole IP destinations/prefixes/flows for a maximum period
 
 This project comprises the following steps:
 
-1. Implementing the Radomized Hierarchical Heavy Hitter (RHHH) algorithm in Gatekeeper. The RHHH algorithm was published in an ACM SIGCOMM '17 paper: "Constant Time Updates in Hierarchical Heavy Hitters".
+1. Implementing the Randomized Hierarchical Heavy Hitter (RHHH) algorithm in Gatekeeper. The RHHH algorithm was published in an ACM SIGCOMM '17 paper: "Constant Time Updates in Hierarchical Heavy Hitters".
 
 2. Enhancing the RHHH algorithm with [http://www.zhouy.me/paper/cf-sigmod18.pdf Cold Filter], which is a meta-framework for faster and more accurate stream processing published in SIGMOD '18. Since the implementation of RHHH algorithm is based some counter algorithm, the Cold Filter can be applied to these algorithms for better performance.
 
