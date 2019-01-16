@@ -14,6 +14,46 @@ This page lists projects for which we have project members available to mentor y
 These projects are of interest to the Linux XIA project; that is, we will want to use your code if you are successful.
 As long as you have the background the project requires, we expect the work can be completed within one summer.
 
+=2019=
+
+==Protecting the GT-GK channel==
+
+[https://github.com/AltraMayor/gatekeeper Gatekeeper] is an open source project related to Linux XIA. It is a defense system against [https://en.wikipedia.org/wiki/Denial-of-service_attack denial-of-service] (DoS)) attacks. To avoid attack packets reaching their target destinations, in Gatekeeper all packets are redirected to an intermediate location (such as a cloud data center) where they are first processed by Gatekeeper servers. At this intermediate location, the packets are examined and either forwarded to the destination or dropped.
+
+To determine the fate of these packets, Grantor servers in the destination network inform the Gatekeeper servers of their decisions about whether to forward or drop. However, in the current Gatekeeper system, the Grantor to Gatekeeper channel that carries these important decisions is not protected. In theory, someone could spoof or replay decision packets to say that certain attack packets should be allowed through, or that certain legitimate packets should be dropped. We need to protect this channel by authenticating the Grantor decision packets using cryptographic techniques.
+
+This project comprises the following steps:
+
+1. Add a digital signature and expiration timestamp to decision packets that are sent from Grantor to Gatekeeper. This allows Grantor to safely send decision packets to Gatekeeper and blocks spoofing and replay attacks. Note that this only requires Gatekeeper knowing the public key of Grantor, but does not require Grantor to know the public key of all Gatekeeper servers that it serves.
+
+Gatekeeper is implemented using a set of libraries named DPDK, which provides a symmetric-key cryptography library for authentication and encryption. If possible, utilize this software library for a digital signature, and any hardware support that comes with it, by integrating it with the Gatekeeper code. If DPDK does not provide any digital signature functionality, use a public-key cryptography library such as [http://www.libressl.org/ libressl]. At a minimum, you will likely have to alter the GT block (running at Grantor) and the GT-GK Unit block (running at Gatekeeper) to do this step.
+
+2. Add functionality to enable updating of Grantor's public key without stopping operation of the Gatekeeper system. To do so, first the new Grantor public key should be added to Gatekeeper so that two public keys are allowed to verify signatures from Grantor. Second, replace the old private key at the Grantor. Third, remove the old public key at Gatekeeper. This will require adding key update functionality to the Dynamic Configuration blocks for both Gatekeeper and Grantor.
+
+3. Design an experiment showing two scenarios: an authenticated Grantor server successfully informing Gatekeeper of a decision, and an unauthenticated host unsuccessfully spoofing a decision packet.
+
+4. Complete a code review with the project mentor(s) and have your code upstreamed into the Gatekeeper repository.
+
+5. Summarize your work in up five slides. These slides will be merged into our presentation of your work during the 2018 GSoC mentor summit.
+
+===Required background===
+
+Being proficient in C programming. Familiarity with computer networking and cryptography would be useful, but is not essential.
+
+===Reading material===
+
+Since Gatekeeper is a DoS defense project, it would be useful to learn the basics of [https://en.wikipedia.org/wiki/Denial-of-service_attack denial of service] attacks.
+
+If you are unfamiliar with cryptography, it will be useful to try to understand some topics relevant to this project, such as [https://en.wikipedia.org/wiki/Public-key_cryptography public-key cryptography] and [https://en.wikipedia.org/wiki/Symmetric-key_algorithm symmetric-key cryptography]. Once you understand the theory, it would be useful to know how these techniques are used in DPDK. There is a [http://dpdk.org/doc/guides/prog_guide/cryptodev_lib.html cryptographic device library] as well as a [http://dpdk.org/doc/guides/sample_app_ug/l2_forward_crypto.html sample application].
+
+To see where the new authentication code will be added, it could be useful to look at the [https://github.com/AltraMayor/gatekeeper Gatekeeper source code]. The decision packets will be sent from the GT block (gt/main.c), and will be received by the GT-GK Unit block (ggu/main.c).
+
+'''Potential mentors''': 
+
+'''Allocated mentor''': 
+
+'''GSoC student''': 
+
 =2018=
 
 ==Implementing NWP in userland==
@@ -168,7 +208,7 @@ To see where the new authentication code will be added, it could be useful to lo
 
 '''Allocated mentor''': Nishanth Devarajan.
 
-'''GSoC student''': Ka Ming Hui ([https://drive.google.com/file/d/1T7pRfhu7mic76o-I2kfPbUaGSs_mwyJB/view?usp=sharing  submitted proposal]).
+'''GSoC student''': Ka Ming Hui ([https://drive.google.com/file/d/1T7pRfhu7mic76o-I2kfPbUaGSs_mwyJB/view?usp=sharing  submitted proposal]) (link temporarily disabled for GSoC 2019).
 
 ==Extending Mininet to support XIA==
 
