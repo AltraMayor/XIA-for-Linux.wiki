@@ -18,6 +18,8 @@ As long as you have the background the project requires, we expect the work can 
 
 ==Protecting the GT-GK channel==
 
+''Note: this project was first proposed in 2018. We are offering it again as a project idea for GSoC 2019.''
+
 [https://github.com/AltraMayor/gatekeeper Gatekeeper] is an open source project related to Linux XIA. It is a defense system against [https://en.wikipedia.org/wiki/Denial-of-service_attack denial-of-service] (DoS)) attacks. To avoid attack packets reaching their target destinations, in Gatekeeper all packets are redirected to an intermediate location (such as a cloud data center) where they are first processed by Gatekeeper servers. At this intermediate location, the packets are examined and either forwarded to the destination or dropped.
 
 To determine the fate of these packets, Grantor servers in the destination network inform the Gatekeeper servers of their decisions about whether to forward or drop. However, in the current Gatekeeper system, the Grantor to Gatekeeper channel that carries these important decisions is not protected. In theory, someone could spoof or replay decision packets to say that certain attack packets should be allowed through, or that certain legitimate packets should be dropped. We need to protect this channel by authenticating the Grantor decision packets using cryptographic techniques.
@@ -53,6 +55,40 @@ To see where the new authentication code will be added, it could be useful to lo
 '''Allocated mentor''': 
 
 '''GSoC student''': 
+
+==Create a measurement infrastructure for Gatekeeper using Grafana==
+
+The ability to understand and record how various types of resources are used or how this usage correlates to DDoS attacks is essential to better mitigate these attacks. In order to understand the performance of Gatekeeper system and correlate the performance metrics with DDoS attack events, one needs to monitor the running states of both Gatekeeper servers and Grantor servers, including hardware and software states. Moreover, these time series data can be used to further optimize the performance of Gatekeeper (e.g., identifying bottlenecks), DDoS anomaly detection, generate global policies allowing gatekeeper instances to cooperate to better defense the DDoS attacks, dynamically scaling Gatekeeper system, etc.
+
+Thus, there is a strong need to implement a telemetry system to quickly and easily observe a variety of metrics and produce a record of those metrics for future analysis. This project will create Grafana measurement infrastructure on [https://www.chameleoncloud.org Chameleon testbed], which is a configurable experimental environment for large-scale cloud research. It allows administrators to easily and quickly display metrics about ongoing system and network states to gain interactive insight into its dynamics or use stored data to explore correlations in subsequent analysis.
+
+[[images/gsoc/gatekeeper_grafana.jpg | height = 400px]]
+
+This project comprises the following steps:
+
+1. Setup the InfluxDB + Grafana on the Chameleon testbed. Our monitoring infrastructure should be deployed on the [https://www.chameleoncloud.org Chameleon testbed] and should consist of two components: (a) [https://grafana.com Grafana], a visualization tool for displaying time series data; (b) [https://www.influxdata.com InfluxDB], a time series database that stores the dataset collected by the monitoring agents as illustrated in step 2). Overall, the system works as follows: an agent located on the server instance collects metrics and pushes them into InfluxDB. Grafana pulls the data from InfluxDB and plots resource usage graphs for each participating node. Moreover, one needs to find ways to aggregate metrics from a subset of all the participating nodes and display them on Grafana.
+
+2. Design and implement monitoring agents that continuously collect various metrics. Specifically, on each Gatekeeper and Grantor server, it needs to start custom agents specific to metrics the administrators want to measure. On start, the available agents will generate telemetry, store them into InfluxDB and the administrator will be able to open a Grafana browser window, hosted and managed at a special node, to see the live recorded data for particular metrics. In this step, monitoring the resource consumption (e.g., CPU, network) on each node should be implemented. Moreover, the agents should allow the administrators to configure the data collection periods.
+
+3. Extend the monitoring agents to collect three sources of dataset: (a) system states of the Gatekeeper servers and Grantor servers; (b) DDoS metrics; (c) infrastructure states. For (a), one can write a standalone program or using existing program (e.g., [https://www.openstack.org OpenStack]) to collect the system states; for (b), one needs to patch the [https://github.com/AltraMayor/gatekeeper Gatekeeper] project to add a monitoring component; for (c), one needs to implement an agent to actively probe the latencies and loss rates among the Gatekeeper servers and the Grantor servers.
+
+4. Testing your code extensively. The code should be robust. You need to design a large experiment (16+ nodes) to demonstrate that the measurement infrastructure works, and add the experiment to Gatekeeper’s wiki. 
+
+5. Complete a code review with the project mentor(s) and have your code upstreamed into the Gatekeeper repository. 
+
+6. Summarize your work in up five slides. These slides will be merged into our presentation of your work during the 2019 GSoC mentor summit.
+
+===Required background===
+
+Being proficient in SQL-like query languages and C programming, familiar with OpenStack.
+
+===Reading material===
+
+Since Gatekeeper is a DoS defense project, it would be useful to learn the basics of denial of service attacks.
+
+Since most nodes in Chameleon testbed are managed by OpenStack, it would be useful to learn the basics of OpenStack, including the tools, utilities, etc.
+
+Moreover, this project needs to actively probe several network metrics like latency and loss rate, it would be useful to read the sections 3.1 and 3.3 in paper [http://cseweb.ucsd.edu/~snoeren/papers/congestion-sigcomm18.pdf Inferring Persistent Interdomain Congestion].
 
 =2018=
 
