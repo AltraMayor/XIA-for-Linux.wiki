@@ -90,6 +90,50 @@ Since most nodes in Chameleon testbed are managed by OpenStack, it would be usef
 
 Moreover, this project needs to actively probe several network metrics like latency and loss rate, it would be useful to read the sections 3.1 and 3.3 in paper [http://cseweb.ucsd.edu/~snoeren/papers/congestion-sigcomm18.pdf Inferring Persistent Interdomain Congestion].
 
+'''Potential mentors''': 
+
+'''Allocated mentor''': 
+
+'''GSoC student''': 
+
+==Implement cross-Grantor anti-spoofing mechanism==
+
+Grantor is a part of [https://github.com/AltraMayor/gatekeeper Gatekeeper], our open source defense system against [https://en.wikipedia.org/wiki/Denial-of-service_attack denial-of-service] (DoS) attacks. All packets that pass through Gatekeeper servers in vantage points are forwarded to Grantor servers in the destination network. Grantors have the task of granting or denying client requests to transmit to servers in the destination network.
+
+Grantor decides whether to grant or deny requests based on a policy defined by the destination network operator. For example, the policy may dictate that all packets sent on a certain port should be denied, or that all traffic to a given web server should be granted but rate limited.
+
+However, these examples of policies are simple and based on only the packet at hand. We would also like to have a database of information that Grantor can draw from when making policy decisions, allowing the system to make policy decisions using algorithms on data collected over time. Specifically, this project will create the database and collect source address information from packets to try to detect [https://en.wikipedia.org/wiki/IP_address_spoofing IP address spoofing].
+
+This project comprises the following steps:
+
+1. Set up a [https://redis.io/ Redis] database to operate alongside Grantor. Redis is a distributed in-memory key-value database, which is desirable for our purposes because there may be multiple Grantor instances in a single deployment.
+
+2. Implement the ability to update the database from Grantor. Grantor should be patched to allow Redis traffic, and then should pass any data (e.g. packet headers) to a Lua script that writes to the Redis database. There are multiple guides and libraries for interacting with Redis from Lua; for example, [https://redis.io/commands/eval here] and [https://www.redisgreen.net/blog/intro-to-lua-for-redis-programmers/ here]. The exact Lua script that you compose should write the client source IP address and the Gatekeeper server’s IP address to the database; this will be used for detecting IP address spoofing in the next step.
+
+3. Implement a Grantor policy in Lua -- invoked when requests are received -- to detect a spoofed IP address. The policy should perform a lookup on the Redis database using the client’s source IP address as the key, and check whether the associated Gatekeeper server IP address in the database matches the Gatekeeper server IP address in the packet. If it doesn’t, it should be flagged as a spoofed request and denied.
+
+4. Create a demo showing your anti-spoofing policy at work. Create multiple Grantor instances and Gatekeeper instances, and show that when multiple clients use the same IP address to go through different Gatekeeper servers, that Grantor will flag the second client as using a spoofed IP address.
+
+5. Complete a code review with the project mentor(s) and have your code upstreamed into the Gatekeeper repository.
+
+6. Summarize your work in up five slides. These slides will be merged into our presentation of your work during the 2019 GSoC mentor summit.
+
+===Required background===
+
+Familiarity with C is important, but proficiency in the Lua programming language will be essential. Familiarity with computer networking and databases, particularly noSQL databases like Redis, will also be useful.
+
+===Reading material===
+
+Since Gatekeeper is a DoS defense project, it would be useful to learn the basics of [https://en.wikipedia.org/wiki/Denial-of-service_attack denial of service attacks]. Since this project will be focused on setting up and interacting with a Redis database, it will be useful to read the [https://redis.io/ Redis documentation] as well. Moreover, since this project uses Lua to interact with Redis, it will be useful to read the [http://www.lua.org/manual/5.1/manual.html Lua Reference Manual].
+
+To see where the new database insertion and lookup code will be added, it could be useful to look at the [https://github.com/AltraMayor/gatekeeper Gatekeeper source code]. The Grantor functionality is contained in gt/main.c, where you can find code for receiving requests and invoking policy decision lookups. There is an example of a Grantor policy in a Lua script that you can find in lua/policy.lua.
+
+'''Potential mentors''': 
+
+'''Allocated mentor''': 
+
+'''GSoC student''': 
+
 =2018=
 
 ==Implementing NWP in userland==
