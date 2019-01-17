@@ -36,7 +36,7 @@ Gatekeeper is implemented using a set of libraries named DPDK, which provides a 
 
 4. Complete a code review with the project mentor(s) and have your code upstreamed into the Gatekeeper repository.
 
-5. Summarize your work in up five slides. These slides will be merged into our presentation of your work during the 2018 GSoC mentor summit.
+5. Summarize your work in up five slides. These slides will be merged into our presentation of your work during the 2019 GSoC mentor summit.
 
 ===Required background===
 
