@@ -84,9 +84,9 @@ Being proficient in SQL-like query languages and C programming, familiar with Op
 
 ===Reading material===
 
-Since Gatekeeper is a DoS defense project, it would be useful to learn the basics of denial of service attacks.
+Since Gatekeeper is a DoS defense project, it would be useful to learn the basics of [https://en.wikipedia.org/wiki/Denial-of-service_attack denial of service] attacks.
 
-Since most nodes in Chameleon testbed are managed by OpenStack, it would be useful to learn the basics of OpenStack, including the tools, utilities, etc.
+Since most nodes in Chameleon testbed are managed by [https://www.openstack.org/ OpenStack], it would be useful to learn the basics of OpenStack, including the tools, utilities, etc.
 
 Moreover, this project needs to actively probe several network metrics like latency and loss rate, it would be useful to read the sections 3.1 and 3.3 in paper [http://cseweb.ucsd.edu/~snoeren/papers/congestion-sigcomm18.pdf Inferring Persistent Interdomain Congestion].
 
