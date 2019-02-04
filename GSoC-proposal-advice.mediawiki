@@ -26,8 +26,9 @@ If you would like to develop a new project idea, it is appropriate to consult ou
 
 =How To Write A Strong Proposal=
 
-* Suggestions on how to get started with Linux XIA are [https://github.com/AltraMayor/XIA-for-Linux/wiki#how-do-i-get-started here]. Experience with completing Linux XIA tasks will add extra credit to your proposal.
-* Start with a simple proposal and keep refining it as you learn more about XIA and your project. Once you have a proposal draft, it’s time to read in depth the material that relevant to your project, and try to make your proposal as concrete as possible.
+<!-- * Suggestions on how to get started with Linux XIA are [https://github.com/AltraMayor/XIA-for-Linux/wiki#how-do-i-get-started here]. Experience with completing Linux XIA tasks will add extra credit to your proposal.-->
+* Suggestions for how to get started with Gatekeeper are [https://github.com/AltraMayor/gatekeeper/wiki/Experimenting-with-Gatekeeper here]. Experience with completing Gatekeeper tasks such as setting up Gatekeeper or tackling any of our [https://github.com/AltraMayor/gatekeeper/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22 good first issues] will add extra credit to your proposal.
+* Start with a simple proposal and keep refining it as you learn more about Gatekeeper and your project. Once you have a proposal draft, it’s time to read in depth the material that relevant to your project, and try to make your proposal as concrete as possible.
 * Keep in mind that a strong proposal should show some sort of guarantee that the student will deliver a successful implementation at the end of the Summer. So, please put effort into your application, and make sure that your proposal shows depth.
 * A mock proposal is provided [https://docs.google.com/document/d/14A1sZ7BhM8_jLf_YB6W1EUpLiqXwxoShQeVASp0Bc80/edit?usp=sharing here]. Starting in 2017, our students have made their proposals public, so check out our [[Ideas list]] to find their proposals.
 * A strong proposal always has a detailed and realistic timeline, since it generally reflects your understanding of the project. Students are evaluated three times during GSoC. There is an evaluation after each four weeks of work. Therefore, proposals should take this fact into consideration in their timeline, so there are clear deliverables at each stage.
