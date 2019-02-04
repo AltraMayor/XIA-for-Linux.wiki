@@ -14,7 +14,7 @@ The project ideas that we have decided are appropriate for new students are list
 
 We want to accommodate as many students as we can -- and do not want to reject students while there are unclaimed projects -- so please consider all of the projects, including ones that would push you to the limits of your comfort zone. This does not mean that you should apply for a project for which you do not have the requisite background. However, you should select a project that will challenge you and force you to open your mind to new concepts. This is how you will learn the most!
 
-It is possible to propose a new project that we did not describe in the [[Ideas list]]. This is more difficult to do since you must first develop an understanding of what would be relevant to Linux XIA and then expand upon that idea to create a full proposal. If you choose to do this, the new project that you propose should be:
+It is possible to propose a new project that we did not describe in the [[Ideas list]]. This is more difficult to do since you must first develop an understanding of what would be relevant to Gatekeeper and then expand upon that idea to create a full proposal. If you choose to do this, the new project that you propose should be:
 
 * relevant to Gatekeeper, systems programming, networking, cloud computing, attack measurement, etc.
 * appropriate for your background and skill set, but also challenging for you.
