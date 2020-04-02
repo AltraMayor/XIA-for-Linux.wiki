@@ -6,6 +6,8 @@ Linux XIA is a proud [https://sfconservancy.org/projects/current/ member project
 
 =Latest news=
 
+April 2nd, 2020. The first release candidate of the first stable version of Gatekeeper is out! [https://github.com/AltraMayor/gatekeeper/ Gatekeeper] is our DDoS protection system.
+
 August 14th, 2018. Nishanth Devarajan's iproute2 patch to set up SKB Priority queues (Skbprio) was [https://git.kernel.org/pub/scm/network/iproute2/iproute2-next.git/commit/?id=141b55f8544e009c6f488036a795caae28666784 merged]. This concludes a series of patches that Nishanth and Qiaobin have submited in order to enable the kernel to correctly drop packets after Gatekeeper servers during a DoS attack. All these patches are going to be available in Linux 4.19.
 
 July 24th, 2018. Nishanth Devarajan's Linux kernel patch to add the queue discipline SKB Priority Queue (Skbprio) was [https://git.kernel.org/pub/scm/linux/kernel/git/davem/net-next.git/commit/?id=aea5f654e6b78a0c976f7a25950155932c77a53f merged]. Skbprio will be available in Linux 4.19. This feature is essential for the kernel to be able to route Gatekeeper traffic under a DDoS attack. Nishanth is going to patch the tc command to support this new feature.
